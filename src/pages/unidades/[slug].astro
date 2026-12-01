@@ -1,0 +1,13 @@
+---
+import UnitView from '../../views/UnitView.astro';
+import { units, type Unit } from '../../data/units';
+
+// Portuguese unit pages: /unidades/leopoldina, /unidades/continental
+export function getStaticPaths() {
+  return units.map((unit) => ({ params: { slug: unit.slug }, props: { unit } }));
+}
+
+const { unit } = Astro.props as { unit: Unit };
+---
+
+<UnitView unit={unit} />

@@ -1,0 +1,53 @@
+---
+import type { Unit } from '../data/units';
+import { getLangFromUrl, useTranslations } from '../i18n/utils';
+
+interface Props {
+  unit: Unit;
+  href: string; // where the card leads (unit page, or its reservation page)
+}
+
+const { unit, href } = Astro.props;
+const t = useTranslations(getLangFromUrl(Astro.url));
+const unitName = t('unit.name', { name: unit.name });
+const alt = t('unit.facade', { unit: unitName });
+---
+
+<a class="unit-card" href={href}>
+  {unit.facade ? (
+    <img src={unit.facade} alt={alt} loading="lazy" />
+  ) : (
+    <div class="placeholder" role="img" aria-label={alt}>{alt}</div>
+  )}
+  <span class="name">{unitName}</span>
+</a>
+
+<style>
+  .unit-card {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    border: 1px solid #ccc;
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  /* Grow slightly on hover (mouse) and on keyboard focus. */
+  .unit-card:hover,
+  .unit-card:focus-visible {
+    transform: scale(1.04);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .unit-card { transition: none; }
+  }
+  img,
+  .placeholder {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+  .name {
+    padding: 0.75rem 1rem;
+    font-weight: bold;
+  }
+</style>

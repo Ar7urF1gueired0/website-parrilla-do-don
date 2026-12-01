@@ -1,0 +1,56 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { mapEmbedUrl, type Unit } from '../data/units';
+import { getLangFromUrl, localizePath, useTranslations } from '../i18n/utils';
+
+interface Props {
+  unit: Unit;
+}
+
+const { unit } = Astro.props;
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const unitName = t('unit.name', { name: unit.name });
+---
+
+<BaseLayout title={`${unitName} | ${t('site.title')}`}>
+  <div class="page">
+    <a href={`${localizePath('/', lang)}#unidades`}>{t('unit.back')}</a>
+
+    <h1>{unitName}</h1>
+
+    <div class="photos">
+      {[1, 2, 3].map((n) => <div class="placeholder">{t('unit.photo', { n })}</div>)}
+    </div>
+
+    <p>{unit.address}</p>
+    <p>{t('unit.phone')}: <a href={`tel:${unit.phone.replace(/\D/g, '')}`}>{unit.phone}</a></p>
+    <p>WhatsApp: <a href={`https://wa.me/${unit.whatsapp}`} target="_blank" rel="noopener">{t('unit.whatsappCta')}</a></p>
+
+    <iframe
+      class="map"
+      src={mapEmbedUrl(unit.address)}
+      title={t('unit.map', { unit: unitName })}
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"
+    ></iframe>
+
+    <p>
+      <a class="button" href={localizePath(`/unidades/${unit.slug}/reservar`, lang)}>{t('unit.reserve')}</a>
+    </p>
+  </div>
+</BaseLayout>
+
+<style>
+  .photos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 0.5rem;
+  }
+  .photos .placeholder { aspect-ratio: 4 / 3; }
+  .map {
+    width: 100%;
+    height: 320px;
+    border: 0;
+  }
+</style>

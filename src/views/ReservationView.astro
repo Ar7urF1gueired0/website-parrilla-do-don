@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import type { Unit } from '../data/units';
+import { getLangFromUrl, localizePath, useTranslations } from '../i18n/utils';
+
+interface Props {
+  unit: Unit;
+}
+
+const { unit } = Astro.props;
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const unitName = t('unit.name', { name: unit.name });
+---
+
+<BaseLayout title={`${t('reservas.title', { unit: unitName })} | ${t('site.title')}`}>
+  <div class="page">
+    <!-- Default: back to the unit page. If the visitor came from the /reservas list
+         (?origem=reservas), the script below points it back to that list instead. -->
+    <a
+      id="back-link"
+      href={localizePath(`/unidades/${unit.slug}`, lang)}
+      data-reservas-href={localizePath('/reservas', lang)}
+      data-reservas-text={t('reservas.backToUnits')}
+    >{t('reservas.back', { unit: unitName })}</a>
+
+    <h1>{t('reservas.title', { unit: unitName })}</h1>
+
+    <p>{t('reservas.soon')}</p>
+  </div>
+</BaseLayout>
+
+<script>
+  const back = document.getElementById('back-link');
+  if (back && new URLSearchParams(location.search).get('origem') === 'reservas') {
+    back.setAttribute('href', back.dataset.reservasHref ?? '');
+    back.textContent = back.dataset.reservasText ?? '';
+  }
+</script>

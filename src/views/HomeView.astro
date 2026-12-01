@@ -1,0 +1,87 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import UnitCard from '../components/UnitCard.astro';
+import SteakCarousel from '../components/SteakCarousel.astro';
+import { units } from '../data/units';
+import { sectionPages } from '../data/sections';
+import { getLangFromUrl, localizePath, useTranslations } from '../i18n/utils';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const pageUrl = (slug: string) => localizePath(`/${slug}`, lang);
+---
+
+<BaseLayout>
+  <section class="hero placeholder" aria-label={t('hero.label')}>
+    {t('hero.placeholder')}
+  </section>
+
+  <section id="unidades">
+    <h2>{t('nav.unidades')}</h2>
+    <div class="unit-grid">
+      {units.map((u) => <UnitCard unit={u} href={localizePath(`/unidades/${u.slug}`, lang)} />)}
+    </div>
+  </section>
+
+  <section id={sectionPages.cardapio.slug}>
+    <h2>{t('nav.cardapio')}</h2>
+    <!-- Carousel and "Cardápio completo" side by side on wider screens, stacked on phones. -->
+    <div class="menu-feature">
+      <SteakCarousel />
+      <div class="menu-cta">
+        <a class="button" href={pageUrl(sectionPages.cardapio.slug)}>{t('cardapio.full')}</a>
+      </div>
+    </div>
+  </section>
+
+  <section id={sectionPages.eventos.slug}>
+    <h2>{t('nav.eventos')}</h2>
+    <p>{t('section.tbd')}</p>
+    <a href={pageUrl(sectionPages.eventos.slug)}>{t('section.more')}</a>
+  </section>
+
+  <section id="reservas">
+    <h2>{t('nav.reservas')}</h2>
+    <p>{t('reservas.chooseUnit')}</p>
+    <a class="button" href={localizePath('/reservas', lang)}>{t('unit.reserve')}</a>
+  </section>
+
+  <section id={sectionPages.historia.slug}>
+    <h2>{t('nav.historia')}</h2>
+    <p>{t('section.tbd')}</p>
+    <a href={pageUrl(sectionPages.historia.slug)}>{t('section.more')}</a>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero { min-height: 70vh; }
+
+  .menu-feature {
+    display: grid;
+    gap: 1.5rem;
+  }
+  .menu-feature > * {
+    min-width: 0; /* lets the carousel shrink inside the grid */
+  }
+  .menu-cta {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  @media (min-width: 768px) {
+    .menu-feature {
+      /* Button column only as wide as the button; the carousel gets the rest.
+         The whole block is capped and centered so the carousel isn't pushed to the screen edge. */
+      grid-template-columns: auto 1fr;
+      column-gap: 2.5rem;
+      max-width: 1100px;
+      margin-inline: auto;
+      align-items: center;
+    }
+    .menu-cta {
+      order: -1; /* phones keep the carousel first; wider screens put the button before it */
+      /* Nudge the button left (up to 4rem, but never past the free margin on narrower screens) and up. */
+      transform: translate(calc(-1 * clamp(0px, (100vw - 1100px) / 2, 4rem)), -1.5rem);
+    }
+  }
+</style>

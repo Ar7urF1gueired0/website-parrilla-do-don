@@ -1,0 +1,30 @@
+// Mock data — replace with real info later.
+export interface Unit {
+  slug: string;
+  name: string; // short name; the translated label ("Unidade X", "Sede X") comes from i18n key "unit.name"
+  address: string;
+  phone: string;
+  whatsapp: string; // digits only, with country code (55...)
+  facade?: string; // facade photo, e.g. '/images/units/leopoldina-fachada.jpg' (file in public/). Placeholder shown while empty.
+}
+
+export const units: Unit[] = [
+  {
+    slug: 'leopoldina',
+    name: 'Leopoldina',
+    address: 'Av. Imperatriz Leopoldina, 491 - Vila Leopoldina, São Paulo - SP',
+    phone: '(11) 0000-0000',
+    whatsapp: '5511900000000',
+  },
+  {
+    slug: 'continental',
+    name: 'Continental',
+    address: 'R. Eugênio Pinto Moreira, Box 2 Loja 16 e 17 - Parque Continental, São Paulo - SP',
+    phone: '(11) 0000-0000',
+    whatsapp: '5511900000000',
+  },
+];
+
+// Google Maps embed that works without an API key.
+export const mapEmbedUrl = (address: string) =>
+  `https://www.google.com/maps?q=${encodeURIComponent(address)}&output=embed`;

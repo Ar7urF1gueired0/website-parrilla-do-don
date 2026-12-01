@@ -1,0 +1,26 @@
+---
+// Generic page for Cardápio, Eventos, Nossa história and Contato.
+// Each will get its own content later; for now they share this placeholder layout.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import type { SectionPage } from '../data/sections';
+import { getLangFromUrl, localizePath, useTranslations } from '../i18n/utils';
+
+interface Props {
+  page: SectionPage;
+}
+
+const { page } = Astro.props;
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const title = t(page.titleKey);
+---
+
+<BaseLayout title={`${title} | ${t('site.title')}`}>
+  <div class="page">
+    <a href={`${localizePath('/', lang)}#${page.slug}`}>{t('page.backHome')}</a>
+    <h1>{title}</h1>
+    <slot>
+      <p>{t('section.tbd')}</p>
+    </slot>
+  </div>
+</BaseLayout>

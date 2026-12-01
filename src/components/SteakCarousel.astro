@@ -1,0 +1,209 @@
+---
+// 3D spinning carousel: the photos sit around a ring (cylinder) that rotates.
+// The cut in focus faces the visitor; its neighbours turn away into the background.
+// Loops forever, swipe on phones, arrows on desktop, ← → on keyboard. No library.
+import { steaks } from '../data/steaks';
+import { getLangFromUrl, useTranslations } from '../i18n/utils';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+---
+
+<div class="carousel" data-carousel role="region" aria-roledescription="carousel" aria-label={t('carousel.label')}>
+  <div class="stage" data-stage tabindex="0">
+    <ul class="ring" data-ring>
+      {steaks.map((s, i) => (
+        <li
+          class:list={['slide', { 'is-active': i === 0 }]}
+          data-slide
+          aria-roledescription="slide"
+          aria-label={`${i + 1} / ${steaks.length}: ${s.name[lang]}`}
+        >
+          {s.image ? (
+            <img src={s.image} alt={s.name[lang]} loading="lazy" draggable="false" />
+          ) : (
+            <div class="placeholder" aria-hidden="true">{t('carousel.photo')}</div>
+          )}
+          <span class="caption">{s.name[lang]}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  <button class="nav prev" type="button" data-prev aria-label={t('carousel.prev')}>‹</button>
+  <button class="nav next" type="button" data-next aria-label={t('carousel.next')}>›</button>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-carousel]').forEach((carousel) => {
+    const stage = carousel.querySelector<HTMLElement>('[data-stage]')!;
+    const ring = carousel.querySelector<HTMLElement>('[data-ring]')!;
+    const slides = [...carousel.querySelectorAll<HTMLElement>('[data-slide]')];
+    const n = slides.length;
+    const angle = 360 / n; // degrees between two photos on the ring
+    let pos = 0; // how many steps the ring has turned (keeps growing, so it can spin forever)
+    let radius = 0;
+
+    const activeIndex = () => ((pos % n) + n) % n;
+    // Shortest distance from slide i to the one in focus, going around the ring (-3..3 for 7 slides).
+    const offset = (i: number) => {
+      let d = (i - activeIndex()) % n;
+      if (d > n / 2) d -= n;
+      if (d < -n / 2) d += n;
+      return d;
+    };
+
+    // Size the photos from the available width and place them around the ring.
+    const layout = () => {
+      const stageW = stage.clientWidth;
+      const w = Math.min(stageW * (stageW < 500 ? 0.62 : 0.5), 420);
+      radius = (w / 2 / Math.tan(Math.PI / n)) * 1.08; // ring big enough for the photos not to overlap
+      carousel.style.setProperty('--w', `${w}px`);
+      slides.forEach((s, i) => {
+        s.style.transform = `rotateY(${i * angle}deg) translateZ(${radius}px)`;
+      });
+      render();
+    };
+
+    // Turn the ring and mark which photos are in front / beside it.
+    const render = () => {
+      ring.style.transform = `translateZ(${-radius}px) rotateY(${-pos * angle}deg)`;
+      slides.forEach((s, i) => {
+        const d = Math.abs(offset(i));
+        s.classList.toggle('is-active', d === 0);
+        s.classList.toggle('is-near', d === 1);
+        s.setAttribute('aria-hidden', d === 0 ? 'false' : 'true');
+      });
+    };
+
+    const go = (steps: number) => {
+      pos += steps;
+      render();
+    };
+
+    carousel.querySelector('[data-prev]')!.addEventListener('click', () => go(-1));
+    carousel.querySelector('[data-next]')!.addEventListener('click', () => go(1));
+
+    // Tap a photo in the background to spin it to the front.
+    slides.forEach((s, i) =>
+      s.addEventListener('click', () => {
+        if (!dragged) go(offset(i));
+      }),
+    );
+
+    // Swipe (finger or mouse drag): left = next, right = previous. Vertical page scroll still works.
+    let startX = 0;
+    let dragged = false;
+    stage.addEventListener('pointerdown', (e) => {
+      startX = e.clientX;
+      dragged = false;
+    });
+    stage.addEventListener('pointerup', (e) => {
+      const dx = e.clientX - startX;
+      if (Math.abs(dx) > 40) {
+        dragged = true;
+        go(dx < 0 ? 1 : -1);
+      }
+    });
+
+    stage.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+        e.preventDefault();
+        go(e.key === 'ArrowRight' ? 1 : -1);
+      }
+    });
+
+    window.addEventListener('resize', layout);
+    layout();
+  });
+</script>
+
+<style>
+  .carousel {
+    --w: 260px; /* photo width, recalculated by the script from the available space */
+    position: relative;
+  }
+
+  .stage {
+    position: relative;
+    height: calc(var(--w) * 0.75 + 2.75rem); /* photo (4:3) + caption */
+    perspective: 1100px;
+    overflow: hidden;
+    touch-action: pan-y; /* horizontal swipes go to the carousel, vertical ones scroll the page */
+    user-select: none;
+  }
+
+  .ring {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    transform-style: preserve-3d;
+    transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .slide {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: var(--w);
+    margin-left: calc(var(--w) / -2);
+    display: flex;
+    flex-direction: column;
+    backface-visibility: hidden; /* photos on the back of the ring stay invisible */
+    opacity: 0;
+    transition: opacity 0.7s ease, filter 0.7s ease;
+  }
+  .slide.is-near {
+    opacity: 0.45;
+    filter: grayscale(0.6) brightness(0.85);
+    cursor: pointer;
+  }
+  .slide.is-active {
+    opacity: 1;
+    filter: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ring,
+    .slide { transition: none; }
+  }
+
+  img,
+  .placeholder {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+  .caption {
+    padding: 0.5rem 0;
+    font-weight: bold;
+    text-align: center;
+  }
+
+  /* Arrows: hidden on touch screens (swipe instead), shown where there's a mouse. */
+  .nav {
+    display: none;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .nav {
+      display: grid;
+      place-items: center;
+      position: absolute;
+      top: calc(var(--w) * 0.375); /* middle of the photo */
+      transform: translateY(-50%);
+      z-index: 1;
+      width: 2.75rem;
+      height: 2.75rem;
+      border: 0;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.75);
+      color: #fff;
+      font-size: 1.6rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .prev { left: calc(50% - var(--w) / 2 - 1.375rem); }
+    .next { right: calc(50% - var(--w) / 2 - 1.375rem); }
+  }
+</style>

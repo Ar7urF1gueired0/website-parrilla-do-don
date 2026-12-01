@@ -1,0 +1,46 @@
+---
+// Option C: floating "Reservar mesa" button on phones/tablets (hidden on desktop and in options A/B).
+// Not shown on the reservation pages themselves.
+import Icon from './Icon.astro';
+import { getLangFromUrl, localizePath, stripLang, useTranslations } from '../i18n/utils';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const path = stripLang(Astro.url.pathname);
+const onReservationPage = path.startsWith('/reservas') || path.includes('/reservar');
+---
+
+{!onReservationPage && (
+  <a class="fab" href={localizePath('/reservas', lang)}>
+    <Icon name="calendar" size={20} />
+    <span>{t('unit.reserve')}</span>
+  </a>
+)}
+
+<style>
+  .fab {
+    display: none;
+    position: fixed;
+    right: 1rem;
+    bottom: calc(1rem + env(safe-area-inset-bottom));
+    z-index: 25;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 48px;
+    padding: 0 1.2rem;
+    border-radius: 999px;
+    background: #111;
+    color: #fff;
+    font-weight: bold;
+    text-decoration: none;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+  }
+  @media (max-width: 1023.98px) {
+    :global(html[data-nav='c']) .fab {
+      display: inline-flex;
+    }
+    :global(html.menu-open) .fab {
+      display: none;
+    }
+  }
+</style>

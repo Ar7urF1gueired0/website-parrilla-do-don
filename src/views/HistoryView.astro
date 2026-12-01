@@ -1,0 +1,33 @@
+---
+// Nossa história page: video + story text + fun facts about parrilla in general.
+import SectionPageView from './SectionPageView.astro';
+import { sectionPages } from '../data/sections';
+import { getLangFromUrl, useTranslations } from '../i18n/utils';
+
+const t = useTranslations(getLangFromUrl(Astro.url));
+---
+
+<SectionPageView page={sectionPages.historia}>
+  <div class="video placeholder">{t('historia.video')}</div>
+
+  <section aria-labelledby="historia-texto">
+    <h2 id="historia-texto">{t('historia.text')}</h2>
+    <p>{t('section.tbd')}</p>
+  </section>
+
+  <section id="curiosidades" aria-labelledby="historia-curiosidades">
+    <h2 id="historia-curiosidades">{t('historia.funFacts')}</h2>
+    <p>{t('section.tbd')}</p>
+  </section>
+</SectionPageView>
+
+<style>
+  .video {
+    width: 100%;
+    max-width: 900px;
+    aspect-ratio: 16 / 9;
+  }
+  section {
+    padding: 1.5rem 0 0;
+  }
+</style>

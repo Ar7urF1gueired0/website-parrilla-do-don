@@ -1,0 +1,12 @@
+---
+import SectionPageView from "../../views/SectionPageView.astro";
+import { sectionPages } from "../../data/sections";
+import { prefixedLangs } from "../../i18n/utils";
+
+// /en/eventos and /es/eventos
+export function getStaticPaths() {
+  return prefixedLangs.map((lang) => ({ params: { lang } }));
+}
+---
+
+<SectionPageView page={sectionPages.eventos} />

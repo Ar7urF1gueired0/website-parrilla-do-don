@@ -1,0 +1,13 @@
+---
+import ReservationView from '../../../views/ReservationView.astro';
+import { units, type Unit } from '../../../data/units';
+
+// /unidades/leopoldina/reservar, /unidades/continental/reservar
+export function getStaticPaths() {
+  return units.map((unit) => ({ params: { slug: unit.slug }, props: { unit } }));
+}
+
+const { unit } = Astro.props as { unit: Unit };
+---
+
+<ReservationView unit={unit} />

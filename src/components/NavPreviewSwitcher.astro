@@ -1,0 +1,58 @@
+---
+// TEMPORARY — lets you compare the mobile navigation options on a phone.
+// A = hamburger, B = bottom tab bar, C = hamburger + floating "Reservar mesa" (current default, set on <html data-nav> in BaseLayout).
+// Delete this component (and its line in BaseLayout) once an option is chosen.
+---
+
+<div class="nav-preview" aria-hidden="true">
+  <button type="button" data-set-nav="a">A</button>
+  <button type="button" data-set-nav="b">B</button>
+  <button type="button" data-set-nav="c">C</button>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-set-nav]').forEach((btn) =>
+    btn.addEventListener('click', () => {
+      const v = btn.dataset.setNav!;
+      document.documentElement.dataset.nav = v;
+      try { localStorage.setItem('navPreview', v); } catch {}
+    }),
+  );
+</script>
+
+<style>
+  .nav-preview {
+    position: fixed;
+    left: 0.5rem;
+    top: calc(var(--header-h) + 0.5rem);
+    z-index: 28;
+    display: flex;
+    gap: 2px;
+    padding: 2px;
+    border-radius: 999px;
+    background: rgba(200, 30, 30, 0.9);
+    font-size: 0.75rem;
+  }
+  button {
+    width: 2rem;
+    height: 2rem;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: #fff;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  :global(html[data-nav='a']) [data-set-nav='a'],
+  :global(html[data-nav='b']) [data-set-nav='b'],
+  :global(html[data-nav='c']) [data-set-nav='c'] {
+    background: #fff;
+    color: #b00;
+  }
+  :global(html.menu-open) .nav-preview {
+    display: none;
+  }
+  @media (min-width: 1024px) {
+    .nav-preview { display: none; }
+  }
+</style>
