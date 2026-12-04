@@ -1,19 +1,19 @@
 ---
-// Option C: floating "Reservar mesa" button on phones/tablets (hidden on desktop and in options A/B).
-// Not shown on the reservation pages themselves.
+// Option C: floating "Reservar pelo WhatsApp" button on phones/tablets (hidden on desktop and in options A/B).
+// Opens the unit chooser (WhatsAppChooser); falls back to the /reservas page without JavaScript.
+// Not shown on /reservas itself, which already lists the units.
 import Icon from './Icon.astro';
 import { getLangFromUrl, localizePath, stripLang, useTranslations } from '../i18n/utils';
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
-const path = stripLang(Astro.url.pathname);
-const onReservationPage = path.startsWith('/reservas') || path.includes('/reservar');
+const onReservationPage = stripLang(Astro.url.pathname).startsWith('/reservas');
 ---
 
 {!onReservationPage && (
-  <a class="fab" href={localizePath('/reservas', lang)}>
-    <Icon name="calendar" size={20} />
-    <span>{t('unit.reserve')}</span>
+  <a class="fab" href={localizePath('/reservas', lang)} data-wa-chooser>
+    <Icon name="whatsapp" size={20} />
+    <span>{t('reservas.whatsapp')}</span>
   </a>
 )}
 
@@ -26,14 +26,20 @@ const onReservationPage = path.startsWith('/reservas') || path.includes('/reserv
     z-index: 25;
     align-items: center;
     gap: 0.5rem;
-    min-height: 48px;
-    padding: 0 1.2rem;
+    min-height: 3.25rem;
+    padding: 0 1.4rem;
     border-radius: 999px;
-    background: #111;
-    color: #fff;
-    font-weight: bold;
+    background: var(--color-gold);
+    color: var(--color-bg);
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
     text-decoration: none;
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 8px 24px rgb(0 0 0 / 0.55), 0 0 0 1px rgb(0 0 0 / 0.3);
+  }
+  .fab:hover {
+    background: var(--color-gold-soft);
   }
   @media (max-width: 1023.98px) {
     :global(html[data-nav='c']) .fab {

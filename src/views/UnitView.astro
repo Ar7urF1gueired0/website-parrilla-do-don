@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { mapEmbedUrl, type Unit } from '../data/units';
+import { mapEmbedUrl, whatsappLink, type Unit } from '../data/units';
 import { getLangFromUrl, localizePath, useTranslations } from '../i18n/utils';
 
 interface Props {
@@ -15,12 +15,13 @@ const unitName = t('unit.name', { name: unit.name });
 
 <BaseLayout title={`${unitName} | ${t('site.title')}`}>
   <div class="page">
-    <a href={`${localizePath('/', lang)}#unidades`}>{t('unit.back')}</a>
+    <a class="link" href={`${localizePath('/', lang)}#unidades`}>{t('unit.back')}</a>
 
-    <h1>{unitName}</h1>
+    <h1 class="title-banner">{unitName}</h1>
 
     <div class="photos">
-      {[1, 2, 3].map((n) => <div class="placeholder">{t('unit.photo', { n })}</div>)}
+      {unit.facade && <img src={unit.facade} alt={t('unit.facade', { unit: unitName })} />}
+      {[1, 2, 3].slice(unit.facade ? 1 : 0).map((n) => <div class="placeholder">{t('unit.photo', { n })}</div>)}
     </div>
 
     <p>{unit.address}</p>
@@ -36,7 +37,8 @@ const unitName = t('unit.name', { name: unit.name });
     ></iframe>
 
     <p>
-      <a class="button" href={localizePath(`/unidades/${unit.slug}/reservar`, lang)}>{t('unit.reserve')}</a>
+      <!-- This unit is already chosen: straight to its WhatsApp, with the booking message typed. -->
+      <a class="button" href={whatsappLink(unit.whatsapp, t('reservas.message', { unit: unit.name }))} target="_blank" rel="noopener">{t('reservas.whatsapp')}</a>
     </p>
   </div>
 </BaseLayout>
@@ -47,7 +49,8 @@ const unitName = t('unit.name', { name: unit.name });
     grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
     gap: 0.5rem;
   }
-  .photos .placeholder { aspect-ratio: 4 / 3; }
+  .photos .placeholder,
+  .photos img { aspect-ratio: 4 / 3; width: 100%; object-fit: cover; }
   .map {
     width: 100%;
     height: 320px;

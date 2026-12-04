@@ -1,0 +1,256 @@
+@import "tailwindcss";
+
+/* Fonts are self-hosted (Fontsource): no request to Google, nothing to declare under LGPD. */
+@import "@fontsource/anton";
+@import "@fontsource/yellowtail";
+@import "@fontsource-variable/montserrat";
+@import "@fontsource/bebas-neue";
+
+/* Design tokens, taken from the brand's own pieces (logo, printed menu, pre-opening invite — see criativos/).
+   Use them as Tailwind classes (bg-bg, text-gold, font-display, ...) or as CSS variables (var(--color-gold)). */
+@theme {
+  --color-bg: #0e0b08;        /* warm near-black, page background */
+  --color-surface: #1a1511;   /* cards, sheets, menus */
+  --color-surface-2: #241d17; /* hover / raised surface */
+  --color-gold: #d2a65a;      /* brush banners, buttons, prices */
+  --color-gold-soft: #e2c48d; /* gold on hover */
+  --color-cream: #f2e8d5;     /* headings, logo */
+  --color-text: #e9e2d6;      /* body text */
+  --color-muted: #b3a998;     /* secondary text */
+  --color-line: rgb(210 166 90 / 0.22); /* dividers and borders */
+
+  --font-display: "Anton", Impact, sans-serif;               /* condensed uppercase headings (invite headline) */
+  --font-script: "Yellowtail", cursive;                      /* script accents ("Cardápio" on the printed menu) */
+  --font-sans: "Montserrat Variable", system-ui, sans-serif; /* body, buttons, navigation (invite details) */
+  --font-logo: "Bebas Neue", Impact, sans-serif;             /* text logo until the real file arrives */
+
+  --breakpoint-lg: 64rem; /* 1024px: desktop navigation */
+}
+
+@layer base {
+  :root {
+    --header-h: 4rem;
+    --tabbar-h: 3.75rem;
+    color-scheme: dark;
+  }
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  html.menu-open {
+    overflow: hidden; /* no page scrolling behind the open mobile menu */
+  }
+  body {
+    background: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    line-height: 1.02;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+    color: var(--color-cream);
+    text-wrap: balance;
+  }
+  /* Fluid sizes: grow smoothly from phone to desktop. */
+  h1 { font-size: clamp(2.3rem, 9vw, 3.75rem); }
+  h2 { font-size: clamp(1.9rem, 6.5vw, 2.75rem); margin-bottom: 1.25rem; }
+  h3 { font-size: clamp(1.35rem, 4vw, 1.75rem); }
+  p { text-wrap: pretty; }
+  p:not(:last-child) { margin-bottom: 1.25rem; } /* space before the next paragraph or button */
+  a { color: inherit; }
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
+  }
+  ::selection {
+    background: var(--color-gold);
+    color: var(--color-bg);
+  }
+}
+
+@layer components {
+  /* Page / section frame: one standard content width (72rem), 1.25rem gutter on phones.
+     The side padding grows on wide screens so everything inside lines up in one centered column. */
+  section,
+  .page {
+    padding-block: 3.5rem;
+    padding-inline: max(1.25rem, (100% - 72rem) / 2);
+  }
+  /* Sections nested inside a page don't add a second frame. */
+  :where(section, .page) :where(section) {
+    padding-inline: 0;
+  }
+  /* Keeps section titles from hiding under the sticky header when jumping to an anchor. */
+  section[id] { scroll-margin-top: var(--header-h); }
+
+  /* Title on a gold brush stroke, like the section headers of the printed menu.
+     The stroke is an SVG mask, so its color follows --banner-bg (themes change it). */
+  .title-banner {
+    display: block;
+    width: fit-content; /* stroke only as wide as the words, always on its own line */
+    padding: 0.2em 0.65em 0.12em;
+    background: var(--banner-bg, var(--color-gold));
+    color: var(--banner-fg, var(--color-bg));
+    -webkit-mask: var(--brush) center / 100% 100% no-repeat;
+    mask: var(--brush) center / 100% 100% no-repeat;
+    --brush: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 60' preserveAspectRatio='none'%3E%3Cpath d='M7 7 38 4l70 3 64-4 70 3 66-2 77 1-5 9 10 7-8 9 9 9-7 9 5 9-76-2-73 3-68-3-71 3-58-2-28 2 8-9-9-8 7-9-8-9 7-9z'/%3E%3Cpath d='M18 2h60l-2 2H20zM300 57h70l-3 2h-64z'/%3E%3C/svg%3E");
+  }
+
+  /* Script accent above or next to titles ("Parrilla argentina"). */
+  .kicker {
+    display: block;
+    font-family: var(--font-script);
+    font-size: clamp(1.6rem, 6vw, 2.1rem);
+    line-height: 1.1;
+    color: var(--accent, var(--color-gold));
+  }
+
+  /* Small uppercase label (footer "Contato", language label). */
+  .eyebrow {
+    font-family: var(--font-sans);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent, var(--color-gold));
+  }
+
+  /* Buttons: solid gold (main action) and outlined (secondary). Rounded, 48px tall = comfortable tap. */
+  .button,
+  .button-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    min-height: 3rem;
+    padding: 0 1.6rem;
+    border: 2px solid var(--color-gold);
+    border-radius: 999px;
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s, transform 0.2s;
+  }
+  .button {
+    background: var(--color-gold);
+    color: var(--color-bg);
+  }
+  .button:hover {
+    background: var(--color-gold-soft);
+    border-color: var(--color-gold-soft);
+  }
+  .button-outline {
+    background: transparent;
+    color: var(--color-cream);
+  }
+  .button-outline:hover {
+    background: var(--color-gold);
+    color: var(--color-bg);
+  }
+  .button:active,
+  .button-outline:active {
+    transform: scale(0.98);
+  }
+
+  /* Text link in gold ("Ver mais →", "← Voltar"). */
+  .link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--accent, var(--color-gold));
+  }
+  .link:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+  }
+
+  /* Shown where a photo will go. */
+  .placeholder {
+    display: grid;
+    place-items: center;
+    padding: 1rem;
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--color-muted);
+    background:
+      radial-gradient(ellipse at 30% 20%, rgb(210 166 90 / 0.12), transparent 60%),
+      var(--color-surface);
+    border: 1px solid var(--color-line);
+  }
+
+  /* Unit cards: 1 column on phones, side by side on wider screens. */
+  .unit-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+    gap: 1rem;
+  }
+
+  /* Section color themes, to alternate backgrounds on the homepage.
+     Default = dark (warm near-black). Add class="theme-cream" or "theme-gold" to a section:
+     text, titles, labels, links and buttons switch to dark ink so they stay readable.
+     Dark cards inside (unit cards, photo placeholders) keep their own dark look. */
+  .theme-cream,
+  .theme-gold {
+    --ink: var(--color-bg);
+    color: rgb(14 11 8 / 0.82);
+  }
+  .theme-cream {
+    --accent: #7a5718; /* darker gold: the normal gold is too faint on cream */
+    background: var(--color-cream);
+  }
+  .theme-gold {
+    --accent: var(--color-bg);
+    --banner-bg: var(--color-bg); /* brush banner turns dark on gold */
+    --banner-fg: var(--color-cream);
+    background: var(--color-gold);
+  }
+  :is(.theme-cream, .theme-gold) :is(h1, h2, h3) {
+    color: var(--ink);
+  }
+  :is(.theme-cream, .theme-gold) .title-banner {
+    color: var(--banner-fg, var(--color-bg));
+  }
+  :is(.theme-cream, .theme-gold) .link:hover {
+    color: var(--ink);
+  }
+  /* Main button turns dark with cream text; outlined button gets a dark border. */
+  :is(.theme-cream, .theme-gold) .button {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--color-cream);
+  }
+  :is(.theme-cream, .theme-gold) .button:hover {
+    background: var(--color-surface-2);
+    border-color: var(--color-surface-2);
+  }
+  :is(.theme-cream, .theme-gold) .button-outline {
+    border-color: var(--ink);
+    color: var(--ink);
+  }
+  :is(.theme-cream, .theme-gold) .button-outline:hover {
+    background: var(--ink);
+    color: var(--color-cream);
+  }
+}
+
+/* Room at the bottom so the tab bar (B) / floating button (C) never cover the footer. */
+@media (max-width: 1023.98px) {
+  html[data-nav="b"] body { padding-bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom)); }
+  html[data-nav="c"] body { padding-bottom: 5.5rem; }
+}

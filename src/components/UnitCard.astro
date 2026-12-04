@@ -4,16 +4,17 @@ import { getLangFromUrl, useTranslations } from '../i18n/utils';
 
 interface Props {
   unit: Unit;
-  href: string; // where the card leads (unit page, or its reservation page)
+  href: string; // where the card leads (unit page, or the unit's WhatsApp)
+  external?: boolean; // opens in a new tab/app (WhatsApp)
 }
 
-const { unit, href } = Astro.props;
+const { unit, href, external = false } = Astro.props;
 const t = useTranslations(getLangFromUrl(Astro.url));
 const unitName = t('unit.name', { name: unit.name });
 const alt = t('unit.facade', { unit: unitName });
 ---
 
-<a class="unit-card" href={href}>
+<a class="unit-card" href={href} target={external ? '_blank' : undefined} rel={external ? 'noopener' : undefined}>
   {unit.facade ? (
     <img src={unit.facade} alt={alt} loading="lazy" />
   ) : (
@@ -27,15 +28,20 @@ const alt = t('unit.facade', { unit: unitName });
     display: flex;
     flex-direction: column;
     text-decoration: none;
-    border: 1px solid #ccc;
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
     overflow: hidden;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
   }
   /* Grow slightly on hover (mouse) and on keyboard focus. */
   .unit-card:hover,
   .unit-card:focus-visible {
-    transform: scale(1.04);
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+    transform: scale(1.03);
+    border-color: var(--color-gold);
+    box-shadow: 0 10px 30px rgb(0 0 0 / 0.5);
+  }
+  .unit-card .placeholder {
+    border: 0;
   }
   @media (prefers-reduced-motion: reduce) {
     .unit-card { transition: none; }
@@ -47,7 +53,12 @@ const alt = t('unit.facade', { unit: unitName });
     object-fit: cover;
   }
   .name {
-    padding: 0.75rem 1rem;
-    font-weight: bold;
+    padding: 0.9rem 1.1rem;
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    line-height: 1.2;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--color-cream);
   }
 </style>

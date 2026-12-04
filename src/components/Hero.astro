@@ -1,0 +1,181 @@
+---
+// Homepage hero. Design comes from the brand's own pieces (logo, printed menu, invite):
+// full-bleed photo darkened behind a centered block — script accent, big condensed uppercase title,
+// short text, two rounded buttons — and a gold band below listing what the house serves (from the menu).
+// Same composition on phones and desktop; only sizes change.
+// Photo paths live in src/data/hero.ts; without them a warm glow stands in.
+import Icon from './Icon.astro';
+import { hero } from '../data/hero';
+import { getLangFromUrl, localizePath, useTranslations } from '../i18n/utils';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const bandItems = t('hero.band').split(' · ');
+---
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="media" aria-hidden={hero.image || hero.imageMobile ? undefined : 'true'}>
+    {hero.image || hero.imageMobile ? (
+      <picture>
+        {hero.imageMobile && <source media="(max-width: 1023.98px)" srcset={hero.imageMobile} />}
+        <img src={hero.image ?? hero.imageMobile} alt={t('hero.imageAlt')} fetchpriority="high" decoding="async" />
+      </picture>
+    ) : (
+      <div class="glow"></div>
+    )}
+  </div>
+
+  <div class="content">
+    <span class="kicker">{t('hero.kicker')}</span>
+    <h1 id="hero-title">{t('hero.title')}</h1>
+    <p class="lead">{t('hero.text')}</p>
+    <div class="actions">
+      <a class="button" href={localizePath('/reservas', lang)} data-wa-chooser>
+        <Icon name="whatsapp" size={18} />
+        <span>{t('reservas.whatsapp')}</span>
+      </a>
+      <a class="button-outline" href={localizePath('/cardapio', lang)}>{t('hero.menu')}</a>
+    </div>
+  </div>
+</section>
+
+<!-- Gold band with what the house serves. Scrolls slowly; the list is repeated so the loop is seamless. -->
+<div class="band" role="region" aria-label={t('hero.bandLabel')}>
+  <div class="band-track">
+    {[0, 1].map((copy) => (
+      <ul aria-hidden={copy === 1 ? 'true' : undefined}>
+        {bandItems.map((item) => <li>{item}</li>)}
+      </ul>
+    ))}
+  </div>
+</div>
+
+<style>
+  /* Phones first ------------------------------------------------------------ */
+  .hero {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: min(calc(100svh - var(--header-h)), 46rem);
+    padding-block: 4rem;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  .media {
+    position: absolute;
+    inset: 0;
+    background: var(--color-surface);
+  }
+  .media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 60%;
+  }
+  /* Darkens the photo so the text reads well, a bit more at the edges (vignette). */
+  .media::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at center, rgb(14 11 8 / 0.3) 0%, rgb(14 11 8 / 0.72) 80%),
+      linear-gradient(to bottom, rgb(14 11 8 / 0.15), rgb(14 11 8 / 0.5));
+  }
+  /* Stand-in while there's no photo: embers-like warm light. */
+  .glow {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 55% 45% at 50% 65%, rgb(214 110 40 / 0.4), transparent 70%),
+      var(--color-surface);
+  }
+
+  .content {
+    position: relative;
+    max-width: 44rem;
+  }
+  .kicker {
+    margin-bottom: 0.4rem;
+  }
+  h1 {
+    font-size: clamp(3rem, 15vw, 6.5rem);
+    line-height: 0.95;
+    margin-bottom: 1.25rem;
+    text-shadow: 0 2px 24px rgb(0 0 0 / 0.5);
+  }
+  .lead {
+    max-width: 32rem;
+    margin: 0 auto 2rem;
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: var(--color-text);
+    text-shadow: 0 1px 12px rgb(0 0 0 / 0.8); /* stays readable over the lighter photo */
+  }
+  .actions {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+    max-width: 22rem;
+    margin-inline: auto;
+  }
+
+  /* Gold band ---------------------------------------------------------------- */
+  .band {
+    overflow: hidden;
+    background: var(--color-gold);
+    color: var(--color-bg);
+  }
+  .band-track {
+    display: flex;
+    width: max-content;
+    animation: band-scroll 40s linear infinite;
+  }
+  .band ul {
+    display: flex;
+    flex-shrink: 0;
+  }
+  .band li {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    padding: 0.7rem 0 0.6rem 1.25rem;
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .band li::after {
+    content: '✦';
+    font-size: 0.7em;
+  }
+  @keyframes band-scroll {
+    to { transform: translateX(-50%); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .band-track { animation: none; }
+  }
+
+  /* Wider screens ------------------------------------------------------------ */
+  @media (min-width: 640px) {
+    .actions {
+      flex-direction: row;
+      justify-content: center;
+      max-width: none;
+    }
+  }
+  @media (min-width: 1024px) {
+    .hero {
+      min-height: min(calc(100svh - var(--header-h) - 3rem), 48rem);
+    }
+    .media img {
+      object-position: 70% 50%;
+    }
+    .band li {
+      font-size: 1.35rem;
+      padding-block: 0.85rem 0.75rem;
+    }
+  }
+</style>

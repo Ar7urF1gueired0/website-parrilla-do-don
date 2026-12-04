@@ -1,9 +1,11 @@
 ---
+import '../styles/global.css'; // Tailwind + design tokens + fonts + base styles
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import TabBar from '../components/TabBar.astro';
 import ReserveFab from '../components/ReserveFab.astro';
 import NavPreviewSwitcher from '../components/NavPreviewSwitcher.astro';
+import WhatsAppChooser from '../components/WhatsAppChooser.astro';
 import { languages } from '../i18n/ui';
 import { getLangFromUrl, localizePath, stripLang, useTranslations } from '../i18n/utils';
 
@@ -22,6 +24,7 @@ const basePath = stripLang(Astro.url.pathname);
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0e0b08" />
     <title>{title}</title>
     {Object.entries(languages).map(([code, { htmlLang }]) => (
       <link rel="alternate" hreflang={htmlLang} href={localizePath(basePath, code as keyof typeof languages)} />
@@ -48,32 +51,7 @@ const basePath = stripLang(Astro.url.pathname);
     <Footer />
     <TabBar />
     <ReserveFab />
+    <WhatsAppChooser />
     <NavPreviewSwitcher />
   </body>
 </html>
-
-<style is:global>
-  :root {
-    --header-h: 3.5rem;
-    --tabbar-h: 3.75rem;
-  }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  html.menu-open { overflow: hidden; } /* no page scrolling behind the open mobile menu */
-  body { margin: 0; font-family: system-ui, sans-serif; }
-  a { color: inherit; }
-  section, .page { padding: 2rem 1rem; }
-  /* Keeps section titles from hiding under the sticky header when jumping to an anchor. */
-  section[id] { scroll-margin-top: calc(var(--header-h) + 0.5rem); }
-  main > section[id] { min-height: 60vh; border-bottom: 1px solid #ddd; } /* homepage sections only */
-  .placeholder { background: #ccc; display: grid; place-items: center; color: #555; }
-  /* Unit cards: 1 column on phones, side by side on wider screens. */
-  .unit-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 280px)); gap: 1rem; }
-  .button { display: inline-block; padding: 0.75rem 1.25rem; background: #111; color: #fff; text-decoration: none; }
-
-  /* Room at the bottom so the tab bar (B) / floating button (C) never cover the footer. */
-  @media (max-width: 1023.98px) {
-    html[data-nav='b'] body { padding-bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom)); }
-    html[data-nav='c'] body { padding-bottom: 5rem; }
-  }
-</style>

@@ -17,8 +17,8 @@ const title = t(page.titleKey);
 
 <BaseLayout title={`${title} | ${t('site.title')}`}>
   <div class="page">
-    <a href={`${localizePath('/', lang)}#${page.slug}`}>{t('page.backHome')}</a>
-    <h1>{title}</h1>
+    <a class="link" href={`${localizePath('/', lang)}#${page.slug}`}>{t('page.backHome')}</a>
+    <h1 class="title-banner">{title}</h1>
     <slot>
       <p>{t('section.tbd')}</p>
     </slot>

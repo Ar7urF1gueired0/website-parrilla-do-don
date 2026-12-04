@@ -15,6 +15,7 @@ export const units: Unit[] = [
     address: 'Av. Imperatriz Leopoldina, 491 - Vila Leopoldina, São Paulo - SP',
     phone: '(11) 0000-0000',
     whatsapp: '5511900000000',
+    facade: '/images/units/leopoldina-fachada.webp', // AI-generated stand-in (MVP)
   },
   {
     slug: 'continental',
@@ -22,8 +23,13 @@ export const units: Unit[] = [
     address: 'R. Eugênio Pinto Moreira, Box 2 Loja 16 e 17 - Parque Continental, São Paulo - SP',
     phone: '(11) 0000-0000',
     whatsapp: '5511900000000',
+    facade: '/images/units/continental-fachada.webp', // AI-generated stand-in (MVP)
   },
 ];
+
+/** WhatsApp chat link, optionally with a message already typed for the visitor. */
+export const whatsappLink = (number: string, text?: string) =>
+  `https://wa.me/${number}${text ? `?text=${encodeURIComponent(text)}` : ''}`;
 
 // Google Maps embed that works without an API key.
 export const mapEmbedUrl = (address: string) =>

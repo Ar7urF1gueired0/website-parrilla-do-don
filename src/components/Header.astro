@@ -1,8 +1,9 @@
 ---
-// Desktop (≥1024px): logo + links + flags in one row.
-// Mobile: logo + ☰ button that opens a full-screen menu (links + flags).
+// Desktop (≥1024px): logo + links + WhatsApp booking button + flags in one row.
+// Mobile: logo + round ☰ button that opens a full-screen menu (links + flags).
 // The same menu is opened by the "Mais" tab in the bottom tab bar (option B).
 import LanguageSwitcher from './LanguageSwitcher.astro';
+import Logo from './Logo.astro';
 import Icon from './Icon.astro';
 import { getNavLinks } from '../data/nav';
 import { getLangFromUrl, localizePath, useTranslations } from '../i18n/utils';
@@ -13,39 +14,48 @@ const links = getNavLinks(lang);
 ---
 
 <header class="site-header">
-  <a href={localizePath('/', lang)} class="logo">PARRILLA DO DON</a>
+  <div class="inner">
+    <Logo />
 
-  <nav class="desktop-nav" aria-label={t('nav.label')}>
-    {links.map((l) => <a href={l.href}>{t(l.key)}</a>)}
-  </nav>
-  <div class="desktop-lang">
-    <LanguageSwitcher />
+    <nav class="desktop-nav" aria-label={t('nav.label')}>
+      {links.filter((l) => l.id !== 'reservas').map((l) => <a href={l.href}>{t(l.key)}</a>)}
+    </nav>
+    <!-- Desktop: "Reservas" becomes a button that opens the WhatsApp unit chooser. -->
+    <a class="desktop-cta button" href={localizePath('/reservas', lang)} data-wa-chooser>
+      <Icon name="whatsapp" size={18} />
+      <span class="cta-short">{t('reservas.short')}</span>
+      <span class="cta-long">{t('reservas.whatsapp')}</span>
+    </a>
+    <div class="desktop-lang">
+      <LanguageSwitcher />
+    </div>
+
+    <button
+      class="menu-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+      aria-label={t('menu.open')}
+      data-menu-toggle
+      data-label-open={t('menu.open')}
+      data-label-close={t('menu.close')}
+    >
+      <span data-icon-open><Icon name="menu" size={22} /></span>
+      <span data-icon-close hidden><Icon name="x" size={22} /></span>
+    </button>
   </div>
-
-  <button
-    class="menu-toggle"
-    type="button"
-    aria-expanded="false"
-    aria-controls="mobile-menu"
-    aria-label={t('menu.open')}
-    data-menu-toggle
-    data-label-open={t('menu.open')}
-    data-label-close={t('menu.close')}
-  >
-    <span data-icon-open><Icon name="menu" size={26} /></span>
-    <span data-icon-close hidden><Icon name="x" size={26} /></span>
-  </button>
 </header>
 
 <div id="mobile-menu" class="mobile-menu" data-mobile-menu hidden>
   <nav aria-label={t('nav.label')}>
     <ul>
       {links.map((l) => (
-        <li><a href={l.href}>{t(l.key)}</a></li>
+        <li><a href={l.href} data-wa-chooser={l.id === 'reservas' ? '' : undefined}>{t(l.key)}</a></li>
       ))}
     </ul>
   </nav>
   <div class="mobile-lang">
+    <span class="eyebrow">{t('lang.switch')}</span>
     <LanguageSwitcher />
   </div>
 </div>
@@ -58,7 +68,7 @@ const links = getNavLinks(lang);
 
   const setOpen = (open: boolean) => {
     menu.hidden = !open;
-    document.documentElement.classList.toggle('menu-open', open); // locks page scroll (see BaseLayout)
+    document.documentElement.classList.toggle('menu-open', open); // locks page scroll (see global.css)
     toggles.forEach((btn) => {
       btn.setAttribute('aria-expanded', String(open));
       btn.querySelector('[data-icon-open]')?.toggleAttribute('hidden', open);
@@ -82,34 +92,37 @@ const links = getNavLinks(lang);
     top: 0;
     z-index: 30;
     height: var(--header-h);
+    background: rgb(14 11 8 / 0.88);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--color-line);
+  }
+  .inner {
     display: flex;
     align-items: center;
-    gap: 1.25rem;
-    padding: 0 1rem;
-    background: #111;
-    color: #fff;
+    gap: 1.5rem;
+    height: 100%;
+    padding-inline: max(1.25rem, (100% - 72rem) / 2); /* same content column as the page (global.css) */
   }
-  .logo {
-    font-weight: bold;
-    white-space: nowrap;
+  .inner > :global(.logo) {
     margin-right: auto;
-    text-decoration: none;
   }
 
   /* Mobile first: only logo + ☰ */
   .desktop-nav,
+  .desktop-cta,
   .desktop-lang {
     display: none;
   }
   .menu-toggle {
     display: grid;
     place-items: center;
-    width: 44px;
-    height: 44px;
-    margin-right: -0.5rem;
-    background: none;
-    border: 0;
-    color: inherit;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid var(--color-line);
+    border-radius: 50%;
+    background: var(--color-surface);
+    color: var(--color-cream);
     cursor: pointer;
   }
   .menu-toggle span {
@@ -131,9 +144,8 @@ const links = getNavLinks(lang);
     bottom: 0;
     z-index: 29;
     overflow-y: auto;
-    padding: 0.5rem 1rem 2rem;
-    background: #111;
-    color: #fff;
+    padding: 1rem 1.25rem 2rem;
+    background: var(--color-bg);
   }
   .mobile-menu[hidden] {
     display: none;
@@ -141,20 +153,25 @@ const links = getNavLinks(lang);
   :global(html[data-nav='b']) .mobile-menu {
     bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom)); /* keep the tab bar visible */
   }
-  .mobile-menu ul {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
   .mobile-menu li a {
     display: block;
-    padding: 1rem 0;
-    font-size: 1.2rem;
+    padding: 0.85rem 0;
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    line-height: 1.2;
+    text-transform: uppercase;
+    color: var(--color-cream);
     text-decoration: none;
-    border-bottom: 1px solid #2a2a2a;
+    border-bottom: 1px solid var(--color-line);
+  }
+  .mobile-menu li a:hover {
+    color: var(--color-gold);
   }
   .mobile-lang {
-    margin-top: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 2rem;
   }
 
   /* Desktop */
@@ -163,15 +180,37 @@ const links = getNavLinks(lang);
     .desktop-lang {
       display: flex;
     }
+    .desktop-cta {
+      display: inline-flex;
+      min-height: 2.5rem;
+      padding: 0 1.1rem;
+      font-size: 0.75rem;
+    }
     .desktop-nav {
       gap: 1.25rem;
     }
+    /* Short "Reservar" label while space is tight, full "Reservar pelo WhatsApp" on wide screens. */
+    .cta-long {
+      display: none;
+    }
+    @media (min-width: 1280px) {
+      .desktop-nav { gap: 1.75rem; }
+      .cta-short { display: none; }
+      .cta-long { display: inline; }
+    }
     .desktop-nav a {
+      padding: 0.5rem 0;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
       white-space: nowrap;
       text-decoration: none;
+      color: var(--color-text);
+      transition: color 0.2s;
     }
     .desktop-nav a:hover {
-      text-decoration: underline;
+      color: var(--color-gold);
     }
     .menu-toggle,
     :global(html[data-nav='b']) .menu-toggle,

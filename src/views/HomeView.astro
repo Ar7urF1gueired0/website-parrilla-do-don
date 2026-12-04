@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
 import UnitCard from '../components/UnitCard.astro';
 import SteakCarousel from '../components/SteakCarousel.astro';
 import { units } from '../data/units';
@@ -12,19 +13,18 @@ const pageUrl = (slug: string) => localizePath(`/${slug}`, lang);
 ---
 
 <BaseLayout>
-  <section class="hero placeholder" aria-label={t('hero.label')}>
-    {t('hero.placeholder')}
-  </section>
+  <Hero />
 
-  <section id="unidades">
-    <h2>{t('nav.unidades')}</h2>
+  <!-- Section backgrounds alternate: dark → cream → dark → gold → dark → cream (themes in global.css). -->
+  <section id="unidades" class="theme-cream">
+    <h2 class="title-banner">{t('nav.unidades')}</h2>
     <div class="unit-grid">
       {units.map((u) => <UnitCard unit={u} href={localizePath(`/unidades/${u.slug}`, lang)} />)}
     </div>
   </section>
 
   <section id={sectionPages.cardapio.slug}>
-    <h2>{t('nav.cardapio')}</h2>
+    <h2 class="title-banner">{t('nav.cardapio')}</h2>
     <!-- Carousel and "Cardápio completo" side by side on wider screens, stacked on phones. -->
     <div class="menu-feature">
       <SteakCarousel />
@@ -34,28 +34,26 @@ const pageUrl = (slug: string) => localizePath(`/${slug}`, lang);
     </div>
   </section>
 
-  <section id={sectionPages.eventos.slug}>
-    <h2>{t('nav.eventos')}</h2>
+  <section id={sectionPages.eventos.slug} class="theme-gold">
+    <h2 class="title-banner">{t('nav.eventos')}</h2>
     <p>{t('section.tbd')}</p>
-    <a href={pageUrl(sectionPages.eventos.slug)}>{t('section.more')}</a>
+    <a class="link" href={pageUrl(sectionPages.eventos.slug)}>{t('section.more')}</a>
   </section>
 
   <section id="reservas">
-    <h2>{t('nav.reservas')}</h2>
+    <h2 class="title-banner">{t('nav.reservas')}</h2>
     <p>{t('reservas.chooseUnit')}</p>
-    <a class="button" href={localizePath('/reservas', lang)}>{t('unit.reserve')}</a>
+    <a class="button" href={localizePath('/reservas', lang)} data-wa-chooser>{t('reservas.whatsapp')}</a>
   </section>
 
-  <section id={sectionPages.historia.slug}>
-    <h2>{t('nav.historia')}</h2>
+  <section id={sectionPages.historia.slug} class="theme-cream">
+    <h2 class="title-banner">{t('nav.historia')}</h2>
     <p>{t('section.tbd')}</p>
-    <a href={pageUrl(sectionPages.historia.slug)}>{t('section.more')}</a>
+    <a class="link" href={pageUrl(sectionPages.historia.slug)}>{t('section.more')}</a>
   </section>
 </BaseLayout>
 
 <style>
-  .hero { min-height: 70vh; }
-
   .menu-feature {
     display: grid;
     gap: 1.5rem;

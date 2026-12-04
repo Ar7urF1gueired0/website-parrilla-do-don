@@ -11,7 +11,8 @@ const t = useTranslations(lang);
 
 <div class="carousel" data-carousel role="region" aria-roledescription="carousel" aria-label={t('carousel.label')}>
   <div class="stage" data-stage tabindex="0">
-    <ul class="ring" data-ring>
+    <!-- Not "ring": that name is a Tailwind utility (draws a 1px outline). -->
+    <ul class="carousel-ring" data-ring>
       {steaks.map((s, i) => (
         <li
           class:list={['slide', { 'is-active': i === 0 }]}
@@ -133,7 +134,7 @@ const t = useTranslations(lang);
     user-select: none;
   }
 
-  .ring {
+  .carousel-ring {
     position: absolute;
     inset: 0;
     margin: 0;
@@ -165,7 +166,7 @@ const t = useTranslations(lang);
     filter: none;
   }
   @media (prefers-reduced-motion: reduce) {
-    .ring,
+    .carousel-ring,
     .slide { transition: none; }
   }
 

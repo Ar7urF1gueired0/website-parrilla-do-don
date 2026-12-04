@@ -3,3 +3,7 @@ dist/
 .astro/
 .env
 .DS_Store
+criativos/
+
+# Notes for Claude Code (kept local, not versioned)
+CLAUDE.md

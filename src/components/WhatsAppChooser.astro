@@ -1,0 +1,153 @@
+---
+// "Which unit?" chooser for booking on WhatsApp. Included once in BaseLayout.
+// Any link with [data-wa-chooser] opens it (header button, floating button, tab bar,
+// mobile menu, homepage section). Those links point to /reservas, which still works without JavaScript.
+// Phones: slides up from the bottom. Desktop: centered box.
+import Icon from './Icon.astro';
+import { units, whatsappLink } from '../data/units';
+import { getLangFromUrl, useTranslations } from '../i18n/utils';
+
+const t = useTranslations(getLangFromUrl(Astro.url));
+---
+
+<dialog class="wa-chooser" data-wa-dialog aria-labelledby="wa-chooser-title">
+  <div class="head">
+    <h2 id="wa-chooser-title">{t('reservas.chooserTitle')}</h2>
+    <button type="button" class="close" data-wa-close aria-label={t('reservas.close')}>
+      <Icon name="x" size={22} />
+    </button>
+  </div>
+  <ul>
+    {units.map((u) => {
+      const unitName = t('unit.name', { name: u.name });
+      return (
+        <li>
+          <a href={whatsappLink(u.whatsapp, t('reservas.message', { unit: u.name }))} target="_blank" rel="noopener">
+            <Icon name="whatsapp" size={22} />
+            <span class="name">{unitName}</span>
+            <span class="address">{u.address}</span>
+          </a>
+        </li>
+      );
+    })}
+  </ul>
+</dialog>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('[data-wa-dialog]')!;
+
+  document.addEventListener('click', (e) => {
+    const trigger = (e.target as Element).closest('[data-wa-chooser]');
+    if (!trigger) return;
+    e.preventDefault();
+    dialog.showModal();
+  });
+
+  dialog.querySelector('[data-wa-close]')!.addEventListener('click', () => dialog.close());
+  // Tapping the dark area around the box closes it.
+  dialog.addEventListener('click', (e) => e.target === dialog && dialog.close());
+  // Close after choosing a unit (WhatsApp opens in another tab/app).
+  dialog.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => dialog.close()));
+</script>
+
+<style>
+  .wa-chooser {
+    width: 100%;
+    max-width: 100%;
+    margin: auto 0 0; /* phones: stuck to the bottom of the screen */
+    padding: 1rem 1rem calc(1.25rem + env(safe-area-inset-bottom));
+    border: 0;
+    border-top: 1px solid var(--color-line);
+    border-radius: 1rem 1rem 0 0;
+    background: var(--color-surface);
+    color: var(--color-text);
+  }
+  .wa-chooser::backdrop {
+    background: rgb(0 0 0 / 0.7);
+    backdrop-filter: blur(2px);
+  }
+  .wa-chooser[open] {
+    animation: slide-up 0.25s ease-out;
+  }
+  @keyframes slide-up {
+    from { transform: translateY(100%); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .wa-chooser[open] { animation: none; }
+  }
+
+  .head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+  }
+  h2 {
+    margin: 0;
+    font-size: 1.6rem;
+  }
+  .close {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin-right: -0.5rem;
+    border: 0;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.6rem;
+  }
+  a {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 0.75rem;
+    align-items: center;
+    min-height: 56px;
+    padding: 0.9rem 1rem;
+    border: 1px solid var(--color-line);
+    background: var(--color-bg);
+    text-decoration: none;
+    transition: border-color 0.2s, background-color 0.2s;
+  }
+  a:hover,
+  a:focus-visible {
+    border-color: var(--color-gold);
+    background: var(--color-surface-2);
+  }
+  a :global(svg) {
+    grid-row: span 2;
+    color: var(--color-gold);
+  }
+  .name {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    line-height: 1.2;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--color-cream);
+  }
+  .address {
+    font-size: 0.82rem;
+    line-height: 1.4;
+    color: var(--color-muted);
+  }
+
+  @media (min-width: 1024px) {
+    .wa-chooser {
+      max-width: 26rem;
+      margin: auto;
+      border: 1px solid var(--color-line);
+      border-radius: 0;
+      padding-bottom: 1.25rem;
+    }
+    .wa-chooser[open] { animation: none; }
+  }
+</style>
