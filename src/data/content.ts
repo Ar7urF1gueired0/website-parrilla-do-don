@@ -34,6 +34,28 @@ export const homeTeasers: L<{ unidades: string; cardapio: string; eventos: strin
   },
 };
 
+// Homepage Eventos section: four quick facts with icons, under the text (from the owners' event sheet).
+export const homeEventFacts: L<{ icon: 'users' | 'beer' | 'cake' | 'tag'; text: string }[]> = {
+  pt: [
+    { icon: 'users', text: 'Até 27 pessoas' },
+    { icon: 'beer', text: 'Happy hour' },
+    { icon: 'cake', text: 'Aniversários' },
+    { icon: 'tag', text: 'A partir de R$ 155 por pessoa' },
+  ],
+  en: [
+    { icon: 'users', text: 'Up to 27 guests' },
+    { icon: 'beer', text: 'Happy hours' },
+    { icon: 'cake', text: 'Birthdays' },
+    { icon: 'tag', text: 'From R$ 155 per person' },
+  ],
+  es: [
+    { icon: 'users', text: 'Hasta 27 personas' },
+    { icon: 'beer', text: 'After office' },
+    { icon: 'cake', text: 'Cumpleaños' },
+    { icon: 'tag', text: 'Desde R$ 155 por persona' },
+  ],
+};
+
 // Eventos page. Event space info comes from the owners' sheet
 // "Espaço de Eventos – Parrilla do Don Vila Leopoldina" (2026-12-07). Only the Leopoldina unit has it.
 export const eventSpaceUnit = 'leopoldina';

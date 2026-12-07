@@ -6,7 +6,9 @@ import SteakCarousel from '../components/SteakCarousel.astro';
 import { units, whatsappLink } from '../data/units';
 import { restaurantSchema } from '../data/schema';
 import { sectionPages } from '../data/sections';
-import { events, eventSpaceUnit, homeTeasers } from '../data/content';
+import { menuFilters } from '../data/menu';
+import Icon from '../components/Icon.astro';
+import { events, eventSpaceUnit, homeEventFacts, homeTeasers } from '../data/content';
 import { getLangFromUrl, localizePath, useTranslations } from '../i18n/utils';
 
 const lang = getLangFromUrl(Astro.url);
@@ -16,6 +18,10 @@ const pageUrl = (slug: string) => localizePath(`/${slug}`, lang);
 // Events: straight to the WhatsApp of the unit that has the event space.
 const eventUnit = units.find((u) => u.slug === eventSpaceUnit)!;
 const eventsLink = whatsappLink(eventUnit.whatsapp, events[lang].message.replace('{unit}', eventUnit.name));
+// Cardápio shortcuts: the menu page's filters (minus Infantil / Sem álcool), each jumping to its first category.
+const menuShortcuts = [...menuFilters.comidas, ...menuFilters.bebidas]
+  .filter((f) => f.id !== 'f-infantil' && f.id !== 'f-sem-alcool')
+  .map((f) => ({ title: f.title[lang], category: f.categories[0] }));
 ---
 
 <BaseLayout schema={units.map((u) => restaurantSchema(u, Astro.site, localizePath(`/unidades/${u.slug}`, lang)))}>
@@ -26,41 +32,93 @@ const eventsLink = whatsappLink(eventUnit.whatsapp, events[lang].message.replace
     <h2 class="title-banner">{t('nav.unidades')}</h2>
     <p class="lead">{teaser.unidades}</p>
     <div class="unit-grid">
-      {units.map((u) => <UnitCard unit={u} href={localizePath(`/unidades/${u.slug}`, lang)} />)}
+      {units.map((u) => <UnitCard unit={u} href={localizePath(`/unidades/${u.slug}`, lang)} cta={t('unit.see')} />)}
     </div>
   </section>
 
-  <section id={sectionPages.cardapio.slug}>
-    <h2 class="title-banner">{t('nav.cardapio')}</h2>
-    <p class="lead">{teaser.cardapio}</p>
-    <!-- Carousel and "Cardápio completo" side by side on wider screens, stacked on phones. -->
+  <!-- Cardápio: warm ember glow behind the carousel. Phones: text → carousel → shortcuts → button.
+       From 900px: text, shortcuts and button on the left, carousel on the right. -->
+  <section id={sectionPages.cardapio.slug} class="menu-section">
     <div class="menu-feature">
-      <SteakCarousel />
-      <div class="menu-cta">
-        <a class="button" href={pageUrl(sectionPages.cardapio.slug)}>{t('cardapio.full')}</a>
+      <div class="menu-text">
+        <h2 class="title-banner">{t('nav.cardapio')}</h2>
+        <p class="lead">{teaser.cardapio}</p>
+      </div>
+      <div class="menu-carousel">
+        <SteakCarousel />
+      </div>
+      <div class="menu-more">
+        <span class="eyebrow">{t('cardapio.browse')}</span>
+        <ul class="shortcuts">
+          {menuShortcuts.map((s) => (
+            <li><a href={`${pageUrl(sectionPages.cardapio.slug)}#${s.category}`}>{s.title}</a></li>
+          ))}
+        </ul>
+        <a class="button" href={pageUrl(sectionPages.cardapio.slug)}>
+          <Icon name="book" size={18} />
+          <span>{t('cardapio.full')}</span>
+        </a>
       </div>
     </div>
   </section>
 
+  <!-- Eventos: text + quick facts next to a photo of the room (photo first on phones, on the right from 900px). -->
   <section id={sectionPages.eventos.slug} class="theme-gold">
-    <h2 class="title-banner">{t('nav.eventos')}</h2>
-    <p class="lead">{teaser.eventos}</p>
-    <div class="actions">
-      <a class="button" href={pageUrl(sectionPages.eventos.slug)}>{t('events.seeSpace')}</a>
-      <a class="link" href={eventsLink} target="_blank" rel="noopener" data-reserve>{events[lang].cta}</a>
+    <div class="split">
+      <div class="split-text">
+        <h2 class="title-banner">{t('nav.eventos')}</h2>
+        <p class="lead">{teaser.eventos}</p>
+        <ul class="facts">
+          {homeEventFacts[lang].map((f) => (
+            <li>
+              <span class="fact-icon"><Icon name={f.icon} size={20} /></span>
+              <span>{f.text}</span>
+            </li>
+          ))}
+        </ul>
+        <div class="actions">
+          <a class="button" href={pageUrl(sectionPages.eventos.slug)}>{t('events.seeSpace')}</a>
+          <a class="link" href={eventsLink} target="_blank" rel="noopener" data-reserve>{events[lang].cta}</a>
+        </div>
+      </div>
+      <figure class="framed">
+        <img src="/images/home/home-eventos.webp" alt={t('home.eventsPhoto')} width="1344" height="756" loading="lazy" decoding="async" />
+      </figure>
     </div>
   </section>
 
-  <section id="reservas">
-    <h2 class="title-banner">{t('nav.reservas')}</h2>
-    <p class="lead">{t('reservas.chooseUnit')}</p>
-    <a class="button" href={localizePath('/reservas', lang)} data-wa-chooser>{t('reservas.whatsapp')}</a>
+  <!-- Reservas: full-width darkened photo of the grill behind a centered call to action. -->
+  <section id="reservas" class="photo-band">
+    <img class="band-bg" src="/images/home/home-reservas.webp" alt="" loading="lazy" decoding="async" />
+    <div class="band-content">
+      <span class="eyebrow">{units.map((u) => u.name).join(' · ')}</span>
+      <h2 class="title-banner">{t('nav.reservas')}</h2>
+      <p class="lead">{t('reservas.chooseUnit')}</p>
+      <a class="button" href={localizePath('/reservas', lang)} data-wa-chooser>
+        <Icon name="whatsapp" size={18} />
+        <span>{t('reservas.whatsapp')}</span>
+      </a>
+    </div>
   </section>
 
+  <!-- Nossa história: polaroid-style collage + "Desde 2025" stamp next to the text. -->
   <section id={sectionPages.historia.slug} class="theme-cream">
-    <h2 class="title-banner">{t('nav.historia')}</h2>
-    <p class="lead">{teaser.historia}</p>
-    <a class="link" href={pageUrl(sectionPages.historia.slug)}>{t('section.more')}</a>
+    <div class="split">
+      <div class="split-text">
+        <h2 class="title-banner">{t('nav.historia')}</h2>
+        <p class="lead">{teaser.historia}</p>
+        <a class="link" href={pageUrl(sectionPages.historia.slug)}>{t('section.more')}</a>
+      </div>
+      <div class="collage">
+        <figure class="polaroid one">
+          <img src="/images/home/home-historia-1.webp" alt={t('home.historyPhoto1')} width="1248" height="832" loading="lazy" decoding="async" />
+        </figure>
+        <figure class="polaroid two">
+          <img src="/images/home/home-historia-2.webp" alt={t('home.historyPhoto2')} width="1248" height="832" loading="lazy" decoding="async" />
+        </figure>
+        <span class="stamp">{t('historia.since')}</span>
+      </div>
+    </div>
   </section>
 </BaseLayout>
 
@@ -76,32 +134,303 @@ const eventsLink = whatsappLink(eventUnit.whatsapp, events[lang].message.replace
     align-items: center;
     gap: 1rem 1.5rem;
   }
+  /* Cardápio ----------------------------------------------------------------- */
+  /* Warm glow, like embers, behind the carousel (right side on desktop, middle on phones). */
+  .menu-section {
+    background:
+      radial-gradient(ellipse 60% 38% at 50% 52%, rgb(214 110 40 / 0.22), transparent 70%),
+      var(--color-bg);
+  }
   .menu-feature {
     display: grid;
-    gap: 1.5rem;
+    gap: 1.75rem;
+    grid-template-areas: 'text' 'carousel' 'more';
   }
   .menu-feature > * {
     min-width: 0; /* lets the carousel shrink inside the grid */
   }
-  .menu-cta {
+  .menu-text { grid-area: text; }
+  .menu-carousel { grid-area: carousel; }
+  .menu-more {
+    grid-area: more;
     display: flex;
-    justify-content: center;
+    flex-direction: column;
     align-items: center;
   }
-  @media (min-width: 768px) {
-    .menu-feature {
-      /* Button column only as wide as the button; the carousel gets the rest.
-         The whole block is capped and centered so the carousel isn't pushed to the screen edge. */
-      grid-template-columns: auto 1fr;
-      column-gap: 2.5rem;
-      max-width: 1100px;
-      margin-inline: auto;
-      align-items: center;
+  .menu-more .eyebrow {
+    margin-bottom: 0.6rem;
+  }
+  /* Shortcuts: one swipeable row on phones, wrapped on desktop. */
+  .shortcuts {
+    display: flex;
+    gap: 0.5rem;
+    width: calc(100% + 2.5rem);
+    margin: 0 -1.25rem 1.5rem;
+    padding: 0 1.25rem 0.25rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .shortcuts::-webkit-scrollbar { display: none; }
+  .shortcuts a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0 1rem;
+    border: 1px solid var(--color-line);
+    border-radius: 999px;
+    background: var(--color-surface);
+    font-size: 0.82rem;
+    font-weight: 600;
+    white-space: nowrap;
+    color: var(--color-text);
+    text-decoration: none;
+    transition: border-color 0.2s ease, color 0.2s ease;
+  }
+  .shortcuts a:hover,
+  .shortcuts a:focus-visible {
+    border-color: var(--color-gold);
+    color: var(--color-gold);
+  }
+  @media (min-width: 900px) {
+    .menu-section {
+      background:
+        radial-gradient(ellipse 45% 55% at 72% 55%, rgb(214 110 40 / 0.22), transparent 70%),
+        var(--color-bg);
     }
-    .menu-cta {
-      order: -1; /* phones keep the carousel first; wider screens put the button before it */
-      /* Nudge the button left (up to 4rem, but never past the free margin on narrower screens) and up. */
-      transform: translate(calc(-1 * clamp(0px, (100vw - 1100px) / 2, 4rem)), -1.5rem);
+    .menu-feature {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+      grid-template-areas: 'text carousel' 'more carousel';
+      grid-template-rows: auto 1fr;
+      column-gap: 3.5rem;
+      row-gap: 1.25rem;
+      align-items: start;
+    }
+    .menu-carousel {
+      align-self: center;
+    }
+    .menu-more {
+      align-items: flex-start;
+    }
+    .shortcuts {
+      flex-wrap: wrap;
+      width: auto;
+      margin: 0 0 1.75rem;
+      padding: 0;
+      overflow: visible;
+    }
+  }
+
+  /* Text + picture (Eventos, Nossa história): stacked on phones, side by side from 900px. */
+  .split {
+    display: grid;
+    gap: 2.25rem;
+  }
+  .split > * {
+    min-width: 0;
+  }
+  .split .lead {
+    margin-bottom: 1.5rem;
+  }
+
+  /* Eventos ----------------------------------------------------------------- */
+  .framed {
+    order: -1; /* photo first on phones */
+    margin: 0 6px 6px 0; /* room for the offset shadow */
+  }
+  .framed img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border: 4px solid var(--color-bg);
+    box-shadow: 6px 6px 0 rgb(14 11 8 / 0.85);
+  }
+  .facts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6rem;
+    margin-bottom: 1.75rem;
+  }
+  .facts li {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.5rem 0.7rem 0.5rem 0.5rem;
+    border: 1px solid rgb(14 11 8 / 0.25);
+    border-radius: 0.75rem;
+    background: rgb(255 255 255 / 0.12);
+    font-size: 0.82rem;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--color-bg);
+  }
+  .fact-icon {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+    background: var(--color-bg);
+    color: var(--color-gold);
+  }
+
+  /* Reservas: photo band ---------------------------------------------------- */
+  .photo-band {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding-block: 5.5rem;
+    text-align: center;
+  }
+  .band-bg {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 45% 40%; /* keeps the steaks in view on tall phone screens */
+  }
+  .photo-band::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      radial-gradient(ellipse at center, rgb(14 11 8 / 0.35) 0%, rgb(14 11 8 / 0.75) 80%),
+      linear-gradient(to bottom, rgb(14 11 8 / 0.2), rgb(14 11 8 / 0.2));
+  }
+  .band-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 36rem;
+    margin-inline: auto;
+  }
+  .band-content .eyebrow {
+    margin-bottom: 0.75rem;
+  }
+  .band-content .title-banner {
+    margin-inline: auto;
+  }
+  .band-content .lead {
+    margin: 1rem auto 1.75rem;
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: var(--color-cream);
+    text-shadow: 0 1px 12px rgb(0 0 0 / 0.8);
+  }
+
+  /* Nossa história: polaroid collage + stamp --------------------------------- */
+  .collage {
+    position: relative;
+    width: calc(100% - 1rem); /* the tilted photos stay inside the screen margins */
+    max-width: 34rem;
+    aspect-ratio: 4 / 5;
+    margin: 1rem auto 0.5rem;
+  }
+  .polaroid {
+    position: absolute;
+    width: 82%;
+    margin: 0;
+    padding: 0.5rem 0.5rem 1.6rem;
+    background: #fffdf8;
+    box-shadow: 0 12px 30px rgb(14 11 8 / 0.28);
+  }
+  .polaroid img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+  /* A strip of tape on top of each photo. */
+  .polaroid::before {
+    content: '';
+    position: absolute;
+    top: -0.6rem;
+    left: 50%;
+    width: 4.5rem;
+    height: 1.3rem;
+    background: rgb(210 166 90 / 0.6);
+    transform: translateX(-50%) rotate(-3deg);
+  }
+  .polaroid.one {
+    top: 0;
+    left: 0;
+    transform: rotate(-5deg);
+  }
+  .polaroid.two {
+    right: 0;
+    bottom: 0;
+    transform: rotate(4deg);
+  }
+  .stamp {
+    position: absolute;
+    top: 6%;
+    right: -2%;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 5.2rem;
+    aspect-ratio: 1;
+    padding: 0.8rem;
+    border-radius: 50%;
+    background: var(--color-bg);
+    outline: 1.5px dashed var(--color-gold);
+    outline-offset: -7px;
+    box-shadow: 0 8px 20px rgb(14 11 8 / 0.3);
+    font-family: var(--font-display);
+    font-size: 1rem;
+    line-height: 1.05;
+    letter-spacing: 0.03em;
+    text-align: center;
+    text-transform: uppercase;
+    color: var(--color-gold);
+    transform: rotate(-12deg);
+  }
+
+  @media (min-width: 600px) {
+    .collage {
+      aspect-ratio: 5 / 4;
+    }
+    .polaroid {
+      width: 68%;
+    }
+    .stamp {
+      top: 2%;
+      right: 3%;
+    }
+  }
+  @media (min-width: 900px) {
+    .framed {
+      margin: 0 10px 10px 0;
+    }
+    .framed img {
+      box-shadow: 10px 10px 0 rgb(14 11 8 / 0.85);
+    }
+    .split {
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 4rem;
+    }
+    .framed {
+      order: 0; /* Eventos photo on the right */
+    }
+    #nossa-historia .collage {
+      order: -1; /* zigzag: history collage on the left */
+    }
+    .stamp {
+      width: 7.5rem;
+      padding: 1rem;
+      font-size: 1.4rem;
+    }
+  }
+  @media (min-width: 1024px) {
+    .photo-band {
+      padding-block: 8rem;
     }
   }
 </style>

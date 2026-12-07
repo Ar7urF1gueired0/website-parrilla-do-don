@@ -200,8 +200,8 @@
   /* Unit cards: 1 column on phones, side by side on wider screens. */
   .unit-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
-    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); /* cards fill the row: 1 on phones, 2 from ~700px */
+    gap: 1.25rem;
   }
 
   /* Section color themes, to alternate backgrounds on the homepage.

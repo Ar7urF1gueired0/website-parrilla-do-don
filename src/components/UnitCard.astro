@@ -1,4 +1,7 @@
 ---
+// Unit card (homepage Unidades, /reservas): big facade photo with the name over it, then the address
+// and a call to action. Cards fill the row (two side by side from ~700px, see .unit-grid in global.css).
+import Icon from './Icon.astro';
 import type { Unit } from '../data/units';
 import { getLangFromUrl, useTranslations } from '../i18n/utils';
 
@@ -6,65 +9,144 @@ interface Props {
   unit: Unit;
   href: string; // where the card leads (unit page, or the unit's WhatsApp)
   external?: boolean; // opens in a new tab/app (WhatsApp)
+  cta: string; // text of the call to action at the bottom of the card
 }
 
-const { unit, href, external = false } = Astro.props;
+const { unit, href, external = false, cta } = Astro.props;
 const t = useTranslations(getLangFromUrl(Astro.url));
 const unitName = t('unit.name', { name: unit.name });
 const alt = t('unit.facade', { unit: unitName });
+const street = unit.address.split(' - ')[0]; // "Av. Imperatriz Leopoldina, 491"
 ---
 
 <a class="unit-card" href={href} target={external ? '_blank' : undefined} rel={external ? 'noopener' : undefined}>
-  {unit.facade ? (
-    <img src={unit.facade} alt={alt} loading="lazy" />
-  ) : (
-    <div class="placeholder" role="img" aria-label={alt}>{alt}</div>
-  )}
-  <span class="name">{unitName}</span>
-  <span class="district">{unit.district} · São Paulo</span>
+  <div class="photo">
+    {unit.facade ? (
+      <img src={unit.facade} alt={alt} loading="lazy" decoding="async" />
+    ) : (
+      <div class="placeholder" role="img" aria-label={alt}>{alt}</div>
+    )}
+    <div class="title">
+      <span class="name">{unitName}</span>
+      <span class="district">{unit.district} · São Paulo</span>
+    </div>
+  </div>
+  <div class="body">
+    <span class="address"><Icon name="mapPin" size={16} />{street}</span>
+    <span class="cta">
+      {external && <Icon name="whatsapp" size={16} />}
+      {cta}
+      {!external && <span aria-hidden="true">→</span>}
+    </span>
+  </div>
 </a>
 
 <style>
   .unit-card {
     display: flex;
     flex-direction: column;
-    text-decoration: none;
-    background: var(--color-surface);
-    border: 1px solid var(--color-line);
     overflow: hidden;
-    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    border: 1px solid var(--color-line);
+    border-radius: 0.75rem;
+    background: var(--color-surface);
+    text-decoration: none;
+    box-shadow: 0 10px 30px rgb(14 11 8 / 0.18);
+    transition: box-shadow 0.25s ease, border-color 0.25s ease;
   }
-  /* Grow slightly on hover (mouse) and on keyboard focus. */
   .unit-card:hover,
   .unit-card:focus-visible {
-    transform: scale(1.03);
     border-color: var(--color-gold);
-    box-shadow: 0 10px 30px rgb(0 0 0 / 0.5);
+    box-shadow: 0 16px 40px rgb(14 11 8 / 0.4);
   }
-  .unit-card .placeholder {
-    border: 0;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .unit-card { transition: none; }
+
+  .photo {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
   }
   img,
   .placeholder {
     width: 100%;
-    aspect-ratio: 4 / 3;
+    height: 100%;
     object-fit: cover;
+    border: 0;
+    transition: transform 0.5s ease;
+  }
+  /* Photo zooms in a little on hover (the card itself stays put). */
+  .unit-card:hover img,
+  .unit-card:focus-visible img {
+    transform: scale(1.05);
+  }
+  /* Dark fade at the bottom so the name reads over the photo. */
+  .photo::after {
+    content: '';
+    position: absolute;
+    inset: 40% 0 0;
+    background: linear-gradient(to bottom, transparent, rgb(14 11 8 / 0.9));
+    pointer-events: none;
+  }
+  .title {
+    position: absolute;
+    inset: auto 0 0;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 1rem 1.1rem 0.9rem;
   }
   .name {
-    padding: 0.9rem 1.1rem 0.15rem;
     font-family: var(--font-display);
-    font-size: 1.4rem;
-    line-height: 1.2;
+    font-size: clamp(1.6rem, 6vw, 2.2rem);
+    line-height: 1.05;
     letter-spacing: 0.02em;
     text-transform: uppercase;
     color: var(--color-cream);
   }
   .district {
-    padding: 0 1.1rem 0.95rem;
-    font-size: 0.8rem;
+    margin-top: 0.2rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--color-gold-soft);
+  }
+
+  .body {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem 1rem;
+    padding: 0.9rem 1.1rem 1rem;
+  }
+  .address {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.85rem;
     color: var(--color-muted);
+  }
+  .address :global(svg) {
+    flex: none;
+    color: var(--color-gold);
+  }
+  .cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-gold);
+  }
+
+  @media (min-width: 700px) {
+    .photo {
+      aspect-ratio: 16 / 10;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .unit-card,
+    img {
+      transition: none;
+    }
   }
 </style>

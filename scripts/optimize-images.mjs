@@ -5,6 +5,7 @@
 // The file name decides where each photo goes and how wide it gets:
 //   hero-desktop.*, hero-mobile.*  -> public/images/hero/
 //   <slug>-fachada.*               -> public/images/units/
+//   home-*                         -> public/images/home/ (homepage section photos)
 //   anything else (steak ids)      -> public/images/steaks/
 // Re-run it whenever a photo is replaced; outputs are overwritten.
 import { readdir, mkdir } from 'node:fs/promises';
@@ -19,6 +20,7 @@ const rules = [
   { test: (n) => n === 'hero-desktop', dir: 'hero', width: 2400 },
   { test: (n) => n === 'hero-mobile', dir: 'hero', width: 1200 },
   { test: (n) => n.endsWith('-fachada'), dir: 'units', width: 1200 },
+  { test: (n) => n.startsWith('home-'), dir: 'home', width: 1600 },
   { test: () => true, dir: 'steaks', width: 840 },
 ];
 
