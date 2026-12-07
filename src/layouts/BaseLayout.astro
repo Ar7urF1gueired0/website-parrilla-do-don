@@ -2,9 +2,7 @@
 import '../styles/global.css'; // Tailwind + design tokens + fonts + base styles
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import TabBar from '../components/TabBar.astro';
 import ReserveFab from '../components/ReserveFab.astro';
-import NavPreviewSwitcher from '../components/NavPreviewSwitcher.astro';
 import WhatsAppChooser from '../components/WhatsAppChooser.astro';
 import { languages } from '../i18n/ui';
 import { getLangFromUrl, localizePath, stripLang, useTranslations } from '../i18n/utils';
@@ -20,7 +18,7 @@ const basePath = stripLang(Astro.url.pathname);
 ---
 
 <!doctype html>
-<html lang={languages[lang].htmlLang} data-nav="c">
+<html lang={languages[lang].htmlLang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -32,19 +30,6 @@ const basePath = stripLang(Astro.url.pathname);
     {Object.entries(languages).map(([code, { htmlLang }]) => (
       <link rel="alternate" hreflang={htmlLang} href={localizePath(basePath, code as keyof typeof languages)} />
     ))}
-    <!-- TEMPORARY: picks the mobile navigation option (A/B/C) before the page paints.
-         Set with ?nav=a|b|c or the red A|B|C switch; remembered while browsing. -->
-    <script is:inline>
-      (function () {
-        var v;
-        try {
-          var p = new URLSearchParams(location.search).get('nav');
-          if (p && /^[abc]$/.test(p)) localStorage.setItem('navPreview', p);
-          v = localStorage.getItem('navPreview');
-        } catch (e) {}
-        if (v) document.documentElement.dataset.nav = v;
-      })();
-    </script>
   </head>
   <body>
     <Header />
@@ -52,9 +37,7 @@ const basePath = stripLang(Astro.url.pathname);
       <slot />
     </main>
     <Footer />
-    <TabBar />
     <ReserveFab />
     <WhatsAppChooser />
-    <NavPreviewSwitcher />
   </body>
 </html>

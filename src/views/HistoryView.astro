@@ -1,33 +1,97 @@
 ---
 // Nossa história page: video + story text + fun facts about parrilla in general.
+// Texts in src/data/content.ts.
 import SectionPageView from './SectionPageView.astro';
 import { sectionPages } from '../data/sections';
+import { history } from '../data/content';
 import { getLangFromUrl, useTranslations } from '../i18n/utils';
 
-const t = useTranslations(getLangFromUrl(Astro.url));
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const h = history[lang];
 ---
 
 <SectionPageView page={sectionPages.historia}>
-  <div class="video placeholder">{t('historia.video')}</div>
-
   <section aria-labelledby="historia-texto">
+    <span class="kicker">{t('historia.since')}</span>
     <h2 id="historia-texto">{t('historia.text')}</h2>
-    <p>{t('section.tbd')}</p>
+    <div class="story">
+      {h.story.map((p) => <p>{p}</p>)}
+    </div>
   </section>
+
+  <div class="video placeholder">{t('historia.video')}</div>
 
   <section id="curiosidades" aria-labelledby="historia-curiosidades">
     <h2 id="historia-curiosidades">{t('historia.funFacts')}</h2>
-    <p>{t('section.tbd')}</p>
+    <ol class="facts">
+      {h.facts.map((f, i) => (
+        <li>
+          <span class="n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          <h3>{f.title}</h3>
+          <p>{f.text}</p>
+        </li>
+      ))}
+    </ol>
   </section>
 </SectionPageView>
 
 <style>
+  section {
+    padding: 2rem 0 0;
+  }
+  h2 {
+    margin-bottom: 1.25rem;
+    font-size: clamp(1.6rem, 6vw, 2.2rem);
+  }
+  .kicker {
+    display: block;
+    margin-bottom: 0.2rem;
+  }
+  .story {
+    max-width: 40rem;
+    font-size: 1.05rem;
+  }
   .video {
     width: 100%;
     max-width: 900px;
     aspect-ratio: 16 / 9;
+    margin-top: 2.5rem;
   }
-  section {
-    padding: 1.5rem 0 0;
+  .facts {
+    display: grid;
+    gap: 1rem;
+  }
+  .facts li {
+    position: relative;
+    padding: 1.25rem 1.25rem 1.1rem;
+    border: 1px solid var(--color-line);
+    background: var(--color-surface);
+  }
+  .n {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 2rem;
+    line-height: 1;
+    color: var(--color-gold);
+    opacity: 0.55;
+  }
+  .facts h3 {
+    margin: 0.4rem 0;
+    font-size: 1.3rem;
+    color: var(--color-cream);
+  }
+  .facts p {
+    color: var(--color-muted);
+  }
+  @media (min-width: 768px) {
+    .facts {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (min-width: 1024px) {
+    .facts {
+      grid-template-columns: repeat(3, 1fr);
+    }
   }
 </style>

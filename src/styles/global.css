@@ -30,7 +30,6 @@
 @layer base {
   :root {
     --header-h: 4rem;
-    --tabbar-h: 3.75rem;
     color-scheme: dark;
   }
   html {
@@ -249,8 +248,7 @@
   }
 }
 
-/* Room at the bottom so the tab bar (B) / floating button (C) never cover the footer. */
+/* Room at the bottom so the floating booking button never covers the footer. */
 @media (max-width: 1023.98px) {
-  html[data-nav="b"] body { padding-bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom)); }
-  html[data-nav="c"] body { padding-bottom: 5.5rem; }
+  body { padding-bottom: 5.5rem; }
 }

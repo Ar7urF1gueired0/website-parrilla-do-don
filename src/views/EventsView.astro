@@ -1,0 +1,78 @@
+---
+// Eventos page: intro, three kinds of occasion, how it works, WhatsApp button (with an events message).
+// Texts in src/data/content.ts.
+import SectionPageView from './SectionPageView.astro';
+import Icon from '../components/Icon.astro';
+import { sectionPages } from '../data/sections';
+import { events } from '../data/content';
+import { getLangFromUrl, localizePath } from '../i18n/utils';
+
+const lang = getLangFromUrl(Astro.url);
+const e = events[lang];
+---
+
+<SectionPageView page={sectionPages.eventos}>
+  <p class="lead">{e.lead}</p>
+
+  <section aria-labelledby="eventos-ocasioes">
+    <h2 id="eventos-ocasioes">{e.occasionsTitle}</h2>
+    <ul class="occasions">
+      {e.occasions.map((o) => (
+        <li>
+          <h3>{o.title}</h3>
+          <p>{o.text}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section aria-labelledby="eventos-como">
+    <h2 id="eventos-como">{e.howTitle}</h2>
+    <p class="how">{e.how}</p>
+    <a class="button" href={localizePath('/reservas', lang)} data-wa-chooser={e.message}>
+      <Icon name="whatsapp" size={18} />
+      <span>{e.cta}</span>
+    </a>
+  </section>
+</SectionPageView>
+
+<style>
+  .lead {
+    max-width: 40rem;
+    margin-top: 1rem;
+    font-size: 1.1rem;
+  }
+  section {
+    padding: 2.5rem 0 0;
+  }
+  h2 {
+    margin-bottom: 1.25rem;
+    font-size: clamp(1.6rem, 6vw, 2.2rem);
+  }
+  .occasions {
+    display: grid;
+    gap: 1rem;
+  }
+  .occasions li {
+    padding: 1.25rem 1.25rem 1.1rem;
+    border: 1px solid var(--color-line);
+    border-top: 3px solid var(--color-gold);
+    background: var(--color-surface);
+  }
+  .occasions h3 {
+    margin-bottom: 0.4rem;
+    font-size: 1.4rem;
+    color: var(--color-gold);
+  }
+  .occasions p {
+    color: var(--color-text);
+  }
+  .how {
+    max-width: 40rem;
+  }
+  @media (min-width: 768px) {
+    .occasions {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>

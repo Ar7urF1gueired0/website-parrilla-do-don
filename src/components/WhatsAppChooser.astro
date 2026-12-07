@@ -2,6 +2,7 @@
 // "Which unit?" chooser for booking on WhatsApp. Included once in BaseLayout.
 // Any link with [data-wa-chooser] opens it (header button, floating button, tab bar,
 // mobile menu, homepage section). Those links point to /reservas, which still works without JavaScript.
+// The pre-typed message is the booking one unless the trigger sets data-wa-chooser="... {unit} ...".
 // Phones: slides up from the bottom. Desktop: centered box.
 import Icon from './Icon.astro';
 import { units, whatsappLink } from '../data/units';
@@ -22,7 +23,13 @@ const t = useTranslations(getLangFromUrl(Astro.url));
       const unitName = t('unit.name', { name: u.name });
       return (
         <li>
-          <a href={whatsappLink(u.whatsapp, t('reservas.message', { unit: u.name }))} target="_blank" rel="noopener">
+          <a
+            href={whatsappLink(u.whatsapp, t('reservas.message', { unit: u.name }))}
+            data-number={u.whatsapp}
+            data-unit={u.name}
+            target="_blank"
+            rel="noopener"
+          >
             <Icon name="whatsapp" size={22} />
             <span class="name">{unitName}</span>
             <span class="address">{u.address}</span>
@@ -35,11 +42,20 @@ const t = useTranslations(getLangFromUrl(Astro.url));
 
 <script>
   const dialog = document.querySelector<HTMLDialogElement>('[data-wa-dialog]')!;
+  const unitLinks = [...dialog.querySelectorAll<HTMLAnchorElement>('a[data-number]')];
+  const defaultHrefs = unitLinks.map((a) => a.href); // booking message, built at build time
 
   document.addEventListener('click', (e) => {
-    const trigger = (e.target as Element).closest('[data-wa-chooser]');
+    const trigger = (e.target as Element).closest<HTMLElement>('[data-wa-chooser]');
     if (!trigger) return;
     e.preventDefault();
+    // A trigger can bring its own message: data-wa-chooser="Hi! ... {unit} ..." (e.g. events).
+    const message = trigger.dataset.waChooser;
+    unitLinks.forEach((a, i) => {
+      a.href = message
+        ? `https://wa.me/${a.dataset.number}?text=${encodeURIComponent(message.replace('{unit}', a.dataset.unit ?? ''))}`
+        : defaultHrefs[i];
+    });
     dialog.showModal();
   });
 

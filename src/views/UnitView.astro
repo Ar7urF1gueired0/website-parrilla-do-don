@@ -1,5 +1,9 @@
 ---
+// Unit page, top to bottom: photos → map → contact info → booking button.
+// Photos: swipe carousel on phones (one big photo at a time, the next one peeking, dots below);
+// side by side from 768px. The floating button hides while the booking button is on screen (ReserveFab).
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
 import { mapEmbedUrl, whatsappLink, type Unit } from '../data/units';
 import { getLangFromUrl, localizePath, useTranslations } from '../i18n/utils';
 
@@ -11,22 +15,31 @@ const { unit } = Astro.props;
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 const unitName = t('unit.name', { name: unit.name });
+const directions = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(unit.address)}`;
+const bookingLink = whatsappLink(unit.whatsapp, t('reservas.message', { unit: unit.name }));
+
+// Facade first, then placeholders until the real photos arrive (3 in total).
+const photos: ({ src: string; alt: string } | { placeholder: string })[] = [
+  ...(unit.facade ? [{ src: unit.facade, alt: t('unit.facade', { unit: unitName }) }] : []),
+];
+while (photos.length < 3) photos.push({ placeholder: t('unit.photo', { n: photos.length + 1 }) });
 ---
 
 <BaseLayout title={`${unitName} | ${t('site.title')}`}>
   <div class="page">
     <a class="link" href={`${localizePath('/', lang)}#unidades`}>{t('unit.back')}</a>
-
     <h1 class="title-banner">{unitName}</h1>
 
-    <div class="photos">
-      {unit.facade && <img src={unit.facade} alt={t('unit.facade', { unit: unitName })} />}
-      {[1, 2, 3].slice(unit.facade ? 1 : 0).map((n) => <div class="placeholder">{t('unit.photo', { n })}</div>)}
+    <div class="gallery" data-gallery>
+      <ul class="slides" aria-label={t('unit.photos', { unit: unitName })}>
+        {photos.map((p) => (
+          <li>{'src' in p ? <img src={p.src} alt={p.alt} decoding="async" /> : <div class="placeholder">{p.placeholder}</div>}</li>
+        ))}
+      </ul>
+      <div class="dots" aria-hidden="true">
+        {photos.map((_, i) => <span class:list={{ on: i === 0 }}></span>)}
+      </div>
     </div>
-
-    <p>{unit.address}</p>
-    <p>{t('unit.phone')}: <a href={`tel:${unit.phone.replace(/\D/g, '')}`}>{unit.phone}</a></p>
-    <p>WhatsApp: <a href={`https://wa.me/${unit.whatsapp}`} target="_blank" rel="noopener">{t('unit.whatsappCta')}</a></p>
 
     <iframe
       class="map"
@@ -36,24 +49,152 @@ const unitName = t('unit.name', { name: unit.name });
       referrerpolicy="no-referrer-when-downgrade"
     ></iframe>
 
-    <p>
-      <!-- This unit is already chosen: straight to its WhatsApp, with the booking message typed. -->
-      <a class="button" href={whatsappLink(unit.whatsapp, t('reservas.message', { unit: unit.name }))} target="_blank" rel="noopener">{t('reservas.whatsapp')}</a>
-    </p>
+    <ul class="info">
+      <li>
+        <Icon name="mapPin" size={20} />
+        <div>
+          <span class="eyebrow">{t('unit.address')}</span>
+          <p>{unit.address}</p>
+          <a class="link" href={directions} target="_blank" rel="noopener">{t('unit.directions')}</a>
+        </div>
+      </li>
+      <li>
+        <Icon name="phone" size={20} />
+        <div>
+          <span class="eyebrow">{t('unit.phone')}</span>
+          <p><a href={`tel:+55${unit.phone.replace(/\D/g, '')}`}>{unit.phone}</a></p>
+        </div>
+      </li>
+      <li>
+        <Icon name="whatsapp" size={20} />
+        <div>
+          <span class="eyebrow">WhatsApp</span>
+          <p><a href={`https://wa.me/${unit.whatsapp}`} target="_blank" rel="noopener">{t('unit.whatsappCta')}</a></p>
+        </div>
+      </li>
+    </ul>
+
+    <!-- This unit is already chosen: straight to its WhatsApp, with the booking message typed. -->
+    <a class="button book" href={bookingLink} target="_blank" rel="noopener" data-reserve>
+      <Icon name="whatsapp" size={18} />
+      <span>{t('reservas.whatsapp')}</span>
+    </a>
   </div>
 </BaseLayout>
 
+<script>
+  // Dots follow the swipe position (phones only; on wider screens the photos sit side by side).
+  document.querySelectorAll<HTMLElement>('[data-gallery]').forEach((gallery) => {
+    const track = gallery.querySelector<HTMLElement>('.slides')!;
+    const dots = [...gallery.querySelectorAll('.dots span')];
+    track.addEventListener(
+      'scroll',
+      () => {
+        const slide = track.firstElementChild as HTMLElement;
+        const step = slide.offsetWidth + parseFloat(getComputedStyle(track).columnGap || '0');
+        const i = Math.round(track.scrollLeft / step);
+        dots.forEach((d, n) => d.classList.toggle('on', n === i));
+      },
+      { passive: true },
+    );
+  });
+</script>
+
 <style>
-  .photos {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-    gap: 0.5rem;
+  /* Photos: swipe carousel on phones ----------------------------------------- */
+  .gallery {
+    margin: 1.5rem -1.25rem 0; /* full-bleed on phones so the next photo peeks from the edge */
   }
-  .photos .placeholder,
-  .photos img { aspect-ratio: 4 / 3; width: 100%; object-fit: cover; }
-  .map {
+  .slides {
+    display: flex;
+    gap: 0.75rem;
+    padding-inline: 1.25rem;
+    scroll-padding-inline: 1.25rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+  .slides::-webkit-scrollbar { display: none; }
+  .slides li {
+    flex: 0 0 86%;
+    scroll-snap-align: start;
+  }
+  .slides img,
+  .slides .placeholder {
     width: 100%;
-    height: 320px;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 0.5rem;
+  }
+  .dots {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 0.85rem;
+  }
+  .dots span {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: var(--color-line);
+    transition: background-color 0.2s, transform 0.2s;
+  }
+  .dots span.on {
+    background: var(--color-gold);
+    transform: scale(1.25);
+  }
+
+  /* Map, info, button ---------------------------------------------------------- */
+  .map {
+    display: block;
+    width: 100%;
+    height: clamp(260px, 70vw, 420px);
+    margin-top: 2rem;
     border: 0;
+    border-radius: 0.5rem;
+  }
+  .info {
+    display: grid;
+    gap: 1.25rem;
+    margin-top: 1.75rem;
+  }
+  .info li {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.9rem;
+  }
+  .info :global(svg) {
+    margin-top: 0.15rem;
+    color: var(--color-gold);
+  }
+  .info p {
+    margin: 0.2rem 0 0.4rem;
+  }
+  .info a:not(.link) {
+    color: var(--color-cream);
+  }
+  .book {
+    margin-top: 2rem;
+  }
+
+  /* Wider screens: photos side by side, info in a row ------------------------- */
+  @media (min-width: 768px) {
+    .gallery {
+      margin-inline: 0;
+    }
+    .slides {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding-inline: 0;
+      overflow: visible;
+    }
+    .dots {
+      display: none;
+    }
+    .info {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
   }
 </style>

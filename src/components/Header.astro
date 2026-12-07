@@ -1,7 +1,6 @@
 ---
 // Desktop (≥1024px): logo + links + WhatsApp booking button + flags in one row.
 // Mobile: logo + round ☰ button that opens a full-screen menu (links + flags).
-// The same menu is opened by the "Mais" tab in the bottom tab bar (option B).
 import LanguageSwitcher from './LanguageSwitcher.astro';
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
@@ -131,10 +130,6 @@ const links = getNavLinks(lang);
   .menu-toggle [hidden] {
     display: none;
   }
-  /* Option B uses the "Mais" tab at the bottom instead of the ☰ at the top. */
-  :global(html[data-nav='b']) .menu-toggle {
-    display: none;
-  }
 
   .mobile-menu {
     position: fixed;
@@ -149,9 +144,6 @@ const links = getNavLinks(lang);
   }
   .mobile-menu[hidden] {
     display: none;
-  }
-  :global(html[data-nav='b']) .mobile-menu {
-    bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom)); /* keep the tab bar visible */
   }
   .mobile-menu li a {
     display: block;
@@ -213,7 +205,6 @@ const links = getNavLinks(lang);
       color: var(--color-gold);
     }
     .menu-toggle,
-    :global(html[data-nav='b']) .menu-toggle,
     .mobile-menu {
       display: none;
     }

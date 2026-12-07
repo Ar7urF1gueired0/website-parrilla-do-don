@@ -5,10 +5,12 @@ import UnitCard from '../components/UnitCard.astro';
 import SteakCarousel from '../components/SteakCarousel.astro';
 import { units } from '../data/units';
 import { sectionPages } from '../data/sections';
+import { events, homeTeasers } from '../data/content';
 import { getLangFromUrl, localizePath, useTranslations } from '../i18n/utils';
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
+const teaser = homeTeasers[lang];
 const pageUrl = (slug: string) => localizePath(`/${slug}`, lang);
 ---
 
@@ -18,6 +20,7 @@ const pageUrl = (slug: string) => localizePath(`/${slug}`, lang);
   <!-- Section backgrounds alternate: dark → cream → dark → gold → dark → cream (themes in global.css). -->
   <section id="unidades" class="theme-cream">
     <h2 class="title-banner">{t('nav.unidades')}</h2>
+    <p class="lead">{teaser.unidades}</p>
     <div class="unit-grid">
       {units.map((u) => <UnitCard unit={u} href={localizePath(`/unidades/${u.slug}`, lang)} />)}
     </div>
@@ -25,6 +28,7 @@ const pageUrl = (slug: string) => localizePath(`/${slug}`, lang);
 
   <section id={sectionPages.cardapio.slug}>
     <h2 class="title-banner">{t('nav.cardapio')}</h2>
+    <p class="lead">{teaser.cardapio}</p>
     <!-- Carousel and "Cardápio completo" side by side on wider screens, stacked on phones. -->
     <div class="menu-feature">
       <SteakCarousel />
@@ -36,24 +40,38 @@ const pageUrl = (slug: string) => localizePath(`/${slug}`, lang);
 
   <section id={sectionPages.eventos.slug} class="theme-gold">
     <h2 class="title-banner">{t('nav.eventos')}</h2>
-    <p>{t('section.tbd')}</p>
-    <a class="link" href={pageUrl(sectionPages.eventos.slug)}>{t('section.more')}</a>
+    <p class="lead">{teaser.eventos}</p>
+    <div class="actions">
+      <a class="button" href={localizePath("/reservas", lang)} data-wa-chooser={events[lang].message}>{events[lang].cta}</a>
+      <a class="link" href={pageUrl(sectionPages.eventos.slug)}>{t('section.more')}</a>
+    </div>
   </section>
 
   <section id="reservas">
     <h2 class="title-banner">{t('nav.reservas')}</h2>
-    <p>{t('reservas.chooseUnit')}</p>
+    <p class="lead">{t('reservas.chooseUnit')}</p>
     <a class="button" href={localizePath('/reservas', lang)} data-wa-chooser>{t('reservas.whatsapp')}</a>
   </section>
 
   <section id={sectionPages.historia.slug} class="theme-cream">
     <h2 class="title-banner">{t('nav.historia')}</h2>
-    <p>{t('section.tbd')}</p>
+    <p class="lead">{teaser.historia}</p>
     <a class="link" href={pageUrl(sectionPages.historia.slug)}>{t('section.more')}</a>
   </section>
 </BaseLayout>
 
 <style>
+  .lead {
+    max-width: 40rem;
+    margin-top: 1rem;
+    font-size: 1.05rem;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.5rem;
+  }
   .menu-feature {
     display: grid;
     gap: 1.5rem;
