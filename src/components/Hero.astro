@@ -52,11 +52,15 @@ const bandItems = t('hero.band').split(' · ');
 
 <style>
   /* Phones first ------------------------------------------------------------ */
+  /* Hero + gold band fill exactly one screen under the header (user, 2026-12-07: full screen again). */
+  :global(:root) {
+    --band-h: 2.6rem;
+  }
   .hero {
     position: relative;
     display: grid;
     place-items: center;
-    min-height: min(68svh, 34rem);
+    min-height: calc(100svh - var(--header-h) - var(--band-h));
     padding-block: 3rem;
     text-align: center;
     overflow: hidden;
@@ -99,7 +103,7 @@ const bandItems = t('hero.band').split(' · ');
     margin-bottom: 0.4rem;
   }
   h1 {
-    font-size: clamp(2.6rem, 12vw, 5rem);
+    font-size: clamp(2.8rem, 13vw, 6rem);
     line-height: 0.95;
     margin-bottom: 1rem;
     text-shadow: 0 2px 24px rgb(0 0 0 / 0.5);
@@ -140,7 +144,8 @@ const bandItems = t('hero.band').split(' · ');
     display: flex;
     align-items: center;
     gap: 1.25rem;
-    padding: 0.7rem 0 0.6rem 1.25rem;
+    height: var(--band-h);
+    padding: 0.1rem 0 0 1.25rem;
     font-family: var(--font-display);
     font-size: 1.15rem;
     letter-spacing: 0.04em;
@@ -167,15 +172,14 @@ const bandItems = t('hero.band').split(' · ');
     }
   }
   @media (min-width: 1024px) {
-    .hero {
-      min-height: min(70svh, 36rem);
+    :global(:root) {
+      --band-h: 3.1rem;
     }
     .media img {
       object-position: 70% 50%;
     }
     .band li {
       font-size: 1.35rem;
-      padding-block: 0.85rem 0.75rem;
     }
   }
 </style>
