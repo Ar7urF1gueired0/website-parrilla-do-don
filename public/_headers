@@ -1,0 +1,8 @@
+# Cloudflare Pages headers.
+# Test addresses (*.pages.dev, incl. preview builds) must not show up on Google while the site has mock data.
+# The restaurant's own domain is not matched here, so it stays indexable at launch.
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex

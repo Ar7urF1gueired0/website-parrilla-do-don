@@ -1,0 +1,379 @@
+---
+// Full menu page (/cardapio). Data in src/data/menu.ts.
+// Phones: a sticky row of category chips under the header (scrolls sideways) to jump around a long list.
+// Desktop (≥1024px, with JavaScript): filters instead of one long list — Comidas / Bebidas tabs, then
+// sub-filters (menuFilters in menu.ts) that show a few categories at a time, in two columns.
+// Without JavaScript the desktop shows the full list like phones do.
+import SectionPageView from './SectionPageView.astro';
+import { sectionPages } from '../data/sections';
+import { filterOf, menu, menuFilters, textIn } from '../data/menu';
+import { getLangFromUrl, useTranslations } from '../i18n/utils';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const groupTitle = { comidas: t('cardapio.food'), bebidas: t('cardapio.drinks') };
+---
+
+<SectionPageView page={sectionPages.cardapio}>
+  <div class="menu" data-menu>
+  <p class="intro">{t('cardapio.intro')}</p>
+
+  <!-- Desktop filters -->
+  <div class="filters" role="group" aria-label={t('cardapio.jump')}>
+    <div class="group-tabs">
+      {menu.map((group, i) => (
+        <button type="button" class="group-tab" data-group-tab={group.id} aria-pressed={i === 0 ? 'true' : 'false'}>
+          <span class="title-banner">{groupTitle[group.id]}</span>
+        </button>
+      ))}
+    </div>
+    {menu.map((group, gi) => (
+      <div data-sub-row={group.id} class:list={['sub-tabs', { 'is-off': gi > 0 }]}>
+        {menuFilters[group.id].map((f, i) => (
+          <button type="button" data-sub-tab={f.id} data-of={group.id} aria-pressed={gi === 0 && i === 0 ? 'true' : 'false'}>
+            {f.title[lang]}
+          </button>
+        ))}
+      </div>
+    ))}
+  </div>
+
+  <nav class="chips" aria-label={t('cardapio.jump')}>
+    {menu.map((group) => (
+      <ul>
+        {group.categories.map((c) => (
+          <li><a href={`#${c.id}`}>{c.title[lang]}</a></li>
+        ))}
+      </ul>
+    ))}
+  </nav>
+
+  {menu.map((group) => (
+    <section class="group" data-group={group.id} aria-labelledby={`g-${group.id}`}>
+      <h2 id={`g-${group.id}`} class="title-banner">{groupTitle[group.id]}</h2>
+      <div class="categories">
+        {group.categories.map((c) => (
+          <article class="category" id={c.id} data-filter={filterOf(c.id)?.id}>
+            <h3>{c.title[lang]}</h3>
+            {c.note && <p class="note">{textIn(c.note, lang)}</p>}
+            <ul class="items">
+              {c.items.map((item) => (
+                <li>
+                  <div class="row">
+                    <span class="name">{textIn(item.name, lang)}</span>
+                    {item.price !== undefined && <span class="price">{item.price}</span>}
+                  </div>
+                  {item.detail && <p class="detail">{textIn(item.detail, lang)}</p>}
+                  {item.prices && (
+                    <ul class="prices">
+                      {item.prices.map((p) => (
+                        <li class="row">
+                          <span class="label">{textIn(p.label, lang)}</span>
+                          <span class="price">{p.price}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </li>
+              ))}
+            </ul>
+            {c.footnote && <p class="footnote">{textIn(c.footnote, lang)}</p>}
+          </article>
+        ))}
+      </div>
+    </section>
+  ))}
+
+  <p class="footnote end">{t('cardapio.pricesNote')}</p>
+  </div>
+</SectionPageView>
+
+<script>
+  // Desktop filters. Only CSS at ≥1024px reacts to the classes set here, so phones keep the full list.
+  const root = document.querySelector<HTMLElement>('[data-menu]');
+  if (root) {
+    root.classList.add('js');
+    const groupTabs = [...root.querySelectorAll<HTMLButtonElement>('[data-group-tab]')];
+    const subTabs = [...root.querySelectorAll<HTMLButtonElement>('[data-sub-tab]')];
+    const subRows = [...root.querySelectorAll<HTMLElement>('[data-sub-row]')];
+    const groups = [...root.querySelectorAll<HTMLElement>('[data-group]')];
+    const categories = [...root.querySelectorAll<HTMLElement>('.category')];
+
+    const select = (sub: string) => {
+      const group = subTabs.find((b) => b.dataset.subTab === sub)?.dataset.of;
+      if (!group) return;
+      groupTabs.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.groupTab === group)));
+      subTabs.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.subTab === sub)));
+      subRows.forEach((r) => r.classList.toggle('is-off', r.dataset.subRow !== group));
+      groups.forEach((g) => g.classList.toggle('is-off', g.dataset.group !== group));
+      const shown = categories.filter((c) => c.dataset.filter === sub);
+      categories.forEach((c) => c.classList.toggle('is-off', !shown.includes(c)));
+      root.classList.toggle('single', shown.length === 1); // one category: its items go in two columns
+    };
+
+    groupTabs.forEach((b) =>
+      b.addEventListener('click', () => {
+        const first = subTabs.find((s) => s.dataset.of === b.dataset.groupTab);
+        if (first?.dataset.subTab) select(first.dataset.subTab);
+      }),
+    );
+    subTabs.forEach((b) => b.addEventListener('click', () => b.dataset.subTab && select(b.dataset.subTab)));
+
+    // Deep link to a category (#petiscos) opens its filter.
+    const fromHash = categories.find((c) => c.id === location.hash.slice(1))?.dataset.filter;
+    select(fromHash ?? subTabs[0].dataset.subTab!);
+  }
+</script>
+
+<style>
+  .intro {
+    max-width: 36rem;
+    margin-top: 1rem;
+    color: var(--color-muted);
+  }
+
+  /* Category chips --------------------------------------------------------- */
+  .chips {
+    position: sticky;
+    top: var(--header-h);
+    z-index: 5;
+    display: flex;
+    gap: 0.5rem;
+    margin: 1.5rem -1.25rem 0;
+    padding: 0.75rem 1.25rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+    background: rgb(14 11 8 / 0.94);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--color-line);
+  }
+  .chips::-webkit-scrollbar { display: none; }
+  .chips ul {
+    display: flex;
+    gap: 0.5rem;
+    flex-shrink: 0;
+  }
+  .chips ul + ul {
+    padding-left: 0.5rem;
+    border-left: 1px solid var(--color-line);
+  }
+  .chips a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.5rem;
+    padding: 0 1rem;
+    border: 1px solid var(--color-line);
+    border-radius: 999px;
+    color: var(--color-text);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .chips a:hover,
+  .chips a:focus-visible {
+    border-color: var(--color-gold);
+    color: var(--color-gold);
+  }
+
+  /* Groups and categories --------------------------------------------------- */
+  .group {
+    padding-block: 2.5rem 0;
+  }
+  .group h2 {
+    margin-bottom: 1.5rem;
+  }
+  .categories {
+    display: grid;
+    gap: 2.5rem;
+  }
+  .category {
+    /* clears the header + sticky chips when jumping to a category */
+    scroll-margin-top: calc(var(--header-h) + 4.5rem);
+  }
+  .category h3 {
+    margin-bottom: 0.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--color-line);
+    color: var(--color-gold);
+    font-size: 1.6rem;
+    letter-spacing: 0.02em;
+  }
+  .note,
+  .footnote {
+    font-size: 0.85rem;
+    font-style: italic;
+    color: var(--color-gold-soft);
+  }
+  .note {
+    margin-bottom: 0.75rem !important;
+  }
+  .footnote {
+    margin-top: 0.9rem;
+  }
+  .footnote.end {
+    margin-top: 3rem;
+    color: var(--color-muted);
+    font-style: normal;
+  }
+
+  .items > li {
+    padding-block: 0.6rem;
+  }
+  .items > li + li {
+    border-top: 1px dashed rgb(210 166 90 / 0.14);
+  }
+  /* Name ........ price */
+  .row {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+  }
+  .name {
+    font-weight: 600;
+    color: var(--color-cream);
+  }
+  .price {
+    margin-left: auto;
+    flex-shrink: 0;
+    white-space: nowrap;
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    color: var(--color-gold);
+    font-variant-numeric: tabular-nums;
+  }
+  .price::before {
+    content: 'R$ ';
+    font-family: var(--font-sans);
+    font-size: 0.7em;
+    font-weight: 600;
+    color: var(--color-muted);
+  }
+  .detail {
+    margin-top: 0.15rem;
+    font-size: 0.85rem;
+    line-height: 1.45;
+    color: var(--color-muted);
+  }
+  .prices {
+    margin-top: 0.4rem;
+  }
+  .prices .row {
+    padding-block: 0.2rem;
+  }
+  .label {
+    font-size: 0.85rem;
+    color: var(--color-text);
+  }
+
+  @media (min-width: 1024px) {
+    .chips {
+      position: static; /* wraps into a few rows here, too tall to stick */
+      flex-wrap: wrap;
+      background: none;
+      backdrop-filter: none;
+      margin-inline: 0;
+      padding-inline: 0;
+      overflow: visible;
+    }
+    .chips ul {
+      flex-wrap: wrap;
+      flex-shrink: 1;
+    }
+    .categories {
+      display: block;
+      columns: 2;
+      column-gap: 4rem;
+    }
+    .category {
+      break-inside: avoid;
+      margin-bottom: 2.5rem;
+    }
+
+    /* Filters (JavaScript on) ------------------------------------------------ */
+    .menu.js .chips,
+    .menu.js .group h2,
+    .menu.js .is-off {
+      display: none;
+    }
+    .menu.js .filters {
+      display: block;
+      margin-top: 2rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--color-line);
+    }
+    .menu.js .group {
+      padding-top: 2.5rem;
+      min-height: 28rem; /* keeps the page from jumping when a short filter is picked */
+    }
+    /* A filter with a single category: its items flow in two columns instead. */
+    .menu.single .categories {
+      columns: auto;
+    }
+    .menu.single .items {
+      columns: 2;
+      column-gap: 4rem;
+    }
+    .menu.single .items > li {
+      break-inside: avoid;
+      border-top: 1px dashed rgb(210 166 90 / 0.14);
+    }
+  }
+
+  .filters {
+    display: none;
+  }
+  .group-tabs {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1.25rem;
+  }
+  .group-tab {
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+  .group-tab .title-banner {
+    font-family: var(--font-display);
+    font-size: 2.1rem;
+    line-height: 1.1;
+    text-transform: uppercase;
+  }
+  /* The tab not chosen: no brush stroke, muted words. */
+  .group-tab[aria-pressed='false'] .title-banner {
+    --banner-bg: transparent;
+    --banner-fg: var(--color-muted);
+  }
+  .group-tab[aria-pressed='false']:hover .title-banner {
+    --banner-fg: var(--color-cream);
+  }
+  .sub-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .sub-tabs button {
+    min-height: 2.75rem;
+    padding: 0 1.25rem;
+    border: 1px solid var(--color-line);
+    border-radius: 999px;
+    background: none;
+    color: var(--color-text);
+    font: 600 0.8rem/1 var(--font-sans);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .sub-tabs button:hover {
+    border-color: var(--color-gold);
+    color: var(--color-gold);
+  }
+  .sub-tabs button[aria-pressed='true'] {
+    border-color: var(--color-gold);
+    background: var(--color-gold);
+    color: var(--color-bg);
+  }
+</style>

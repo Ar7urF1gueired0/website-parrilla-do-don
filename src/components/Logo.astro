@@ -1,7 +1,7 @@
 ---
-// Text version of the logo ("CASA DE CARNES · 2025 · PARRILLA DO DON · Bar e Restaurante"),
-// used until the real logo file (SVG / transparent PNG) arrives. Then swap the spans for an <img>.
-// The words are part of the brand mark, so they are not translated.
+// The real logo ("CASA DE CARNES · 2025 · PARRILLA DO DON · Bar e Restaurante"), cut out of the
+// printed menu cover with a transparent background (public/images/logo.webp, 654×253).
+// Cream and gold, so it only works on dark backgrounds (header, footer).
 import { getLangFromUrl, localizePath, useTranslations } from '../i18n/utils';
 
 interface Props {
@@ -13,49 +13,25 @@ const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 ---
 
-<a href={localizePath('/', lang)} class:list={['logo', size]} aria-label={t('site.title')}>
-  <span class="top" aria-hidden="true">Casa de Carnes</span>
-  <span class="main" aria-hidden="true">Parrilla do Don</span>
-  <span class="sub" aria-hidden="true">Bar e Restaurante</span>
+<a href={localizePath('/', lang)} class:list={['logo', size]}>
+  <img src="/images/logo.webp" width="654" height="253" alt={t('site.title')} decoding="async" />
 </a>
 
 <style>
   .logo {
-    --s: 1;
     display: inline-flex;
-    flex-direction: column;
-    align-items: center;
     text-decoration: none;
-    font-family: var(--font-logo);
-    color: var(--color-cream);
-    line-height: 1;
-    white-space: nowrap;
   }
-  .lg { --s: 1.7; }
-  .top {
-    font-size: calc(0.62rem * var(--s));
-    letter-spacing: 0.14em;
+  img {
+    width: auto;
+    height: 2.6rem;
   }
-  .main {
-    font-size: calc(1.65rem * var(--s));
-    letter-spacing: 0.01em;
-    line-height: 0.92;
+  .lg img {
+    height: 5rem;
   }
-  .sub {
-    display: flex;
-    align-items: center;
-    gap: 0.35em;
-    font-family: var(--font-sans);
-    font-size: calc(0.5rem * var(--s));
-    letter-spacing: 0.12em;
-    color: var(--color-gold);
-  }
-  /* Thin gold rules on both sides of "Bar e Restaurante", like the printed logo. */
-  .sub::before,
-  .sub::after {
-    content: '';
-    width: 1.2em;
-    height: 1px;
-    background: currentColor;
+  @media (min-width: 1024px) {
+    .sm img {
+      height: 3rem;
+    }
   }
 </style>

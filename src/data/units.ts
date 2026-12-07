@@ -1,4 +1,4 @@
-// Mock data — replace with real info later.
+// TESTING: every phone/WhatsApp points to the owner's own number (user, 2026-12-06) until the real ones exist.
 export interface Unit {
   slug: string;
   name: string; // short name; the translated label ("Unidade X", "Sede X") comes from i18n key "unit.name"
@@ -13,16 +13,16 @@ export const units: Unit[] = [
     slug: 'leopoldina',
     name: 'Leopoldina',
     address: 'Av. Imperatriz Leopoldina, 491 - Vila Leopoldina, São Paulo - SP',
-    phone: '(11) 0000-0000',
-    whatsapp: '5511900000000',
+    phone: '(11) 97500-2820',
+    whatsapp: '5511975002820',
     facade: '/images/units/leopoldina-fachada.webp', // AI-generated stand-in (MVP)
   },
   {
     slug: 'continental',
     name: 'Continental',
     address: 'R. Eugênio Pinto Moreira, Box 2 Loja 16 e 17 - Parque Continental, São Paulo - SP',
-    phone: '(11) 0000-0000',
-    whatsapp: '5511900000000',
+    phone: '(11) 97500-2820',
+    whatsapp: '5511975002820',
     facade: '/images/units/continental-fachada.webp', // AI-generated stand-in (MVP)
   },
 ];

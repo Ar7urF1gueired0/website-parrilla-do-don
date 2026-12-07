@@ -1,6 +1,5 @@
 ---
-import SectionPageView from "../../views/SectionPageView.astro";
-import { sectionPages } from "../../data/sections";
+import MenuView from "../../views/MenuView.astro";
 import { prefixedLangs } from "../../i18n/utils";
 
 // /en/cardapio and /es/cardapio
@@ -9,4 +8,4 @@ export function getStaticPaths() {
 }
 ---
 
-<SectionPageView page={sectionPages.cardapio} />
+<MenuView />

@@ -85,7 +85,7 @@
     padding-inline: max(1.25rem, (100% - 72rem) / 2);
   }
   /* Sections nested inside a page don't add a second frame. */
-  :where(section, .page) :where(section) {
+  :where(section, .page) section { /* same specificity as `section` above and later, so it wins */
     padding-inline: 0;
   }
   /* Keeps section titles from hiding under the sticky header when jumping to an anchor. */
