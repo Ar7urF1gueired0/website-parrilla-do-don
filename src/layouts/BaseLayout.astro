@@ -15,11 +15,13 @@ interface Props {
   image?: string;
   /** schema.org data for this page (JSON-LD), e.g. the Restaurant of a unit. */
   schema?: object | object[];
+  /** Keep this page out of search results (e.g. the 404 page). */
+  noindex?: boolean;
 }
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
-const { title = t('meta.homeTitle'), description = t('meta.home'), image = '/images/og.jpg', schema } = Astro.props;
+const { title = t('meta.homeTitle'), description = t('meta.home'), image = '/images/og.jpg', schema, noindex = false } = Astro.props;
 const basePath = stripLang(Astro.url.pathname);
 const abs = (path: string) => new URL(path, Astro.site).href;
 const ogLocale = { pt: 'pt_BR', en: 'en_US', es: 'es_AR' }[lang];
@@ -36,12 +38,17 @@ const ogLocale = { pt: 'pt_BR', en: 'en_US', es: 'es_AR' }[lang];
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={abs(Astro.url.pathname)} />
+    {noindex && <meta name="robots" content="noindex" />}
     <link rel="sitemap" href="/sitemap-index.xml" />
-    {Object.entries(languages).map(([code, { htmlLang }]) => (
-      <link rel="alternate" hreflang={htmlLang} href={abs(localizePath(basePath, code as keyof typeof languages))} />
-    ))}
-    <link rel="alternate" hreflang="x-default" href={abs(basePath)} />
+    {!noindex && (
+      <>
+        <link rel="canonical" href={abs(Astro.url.pathname)} />
+        {Object.entries(languages).map(([code, { htmlLang }]) => (
+          <link rel="alternate" hreflang={htmlLang} href={abs(localizePath(basePath, code as keyof typeof languages))} />
+        ))}
+        <link rel="alternate" hreflang="x-default" href={abs(basePath)} />
+      </>
+    )}
 
     <!-- Link previews (WhatsApp, Instagram, Facebook, X...) -->
     <meta property="og:type" content="website" />

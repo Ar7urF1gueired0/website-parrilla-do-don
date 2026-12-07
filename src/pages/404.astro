@@ -1,0 +1,76 @@
+---
+// "Page not found". One page for every language (the server doesn't know which one the visitor wanted),
+// so it is in Portuguese with a short line in English and Spanish below.
+// Cloudflare serves it for unknown addresses (wrangler.jsonc: assets.not_found_handling = "404-page").
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { localizePath, useTranslations } from '../i18n/utils';
+
+const t = useTranslations('pt');
+const others = (['en', 'es'] as const).map((lang) => {
+  const tl = useTranslations(lang);
+  return { lang, title: tl('notFound.title'), home: tl('notFound.home'), href: localizePath('/', lang) };
+});
+---
+
+<BaseLayout title={`${t('notFound.title')} | ${t('site.title')}`} description={t('notFound.text')} noindex>
+  <div class="page not-found">
+    <p class="code" aria-hidden="true">404</p>
+    <h1 class="title-banner">{t('notFound.title')}</h1>
+    <p class="text">{t('notFound.text')}</p>
+    <div class="actions">
+      <a class="button" href="/">{t('notFound.home')}</a>
+      <a class="button-outline" href="/cardapio">{t('nav.cardapio')}</a>
+    </div>
+
+    <ul class="others" aria-label={t('notFound.other')}>
+      {others.map((o) => (
+        <li lang={o.lang}>
+          {o.title} · <a class="link" href={o.href}>{o.home}</a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</BaseLayout>
+
+<style>
+  .not-found {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 60vh;
+    padding-top: 3rem;
+    text-align: center;
+  }
+  .code {
+    margin-bottom: 0.25rem !important;
+    font-family: var(--font-display);
+    font-size: clamp(6rem, 30vw, 11rem);
+    line-height: 0.9;
+    color: var(--color-gold);
+    opacity: 0.9;
+  }
+  h1 {
+    margin-inline: auto;
+  }
+  .text {
+    max-width: 30rem;
+    margin: 1.25rem auto 1.75rem;
+    font-size: 1.05rem;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+  }
+  .others {
+    display: grid;
+    gap: 0.4rem;
+    margin-top: 2.5rem;
+    font-size: 0.85rem;
+    color: var(--color-muted);
+  }
+  .others .link {
+    font-size: 0.78rem;
+  }
+</style>

@@ -46,8 +46,8 @@ const eventsLink = whatsappLink(eventUnit.whatsapp, events[lang].message.replace
     <h2 class="title-banner">{t('nav.eventos')}</h2>
     <p class="lead">{teaser.eventos}</p>
     <div class="actions">
-      <a class="button" href={eventsLink} target="_blank" rel="noopener" data-reserve>{events[lang].cta}</a>
-      <a class="link" href={pageUrl(sectionPages.eventos.slug)}>{t('section.more')}</a>
+      <a class="button" href={pageUrl(sectionPages.eventos.slug)}>{t('events.seeSpace')}</a>
+      <a class="link" href={eventsLink} target="_blank" rel="noopener" data-reserve>{events[lang].cta}</a>
     </div>
   </section>
 
