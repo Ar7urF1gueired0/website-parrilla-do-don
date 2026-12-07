@@ -1,0 +1,79 @@
+---
+// Top of inner pages: full-width darkened photo with the page title on a gold banner,
+// a "back" link in the corner and an optional short text (slot). Same look as the homepage photo band.
+interface Props {
+  title: string;
+  image: string; // path in public/
+  imageMobile?: string; // optional tighter crop for phones
+  kicker?: string; // small script line above the title
+  back?: { href: string; label: string };
+}
+
+const { title, image, imageMobile, kicker, back } = Astro.props;
+---
+
+<div class="page-hero">
+  <picture>
+    {imageMobile && <source media="(max-width: 767.98px)" srcset={imageMobile} />}
+    <img class="band-bg" src={image} alt="" fetchpriority="high" decoding="async" />
+  </picture>
+  {back && <a class="back link" href={back.href}>{back.label}</a>}
+  <div class="band-content">
+    {kicker && <span class="kicker">{kicker}</span>}
+    <h1 class="title-banner">{title}</h1>
+    <slot />
+  </div>
+</div>
+
+<style>
+  .page-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    min-height: clamp(15rem, 42svh, 20rem);
+    padding: 3.5rem max(1.25rem, (100% - 72rem) / 2) 2.5rem;
+    text-align: center;
+  }
+  .page-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      radial-gradient(ellipse at center, rgb(14 11 8 / 0.4) 0%, rgb(14 11 8 / 0.8) 80%),
+      linear-gradient(to bottom, rgb(14 11 8 / 0.25), rgb(14 11 8 / 0.55));
+  }
+  .back {
+    position: absolute;
+    top: 1rem;
+    left: max(1.25rem, (100% - 72rem) / 2);
+    font-size: 0.72rem;
+    color: var(--color-cream);
+    text-shadow: 0 1px 8px rgb(0 0 0 / 0.8);
+  }
+  .back:hover {
+    color: var(--color-gold);
+  }
+  .kicker {
+    margin-bottom: 0.3rem;
+    text-shadow: 0 1px 10px rgb(0 0 0 / 0.8);
+  }
+  h1 {
+    font-size: clamp(2.2rem, 9vw, 3.6rem);
+  }
+  .band-content :global(p) {
+    max-width: 34rem;
+    margin: 1rem auto 0;
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: var(--color-cream);
+    text-shadow: 0 1px 12px rgb(0 0 0 / 0.8);
+  }
+  @media (min-width: 1024px) {
+    .page-hero {
+      min-height: 22rem;
+    }
+  }
+</style>

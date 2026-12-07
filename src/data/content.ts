@@ -34,31 +34,31 @@ export const homeTeasers: L<{ unidades: string; cardapio: string; eventos: strin
   },
 };
 
-// Homepage Eventos section: four quick facts with icons, under the text (from the owners' event sheet).
-export const homeEventFacts: L<{ icon: 'users' | 'beer' | 'cake' | 'tag'; text: string }[]> = {
+// Homepage Eventos section: four quick facts with icons, under the text (no capacity/price: those differ per unit).
+export const homeEventFacts: L<{ icon: 'mapPin' | 'users' | 'beer' | 'cake'; text: string }[]> = {
   pt: [
-    { icon: 'users', text: 'Até 27 pessoas' },
+    { icon: 'mapPin', text: 'Leopoldina e Continental' },
     { icon: 'beer', text: 'Happy hour' },
     { icon: 'cake', text: 'Aniversários' },
-    { icon: 'tag', text: 'A partir de R$ 155 por pessoa' },
+    { icon: 'users', text: 'Confraternizações' },
   ],
   en: [
-    { icon: 'users', text: 'Up to 27 guests' },
+    { icon: 'mapPin', text: 'Leopoldina and Continental' },
     { icon: 'beer', text: 'Happy hours' },
     { icon: 'cake', text: 'Birthdays' },
-    { icon: 'tag', text: 'From R$ 155 per person' },
+    { icon: 'users', text: 'Team get-togethers' },
   ],
   es: [
-    { icon: 'users', text: 'Hasta 27 personas' },
+    { icon: 'mapPin', text: 'Leopoldina y Continental' },
     { icon: 'beer', text: 'After office' },
     { icon: 'cake', text: 'Cumpleaños' },
-    { icon: 'tag', text: 'Desde R$ 155 por persona' },
+    { icon: 'users', text: 'Encuentros de equipo' },
   ],
 };
 
 // Eventos page. Event space info comes from the owners' sheet
 // "Espaço de Eventos – Parrilla do Don Vila Leopoldina" (2026-12-07). Only the Leopoldina unit has it.
-export const eventSpaceUnit = 'leopoldina';
+// Both units host events (user, 2026-12-07); the details below are Leopoldina's sheet. Event buttons open the unit chooser.
 
 interface EventPackage {
   name: string;
@@ -74,6 +74,7 @@ export const events: L<{
   lead: string;
   spaceTitle: string;
   unitLabel: string;
+  otherUnit: string; // the other unit also hosts events; its details aren't on the sheet yet
   area: string;
   areaText: string;
   capacityTitle: string;
@@ -97,6 +98,7 @@ export const events: L<{
     lead: 'Toda comemoração fica melhor em volta de uma boa mesa. Recebemos grupos para almoços de negócios, aniversários, happy hours e confraternizações, com cortes na brasa, petiscos para dividir e bar completo.',
     spaceTitle: 'Espaço de eventos',
     unitLabel: 'Unidade Vila Leopoldina',
+    otherUnit: 'A unidade Parque Continental também recebe eventos. Fale com a gente pelo WhatsApp para saber capacidade e valores.',
     area: '34 m²',
     areaText: 'Espaço de eventos com copa de apoio',
     capacityTitle: 'Capacidade',
@@ -149,7 +151,7 @@ export const events: L<{
       '10% de serviço · nota fiscal PF ou PJ',
     ],
     howTitle: 'Reserve o espaço',
-    how: 'Chame a unidade Vila Leopoldina no WhatsApp com a data, o número de convidados e a opção que você prefere. Nossa equipe confirma a disponibilidade.',
+    how: 'Escolha a unidade e chame a gente no WhatsApp com a data, o número de convidados e a opção que você prefere. Nossa equipe confirma a disponibilidade.',
     cta: 'Consultar datas no WhatsApp',
     note: 'Valores sujeitos a alteração.',
     message: 'Olá! Gostaria de organizar um evento na unidade {unit}.',
@@ -158,6 +160,7 @@ export const events: L<{
     lead: 'Every celebration is better around a good table. We host groups for business lunches, birthdays, happy hours and team get-togethers, with cuts from the embers, snacks to share and a full bar.',
     spaceTitle: 'Events space',
     unitLabel: 'Vila Leopoldina location',
+    otherUnit: 'Our Parque Continental location also hosts events. Message us on WhatsApp for capacity and prices.',
     area: '34 m²',
     areaText: 'Events room with a support pantry',
     capacityTitle: 'Capacity',
@@ -210,7 +213,7 @@ export const events: L<{
       '10% service charge · invoice for individuals or companies',
     ],
     howTitle: 'Book the space',
-    how: 'Message the Vila Leopoldina location on WhatsApp with the date, number of guests and the option you prefer. Our team will confirm availability.',
+    how: 'Pick a location and message us on WhatsApp with the date, number of guests and the option you prefer. Our team will confirm availability.',
     cta: 'Check dates on WhatsApp',
     note: 'Prices subject to change.',
     message: 'Hi! I would like to organise an event at the {unit} location.',
@@ -219,6 +222,7 @@ export const events: L<{
     lead: 'Todo festejo es mejor alrededor de una buena mesa. Recibimos grupos para almuerzos de negocios, cumpleaños, after office y encuentros de empresa, con cortes a la brasa, picadas para compartir y barra completa.',
     spaceTitle: 'Espacio de eventos',
     unitLabel: 'Sede Vila Leopoldina',
+    otherUnit: 'La sede Parque Continental también recibe eventos. Escribinos por WhatsApp para saber capacidad y precios.',
     area: '34 m²',
     areaText: 'Salón de eventos con office de apoyo',
     capacityTitle: 'Capacidad',
@@ -271,7 +275,7 @@ export const events: L<{
       '10% de servicio · factura para personas o empresas',
     ],
     howTitle: 'Reservá el espacio',
-    how: 'Escribile a la sede Vila Leopoldina por WhatsApp con la fecha, la cantidad de invitados y la opción que preferís. Nuestro equipo confirma la disponibilidad.',
+    how: 'Elegí la sede y escribinos por WhatsApp con la fecha, la cantidad de invitados y la opción que preferís. Nuestro equipo confirma la disponibilidad.',
     cta: 'Consultar fechas por WhatsApp',
     note: 'Valores sujetos a cambios.',
     message: '¡Hola! Quisiera organizar un evento en la sede {unit}.',

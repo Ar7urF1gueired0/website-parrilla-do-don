@@ -1,8 +1,9 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
 import UnitCard from '../components/UnitCard.astro';
 import { units, whatsappLink } from '../data/units';
-import { getLangFromUrl, useTranslations } from '../i18n/utils';
+import { getLangFromUrl, localizePath, useTranslations } from '../i18n/utils';
 
 // Reservations happen on WhatsApp: pick a unit and its chat opens with the booking message typed.
 // Same choice as the WhatsAppChooser pop-up; this page is the no-JavaScript fallback and a shareable link.
@@ -11,11 +12,23 @@ const t = useTranslations(lang);
 ---
 
 <BaseLayout title={`${t('nav.reservas')} | ${t('site.title')}`} description={t('meta.reservas')}>
-  <div class="page">
-    <h1 class="title-banner">{t('nav.reservas')}</h1>
+  <PageHero
+    title={t('nav.reservas')}
+    image="/images/home/home-reservas.webp"
+    kicker={t('site.title')}
+    back={{ href: localizePath('/', lang), label: t('page.backHome') }}
+  >
     <p>{t('reservas.chooseUnit')}</p>
+  </PageHero>
+  <div class="page">
     <div class="unit-grid">
       {units.map((u) => <UnitCard unit={u} href={whatsappLink(u.whatsapp, t('reservas.message', { unit: u.name }))} external cta={t('reservas.whatsapp')} />)}
     </div>
   </div>
 </BaseLayout>
+
+<style>
+  .page {
+    padding-top: 2.5rem;
+  }
+</style>

@@ -1,20 +1,17 @@
 ---
 // Eventos page: intro → event space (size, capacity) → three per-person options → drink packages →
-// terms + WhatsApp button (straight to the unit that has the space, with an events message).
+// terms + WhatsApp button (opens the unit chooser with an events message; both units host events).
 // Texts and prices in src/data/content.ts (from the owners' event sheet).
 // Phones lay things out sideways so more fits on one screen: a row of three small stats,
 // swipe rows for options and drinks (next card peeking), compact grids for extras and terms.
 import SectionPageView from './SectionPageView.astro';
 import Icon from '../components/Icon.astro';
 import { sectionPages } from '../data/sections';
-import { events, eventSpaceUnit } from '../data/content';
-import { units, whatsappLink } from '../data/units';
-import { getLangFromUrl } from '../i18n/utils';
+import { events } from '../data/content';
+import { getLangFromUrl, localizePath } from '../i18n/utils';
 
 const lang = getLangFromUrl(Astro.url);
 const e = events[lang];
-const unit = units.find((u) => u.slug === eventSpaceUnit)!;
-const bookLink = whatsappLink(unit.whatsapp, e.message.replace('{unit}', unit.name));
 // "Hora extra: R$ 250" -> label "Hora extra", value "R$ 250"
 const extras = e.extras.map((x) => {
   const [label, ...rest] = x.split(': ');
@@ -41,6 +38,7 @@ const extras = e.extras.map((x) => {
         </li>
       ))}
     </ul>
+    <p class="other-unit"><Icon name="mapPin" size={18} /><span>{e.otherUnit}</span></p>
   </section>
 
   <!-- Three options -->
@@ -85,23 +83,23 @@ const extras = e.extras.map((x) => {
     </ul>
   </section>
 
-  <!-- Terms + booking -->
-  <section class="closing" aria-labelledby="ev-book">
-    <div>
-      <h2 class="sub">{e.conditionsTitle}</h2>
-      <ul class="conditions">
-        {e.conditions.map((c) => <li>{c}</li>)}
-      </ul>
-    </div>
-    <div>
-      <h2 id="ev-book" class="sub">{e.howTitle}</h2>
-      <p>{e.how}</p>
-      <a class="button" href={bookLink} target="_blank" rel="noopener" data-reserve>
-        <Icon name="whatsapp" size={18} />
-        <span>{e.cta}</span>
-      </a>
-      <p class="fine">{e.note}</p>
-    </div>
+  <!-- Terms -->
+  <section aria-labelledby="ev-terms">
+    <h2 id="ev-terms" class="sub">{e.conditionsTitle}</h2>
+    <ul class="conditions">
+      {e.conditions.map((c) => <li>{c}</li>)}
+    </ul>
+  </section>
+
+  <!-- Booking: full-width gold band. Both units host events: opens the unit chooser with the events message. -->
+  <section slot="after" class="theme-gold book-band" aria-labelledby="ev-book">
+    <h2 id="ev-book" class="title-banner">{e.howTitle}</h2>
+    <p class="how">{e.how}</p>
+    <a class="button" href={localizePath('/reservas', lang)} data-wa-chooser={e.message}>
+      <Icon name="whatsapp" size={18} />
+      <span>{e.cta}</span>
+    </a>
+    <p class="fine">{e.note}</p>
   </section>
 </SectionPageView>
 
@@ -185,6 +183,22 @@ const extras = e.extras.map((x) => {
     font-family: var(--font-display);
     font-size: 1.2rem;
     line-height: 1.1;
+    color: var(--color-gold);
+  }
+
+  .other-unit {
+    display: flex;
+    gap: 0.6rem;
+    max-width: 44rem;
+    margin-top: 1rem;
+    padding: 0.85rem 1rem;
+    border: 1px dashed var(--color-gold);
+    font-size: 0.88rem;
+    color: var(--color-text);
+  }
+  .other-unit :global(svg) {
+    flex: none;
+    margin-top: 0.1rem;
     color: var(--color-gold);
   }
 
@@ -301,11 +315,7 @@ const extras = e.extras.map((x) => {
     color: var(--color-muted);
   }
 
-  /* Terms (2×2 boxes) + booking --------------------------------------------- */
-  .closing {
-    display: grid;
-    gap: 2rem;
-  }
+  /* Terms (2×2 boxes) + booking band ----------------------------------------- */
   .conditions {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -319,8 +329,25 @@ const extras = e.extras.map((x) => {
     font-size: 0.8rem;
     line-height: 1.35;
   }
-  .closing .button {
-    margin-top: 0.5rem;
+  .book-band {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 3rem;
+    padding-block: 3.5rem;
+    padding-inline: max(1.25rem, (100% - 72rem) / 2); /* this page's `section` rule zeroes it */
+    text-align: center;
+  }
+  .book-band .title-banner {
+    margin-inline: auto;
+    font-size: clamp(1.6rem, 6vw, 2.4rem);
+  }
+  .how {
+    max-width: 34rem;
+    margin: 1rem auto 1.5rem;
+    font-size: 1.05rem;
+  }
+  .book-band .button {
     padding-inline: 1.25rem;
     font-size: 0.78rem;
     white-space: nowrap;
@@ -328,7 +355,6 @@ const extras = e.extras.map((x) => {
   .fine {
     margin-top: 0.85rem;
     font-size: 0.78rem;
-    color: var(--color-muted);
   }
 
   /* Wider screens: everything fits, no swiping ------------------------------ */
@@ -390,9 +416,8 @@ const extras = e.extras.map((x) => {
     .drinks p {
       font-size: 0.88rem;
     }
-    .closing {
-      grid-template-columns: 1fr 1fr;
-      gap: 3rem;
+    .conditions {
+      grid-template-columns: repeat(4, 1fr);
     }
     .conditions li {
       font-size: 0.88rem;

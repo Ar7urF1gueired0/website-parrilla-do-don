@@ -3,21 +3,18 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
 import UnitCard from '../components/UnitCard.astro';
 import SteakCarousel from '../components/SteakCarousel.astro';
-import { units, whatsappLink } from '../data/units';
+import { units } from '../data/units';
 import { restaurantSchema } from '../data/schema';
 import { sectionPages } from '../data/sections';
 import { menuFilters } from '../data/menu';
 import Icon from '../components/Icon.astro';
-import { events, eventSpaceUnit, homeEventFacts, homeTeasers } from '../data/content';
+import { events, homeEventFacts, homeTeasers } from '../data/content';
 import { getLangFromUrl, localizePath, useTranslations } from '../i18n/utils';
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 const teaser = homeTeasers[lang];
 const pageUrl = (slug: string) => localizePath(`/${slug}`, lang);
-// Events: straight to the WhatsApp of the unit that has the event space.
-const eventUnit = units.find((u) => u.slug === eventSpaceUnit)!;
-const eventsLink = whatsappLink(eventUnit.whatsapp, events[lang].message.replace('{unit}', eventUnit.name));
 // Cardápio shortcuts: the menu page's filters (minus Infantil / Sem álcool), each jumping to its first category.
 const menuShortcuts = [...menuFilters.comidas, ...menuFilters.bebidas]
   .filter((f) => f.id !== 'f-infantil' && f.id !== 'f-sem-alcool')
@@ -78,7 +75,8 @@ const menuShortcuts = [...menuFilters.comidas, ...menuFilters.bebidas]
         </ul>
         <div class="actions">
           <a class="button" href={pageUrl(sectionPages.eventos.slug)}>{t('events.seeSpace')}</a>
-          <a class="link" href={eventsLink} target="_blank" rel="noopener" data-reserve>{events[lang].cta}</a>
+          <!-- Both units host events: opens the unit chooser with the events message. -->
+          <a class="link" href={localizePath('/reservas', lang)} data-wa-chooser={events[lang].message}>{events[lang].cta}</a>
         </div>
       </div>
       <figure class="framed">
@@ -232,19 +230,9 @@ const menuShortcuts = [...menuFilters.comidas, ...menuFilters.bebidas]
     margin-bottom: 1.5rem;
   }
 
-  /* Eventos ----------------------------------------------------------------- */
+  /* Eventos (frame look in global.css: .framed) ------------------------------ */
   .framed {
     order: -1; /* photo first on phones */
-    margin: 0 6px 6px 0; /* room for the offset shadow */
-  }
-  .framed img {
-    display: block;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 16 / 10;
-    object-fit: cover;
-    border: 4px solid var(--color-bg);
-    box-shadow: 6px 6px 0 rgb(14 11 8 / 0.85);
   }
   .facts {
     display: grid;
@@ -276,54 +264,9 @@ const menuShortcuts = [...menuFilters.comidas, ...menuFilters.bebidas]
     color: var(--color-gold);
   }
 
-  /* Reservas: photo band ---------------------------------------------------- */
-  .photo-band {
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
-    padding-block: 5.5rem;
-    text-align: center;
-  }
-  .band-bg {
-    position: absolute;
-    inset: 0;
-    z-index: -2;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: 45% 40%; /* keeps the steaks in view on tall phone screens */
-  }
-  .photo-band::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background:
-      radial-gradient(ellipse at center, rgb(14 11 8 / 0.35) 0%, rgb(14 11 8 / 0.75) 80%),
-      linear-gradient(to bottom, rgb(14 11 8 / 0.2), rgb(14 11 8 / 0.2));
-  }
-  .band-content {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    max-width: 36rem;
-    margin-inline: auto;
-  }
-  .band-content .eyebrow {
-    margin-bottom: 0.75rem;
-  }
-  .band-content .title-banner {
-    margin-inline: auto;
-  }
-  .band-content .lead {
-    margin: 1rem auto 1.75rem;
-    font-size: 1.2rem;
-    font-weight: 500;
-    color: var(--color-cream);
-    text-shadow: 0 1px 12px rgb(0 0 0 / 0.8);
-  }
+  /* Reservas: photo band (styles in global.css) */
 
-  /* Nossa história: polaroid collage + stamp --------------------------------- */
+  /* Nossa história: polaroid collage + stamp (looks in global.css) ------------ */
   .collage {
     position: relative;
     width: calc(100% - 1rem); /* the tilted photos stay inside the screen margins */
@@ -331,31 +274,9 @@ const menuShortcuts = [...menuFilters.comidas, ...menuFilters.bebidas]
     aspect-ratio: 4 / 5;
     margin: 1rem auto 0.5rem;
   }
-  .polaroid {
+  .collage .polaroid {
     position: absolute;
     width: 82%;
-    margin: 0;
-    padding: 0.5rem 0.5rem 1.6rem;
-    background: #fffdf8;
-    box-shadow: 0 12px 30px rgb(14 11 8 / 0.28);
-  }
-  .polaroid img {
-    display: block;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 4 / 3;
-    object-fit: cover;
-  }
-  /* A strip of tape on top of each photo. */
-  .polaroid::before {
-    content: '';
-    position: absolute;
-    top: -0.6rem;
-    left: 50%;
-    width: 4.5rem;
-    height: 1.3rem;
-    background: rgb(210 166 90 / 0.6);
-    transform: translateX(-50%) rotate(-3deg);
   }
   .polaroid.one {
     top: 0;
@@ -367,50 +288,26 @@ const menuShortcuts = [...menuFilters.comidas, ...menuFilters.bebidas]
     bottom: 0;
     transform: rotate(4deg);
   }
-  .stamp {
+  .collage .stamp {
     position: absolute;
     top: 6%;
     right: -2%;
     z-index: 2;
-    display: grid;
-    place-items: center;
-    width: 5.2rem;
-    aspect-ratio: 1;
-    padding: 0.8rem;
-    border-radius: 50%;
-    background: var(--color-bg);
-    outline: 1.5px dashed var(--color-gold);
-    outline-offset: -7px;
-    box-shadow: 0 8px 20px rgb(14 11 8 / 0.3);
-    font-family: var(--font-display);
-    font-size: 1rem;
-    line-height: 1.05;
-    letter-spacing: 0.03em;
-    text-align: center;
-    text-transform: uppercase;
-    color: var(--color-gold);
-    transform: rotate(-12deg);
   }
 
   @media (min-width: 600px) {
     .collage {
       aspect-ratio: 5 / 4;
     }
-    .polaroid {
+    .collage .polaroid {
       width: 68%;
     }
-    .stamp {
+    .collage .stamp {
       top: 2%;
       right: 3%;
     }
   }
   @media (min-width: 900px) {
-    .framed {
-      margin: 0 10px 10px 0;
-    }
-    .framed img {
-      box-shadow: 10px 10px 0 rgb(14 11 8 / 0.85);
-    }
     .split {
       grid-template-columns: 1fr 1fr;
       align-items: center;
@@ -422,15 +319,10 @@ const menuShortcuts = [...menuFilters.comidas, ...menuFilters.bebidas]
     #nossa-historia .collage {
       order: -1; /* zigzag: history collage on the left */
     }
-    .stamp {
+    .collage .stamp {
       width: 7.5rem;
       padding: 1rem;
       font-size: 1.4rem;
-    }
-  }
-  @media (min-width: 1024px) {
-    .photo-band {
-      padding-block: 8rem;
     }
   }
 </style>

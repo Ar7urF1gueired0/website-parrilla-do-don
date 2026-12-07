@@ -1,7 +1,9 @@
 ---
-// Generic page for Cardápio, Eventos, Nossa história and Contato.
-// Each will get its own content later; for now they share this placeholder layout.
+// Shared frame for Cardápio, Eventos and Nossa história: photo header (PageHero) with the title,
+// then the page content in the standard column. Full-width bands (cream sections, photo bands)
+// go in the "after" slot so they can span the whole screen.
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
 import type { SectionPage } from '../data/sections';
 import { getLangFromUrl, localizePath, useTranslations } from '../i18n/utils';
 
@@ -16,11 +18,15 @@ const title = t(page.titleKey);
 ---
 
 <BaseLayout title={`${title} | ${t('site.title')}`} description={t(page.descKey)}>
+  <PageHero
+    title={title}
+    image={page.image}
+    imageMobile={'imageMobile' in page ? page.imageMobile : undefined}
+    kicker={t('site.title')}
+    back={{ href: `${localizePath('/', lang)}#${page.slug}`, label: t('page.backHome') }}
+  />
   <div class="page">
-    <a class="link" href={`${localizePath('/', lang)}#${page.slug}`}>{t('page.backHome')}</a>
-    <h1 class="title-banner">{title}</h1>
-    <slot>
-      <p>{t('section.tbd')}</p>
-    </slot>
+    <slot />
   </div>
+  <slot name="after" />
 </BaseLayout>
