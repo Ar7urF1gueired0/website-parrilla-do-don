@@ -25,7 +25,7 @@ export function restaurantSchema(unit: Unit, site: URL | undefined, pageUrl: str
       addressRegion: 'SP',
       addressCountry: 'BR',
     },
-    servesCuisine: ['Steakhouse', 'Parrilla', 'Churrasco'],
+    servesCuisine: ['Parrilla', 'Churrasco', 'Churrasco argentino', 'Steakhouse'],
     priceRange: '$$',
     hasMenu: abs('/cardapio/'),
     acceptsReservations: true,

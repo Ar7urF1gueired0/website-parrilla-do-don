@@ -10,11 +10,15 @@ export const defaultLang: Lang = 'pt';
 // Use {placeholders} for values inserted at runtime.
 const pt = {
   'site.title': 'Parrilla do Don',
-  'meta.homeTitle': 'Parrilla do Don | Casa de carnes em São Paulo',
-  'meta.home': 'Casa de carnes, bar e restaurante em São Paulo, na Vila Leopoldina e no Parque Continental. Cortes premium na brasa, petiscos, drinks e espaço para eventos. Reserve pelo WhatsApp.',
+  // SEO (user, 2026-12-07): every target search should land on the HOMEPAGE, so the search terms live only
+  // in meta.homeTitle / meta.home (+ hero text). Inner pages keep plain titles so they don't compete. Terms:
+  // restaurante de parrilla, casa de carnes, parrilla do don, restaurante vila leopoldina / parque continental,
+  // churrasco, churrasco argentino, bar e restaurante, salão para happy hour, restaurante para festa de aniversário.
+  'meta.homeTitle': 'Parrilla do Don | Restaurante de parrilla e casa de carnes – Vila Leopoldina e Parque Continental',
+  'meta.home': 'Restaurante de parrilla e casa de carnes na Vila Leopoldina e no Parque Continental (SP). Churrasco argentino na brasa, bar e restaurante, salão para happy hour e festa de aniversário.',
   'meta.cardapio': 'Cardápio completo da Parrilla do Don com preços: cortes premium, executivos, petiscos, espetos, hambúrgueres, sobremesas, drinks, vinhos e cervejas.',
-  'meta.eventos': 'Espaço de eventos na Vila Leopoldina para até 27 pessoas: almoços de negócios, jantares, aniversários e happy hours. Opções por pessoa a partir de R$ 155.',
-  'meta.historia': 'Conheça a história da Parrilla do Don, casa de carnes aberta em 2025 em São Paulo, e curiosidades sobre carne na brasa.',
+  'meta.eventos': 'Espaço de eventos da Parrilla do Don na Vila Leopoldina para até 27 pessoas: capacidade, opções por pessoa, bebidas e condições.',
+  'meta.historia': 'Conheça a história da Parrilla do Don, aberta em 2025 em São Paulo, e curiosidades sobre carne na brasa.',
   'meta.reservas': 'Reserve sua mesa na Parrilla do Don pelo WhatsApp: escolha a unidade Leopoldina ou Continental.',
   'meta.unit': '{unit}: {address}. Telefone, WhatsApp, mapa e reservas da Parrilla do Don.',
   'lang.switch': 'Idioma',
@@ -32,7 +36,7 @@ const pt = {
 
   'hero.kicker': 'Casa de carnes',
   'hero.title': 'Cortes nobres na brasa',
-  'hero.text': 'Carnes selecionadas, preparadas na brasa com todo o cuidado. Duas casas em São Paulo para reunir quem você gosta.',
+  'hero.text': 'Restaurante de parrilla com churrasco de cortes selecionados na brasa, petiscos e drinks. Bar e restaurante na Vila Leopoldina e no Parque Continental para reunir quem você gosta.',
   'hero.menu': 'Ver cardápio',
   'hero.imageAlt': 'Bife com osso grelhado na parrilla, com alecrim, chimichurri e batatas na brasa',
   'hero.bandLabel': 'O que servimos',
@@ -87,11 +91,11 @@ export const ui: Record<Lang, Record<UIKey, string>> = {
   pt,
   en: {
     'site.title': 'Parrilla do Don',
-    'meta.homeTitle': 'Parrilla do Don | Steakhouse in São Paulo',
-    'meta.home': 'Steakhouse, bar and restaurant in São Paulo, in Vila Leopoldina and Parque Continental. Premium cuts from the grill, bar snacks, cocktails and an events space. Book on WhatsApp.',
+    'meta.homeTitle': 'Parrilla do Don | Parrilla restaurant and steakhouse – Vila Leopoldina and Parque Continental',
+    'meta.home': 'Parrilla restaurant and steakhouse in Vila Leopoldina and Parque Continental (São Paulo). Argentine-style barbecue, bar and restaurant, private room for happy hours and birthday parties.',
     'meta.cardapio': 'Parrilla do Don full menu with prices: premium cuts, set lunches, bar snacks, skewers, burgers, desserts, cocktails, wine and beer.',
-    'meta.eventos': 'Events space in Vila Leopoldina for up to 27 guests: business lunches, dinners, birthdays and happy hours. Per-person options from R$ 155.',
-    'meta.historia': 'The story of Parrilla do Don, a steakhouse opened in 2025 in São Paulo, plus fun facts about cooking over embers.',
+    'meta.eventos': 'Parrilla do Don events space in Vila Leopoldina for up to 27 guests: capacity, per-person options, drinks and terms.',
+    'meta.historia': 'The story of Parrilla do Don, opened in 2025 in São Paulo, plus fun facts about cooking over embers.',
     'meta.reservas': 'Book your table at Parrilla do Don on WhatsApp: choose the Leopoldina or Continental location.',
     'meta.unit': '{unit}: {address}. Phone, WhatsApp, map and bookings at Parrilla do Don.',
     'lang.switch': 'Language',
@@ -109,7 +113,7 @@ export const ui: Record<Lang, Record<UIKey, string>> = {
 
     'hero.kicker': 'Steakhouse',
     'hero.title': 'Prime cuts over the embers',
-    'hero.text': 'Hand-picked beef, carefully cooked over the embers. Two places in São Paulo to gather the people you love.',
+    'hero.text': 'A parrilla restaurant serving hand-picked cuts over the embers, bar snacks and cocktails. Bar and restaurant in Vila Leopoldina and Parque Continental to gather the people you love.',
     'hero.menu': 'See the menu',
     'hero.imageAlt': 'Bone-in steak grilled on the parrilla, with rosemary, chimichurri and fire-roasted potatoes',
     'hero.bandLabel': 'What we serve',
@@ -159,11 +163,11 @@ export const ui: Record<Lang, Record<UIKey, string>> = {
   },
   es: {
     'site.title': 'Parrilla do Don',
-    'meta.homeTitle': 'Parrilla do Don | Casa de carnes en San Pablo',
-    'meta.home': 'Casa de carnes, bar y restaurante en San Pablo, en Vila Leopoldina y Parque Continental. Cortes premium a la brasa, picadas, tragos y espacio para eventos. Reservá por WhatsApp.',
+    'meta.homeTitle': 'Parrilla do Don | Restaurante de parrilla y casa de carnes – Vila Leopoldina y Parque Continental',
+    'meta.home': 'Restaurante de parrilla y casa de carnes en Vila Leopoldina y Parque Continental (San Pablo). Asado argentino a la brasa, bar y restaurante, salón para after office y cumpleaños.',
     'meta.cardapio': 'Menú completo de Parrilla do Don con precios: cortes premium, ejecutivos, picadas, brochetas, hamburguesas, postres, tragos, vinos y cervezas.',
-    'meta.eventos': 'Espacio de eventos en Vila Leopoldina para hasta 27 personas: almuerzos de negocios, cenas, cumpleaños y after office. Opciones por persona desde R$ 155.',
-    'meta.historia': 'Conocé la historia de Parrilla do Don, casa de carnes abierta en 2025 en San Pablo, y curiosidades sobre la carne a la brasa.',
+    'meta.eventos': 'Espacio de eventos de Parrilla do Don en Vila Leopoldina para hasta 27 personas: capacidad, opciones por persona, bebidas y condiciones.',
+    'meta.historia': 'Conocé la historia de Parrilla do Don, abierta en 2025 en San Pablo, y curiosidades sobre la carne a la brasa.',
     'meta.reservas': 'Reservá tu mesa en Parrilla do Don por WhatsApp: elegí la sede Leopoldina o Continental.',
     'meta.unit': '{unit}: {address}. Teléfono, WhatsApp, mapa y reservas de Parrilla do Don.',
     'lang.switch': 'Idioma',
@@ -181,7 +185,7 @@ export const ui: Record<Lang, Record<UIKey, string>> = {
 
     'hero.kicker': 'Casa de carnes',
     'hero.title': 'Cortes nobles a la brasa',
-    'hero.text': 'Carnes seleccionadas, hechas a la brasa con todo el cuidado. Dos casas en San Pablo para juntarte con los que querés.',
+    'hero.text': 'Restaurante de parrilla con cortes seleccionados a la brasa, picadas y tragos. Bar y restaurante en Vila Leopoldina y Parque Continental para juntarte con los que querés.',
     'hero.menu': 'Ver el menú',
     'hero.imageAlt': 'Bife con hueso a la parrilla, con romero, chimichurri y papas a la brasa',
     'hero.bandLabel': 'Lo que servimos',

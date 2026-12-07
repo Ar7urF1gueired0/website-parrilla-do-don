@@ -21,6 +21,7 @@ const alt = t('unit.facade', { unit: unitName });
     <div class="placeholder" role="img" aria-label={alt}>{alt}</div>
   )}
   <span class="name">{unitName}</span>
+  <span class="district">{unit.district} · São Paulo</span>
 </a>
 
 <style>
@@ -53,12 +54,17 @@ const alt = t('unit.facade', { unit: unitName });
     object-fit: cover;
   }
   .name {
-    padding: 0.9rem 1.1rem;
+    padding: 0.9rem 1.1rem 0.15rem;
     font-family: var(--font-display);
     font-size: 1.4rem;
     line-height: 1.2;
     letter-spacing: 0.02em;
     text-transform: uppercase;
     color: var(--color-cream);
+  }
+  .district {
+    padding: 0 1.1rem 0.95rem;
+    font-size: 0.8rem;
+    color: var(--color-muted);
   }
 </style>

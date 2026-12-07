@@ -3,6 +3,7 @@ export interface Unit {
   slug: string;
   name: string; // short name; the translated label ("Unidade X", "Sede X") comes from i18n key "unit.name"
   address: string;
+  district: string; // neighbourhood, used in the page title ("Restaurante Vila Leopoldina") for Google
   phone: string;
   whatsapp: string; // digits only, with country code (55...)
   facade?: string; // facade photo, e.g. '/images/units/leopoldina-fachada.jpg' (file in public/). Placeholder shown while empty.
@@ -12,6 +13,7 @@ export const units: Unit[] = [
   {
     slug: "leopoldina",
     name: "Leopoldina",
+    district: "Vila Leopoldina",
     address: "Av. Imperatriz Leopoldina, 491 - Vila Leopoldina, São Paulo - SP",
     phone: "(11) 3644-4422",
     whatsapp: "551136444422",
@@ -20,6 +22,7 @@ export const units: Unit[] = [
   {
     slug: "continental",
     name: "Continental",
+    district: "Parque Continental",
     address:
       "R. Eugênio Pinto Moreira, Box 2 Loja 16 e 17 - Parque Continental, São Paulo - SP",
     phone: "(11) 97500-2820",
