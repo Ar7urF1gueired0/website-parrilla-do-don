@@ -46,6 +46,7 @@ const links = getNavLinks(lang);
 </header>
 
 <div id="mobile-menu" class="mobile-menu" data-mobile-menu hidden>
+  <div class="menu-panel">
   <nav aria-label={t('nav.label')}>
     <ul>
       {links.map((l) => (
@@ -57,11 +58,12 @@ const links = getNavLinks(lang);
     <span class="eyebrow">{t('lang.switch')}</span>
     <LanguageSwitcher />
   </div>
+  </div>
 </div>
 
 <script>
   // Opens/closes the mobile menu. Any element with [data-menu-toggle] controls it
-  // (the ☰ in the header and the "Mais" tab in the bottom bar).
+  // (the ☰ in the header).
   const menu = document.querySelector<HTMLElement>('[data-mobile-menu]')!;
   const toggles = [...document.querySelectorAll<HTMLElement>('[data-menu-toggle]')];
 
@@ -80,6 +82,8 @@ const links = getNavLinks(lang);
   toggles.forEach((btn) => btn.addEventListener('click', () => setOpen(menu.hasAttribute('hidden'))));
   // Close after choosing a link (important for same-page links like #contato).
   menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+  // Tapping the dark film below the panel closes the menu.
+  menu.addEventListener('click', (e) => e.target === menu && setOpen(false));
   document.addEventListener('keydown', (e) => e.key === 'Escape' && setOpen(false));
   // Close if the screen grows to desktop size while open.
   matchMedia('(min-width: 1024px)').addEventListener('change', (e) => e.matches && setOpen(false));
@@ -139,17 +143,22 @@ const links = getNavLinks(lang);
     bottom: 0;
     z-index: 29;
     overflow-y: auto;
-    padding: 1rem 1.25rem 2rem;
+    background: rgb(0 0 0 / 0.5); /* dark film over the page below the panel */
+  }
+  .menu-panel {
+    padding: 0.5rem 1.25rem 1.5rem;
     background: var(--color-bg);
+    border-bottom: 1px solid var(--color-line);
+    box-shadow: 0 16px 32px rgb(0 0 0 / 0.4);
   }
   .mobile-menu[hidden] {
     display: none;
   }
   .mobile-menu li a {
     display: block;
-    padding: 0.85rem 0;
+    padding: 0.7rem 0;
     font-family: var(--font-display);
-    font-size: 1.75rem;
+    font-size: 1.5rem;
     line-height: 1.2;
     text-transform: uppercase;
     color: var(--color-cream);
@@ -163,7 +172,7 @@ const links = getNavLinks(lang);
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-top: 2rem;
+    margin-top: 1.5rem;
   }
 
   /* Desktop */

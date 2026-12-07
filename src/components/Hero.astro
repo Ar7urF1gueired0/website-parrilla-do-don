@@ -56,8 +56,8 @@ const bandItems = t('hero.band').split(' · ');
     position: relative;
     display: grid;
     place-items: center;
-    min-height: min(calc(100svh - var(--header-h)), 46rem);
-    padding-block: 4rem;
+    min-height: min(68svh, 34rem);
+    padding-block: 3rem;
     text-align: center;
     overflow: hidden;
   }
@@ -99,14 +99,14 @@ const bandItems = t('hero.band').split(' · ');
     margin-bottom: 0.4rem;
   }
   h1 {
-    font-size: clamp(3rem, 15vw, 6.5rem);
+    font-size: clamp(2.6rem, 12vw, 5rem);
     line-height: 0.95;
-    margin-bottom: 1.25rem;
+    margin-bottom: 1rem;
     text-shadow: 0 2px 24px rgb(0 0 0 / 0.5);
   }
   .lead {
     max-width: 32rem;
-    margin: 0 auto 2rem;
+    margin: 0 auto 1.6rem;
     font-size: 1.05rem;
     font-weight: 500;
     color: var(--color-text);
@@ -168,7 +168,7 @@ const bandItems = t('hero.band').split(' · ');
   }
   @media (min-width: 1024px) {
     .hero {
-      min-height: min(calc(100svh - var(--header-h) - 3rem), 48rem);
+      min-height: min(70svh, 36rem);
     }
     .media img {
       object-position: 70% 50%;

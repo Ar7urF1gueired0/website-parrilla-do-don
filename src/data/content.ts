@@ -2,7 +2,7 @@ import type { Lang } from '../i18n/ui';
 
 // Longer page texts (Eventos, Nossa história), one version per language.
 // DRAFTS written by Claude (2026-12-06) for the user to edit. Only facts used: opened in 2025,
-// two units (Vila Leopoldina, Parque Continental), what's on the menu. Fun facts are about parrilla in general.
+// two units (Vila Leopoldina, Parque Continental), what's on the menu. Fun facts are about grilling in general (no Argentina references: user, 2026-12-07).
 
 type L<T> = Record<Lang, T>;
 
@@ -44,7 +44,7 @@ export const events: L<{
   message: string; // pre-typed WhatsApp message; {unit} = unit name
 }> = {
   pt: {
-    lead: 'Comemorar em volta da parrilla é tradição argentina. Recebemos grupos para aniversários, confraternizações e encontros de família, com cortes na brasa, petiscos para dividir e bar completo.',
+    lead: 'Toda comemoração fica melhor em volta de uma boa mesa. Recebemos grupos para aniversários, confraternizações e encontros de família, com cortes na brasa, petiscos para dividir e bar completo.',
     occasionsTitle: 'Para todas as ocasiões',
     occasions: [
       { title: 'Aniversários', text: 'Reserve a mesa para a sua turma e deixe a comida e a bebida com a gente.' },
@@ -57,7 +57,7 @@ export const events: L<{
     message: 'Olá! Gostaria de organizar um evento na unidade {unit}.',
   },
   en: {
-    lead: 'Celebrating around the parrilla is an Argentine tradition. We host groups for birthdays, company events and family gatherings, with cuts from the embers, snacks to share and a full bar.',
+    lead: 'Every celebration is better around a good table. We host groups for birthdays, company events and family gatherings, with cuts from the embers, snacks to share and a full bar.',
     occasionsTitle: 'For every occasion',
     occasions: [
       { title: 'Birthdays', text: 'Book a table for your crowd and leave the food and drinks to us.' },
@@ -70,7 +70,7 @@ export const events: L<{
     message: 'Hi! I would like to organise an event at the {unit} location.',
   },
   es: {
-    lead: 'Festejar alrededor de la parrilla es tradición argentina. Recibimos grupos para cumpleaños, encuentros de empresa y reuniones familiares, con cortes a la brasa, picadas para compartir y barra completa.',
+    lead: 'Todo festejo es mejor alrededor de una buena mesa. Recibimos grupos para cumpleaños, encuentros de empresa y reuniones familiares, con cortes a la brasa, picadas para compartir y barra completa.',
     occasionsTitle: 'Para cada ocasión',
     occasions: [
       { title: 'Cumpleaños', text: 'Reservá la mesa para tu grupo y dejá la comida y la bebida en nuestras manos.' },
@@ -88,34 +88,34 @@ export const history: L<{ story: string[]; facts: { title: string; text: string 
   pt: {
     story: [LOREM, LOREM_2],
     facts: [
-      { title: 'Parrilla, asado, asador', text: 'Parrilla é a grelha. Asado é o encontro (e a comida) em volta dela. Asador, ou parrillero, é quem cuida do fogo.' },
-      { title: 'Brasa, não chama', text: 'Na parrilla a carne não encosta no fogo: assa devagar sobre as brasas de lenha ou carvão, que vão sendo puxadas para baixo da grelha.' },
-      { title: 'Sal e mais nada', text: 'O tempero clássico é só sal grosso. Chimichurri e salsa criolla vão à mesa para cada um usar como quiser.' },
-      { title: 'Primeiro, os embutidos', text: 'O asado costuma começar pelo chorizo e pela morcilla. O chorizo no pão com chimichurri é o famoso choripán.' },
-      { title: 'Nomes que enganam', text: 'O bife de chorizo não tem nada de linguiça: é o contrafilé. Bife ancho é o miolo da costela (ribeye), e o asado de tira é a costela cortada em tiras, atravessando os ossos.' },
-      { title: 'Um aplauso para o asador', text: 'Na Argentina, no fim do asado, é costume puxar uma salva de palmas para quem cuidou da parrilla.' },
+      { title: 'Brasa, não chama', text: 'Na grelha, a carne não encosta no fogo: assa devagar sobre as brasas de lenha ou carvão. É isso que deixa a casquinha dourada e o miolo suculento.' },
+      { title: 'Sal e mais nada', text: 'Para um bom corte, o tempero clássico é só sal grosso. Chimichurri e salsa criolla vão à mesa para cada um usar como quiser.' },
+      { title: 'A capa de gordura', text: 'Assar o corte com a capa de gordura protege a carne e dá sabor. Se preferir, é só retirar no prato.' },
+      { title: 'Hora do descanso', text: 'Depois da grelha, a carne descansa alguns minutos antes de ser fatiada. Assim o suco se espalha e não escorre na tábua.' },
+      { title: 'Contra a fibra', text: 'Fatiar a carne no sentido contrário às fibras deixa cada pedaço mais macio.' },
+      { title: 'Nomes que enganam', text: 'O bife de chorizo não tem nada de linguiça: é o contrafilé. Bife ancho é o miolo da costela (ribeye), e o assado de tira é a costela cortada em tiras, atravessando os ossos.' },
     ],
   },
   en: {
     story: [LOREM, LOREM_2],
     facts: [
-      { title: 'Parrilla, asado, asador', text: 'The parrilla is the grill. The asado is the gathering (and the meal) around it. The asador, or parrillero, is the one in charge of the fire.' },
-      { title: 'Embers, not flames', text: 'On a parrilla the meat never touches the fire: it cooks slowly over wood or charcoal embers, raked under the grill as they form.' },
-      { title: 'Salt, nothing else', text: 'The classic seasoning is just coarse salt. Chimichurri and salsa criolla come to the table for everyone to add as they like.' },
-      { title: 'Sausages first', text: 'An asado usually starts with chorizo and morcilla (blood sausage). Chorizo in bread with chimichurri is the famous choripán.' },
-      { title: 'Misleading names', text: 'Bife de chorizo has nothing to do with sausage: it is the sirloin. Bife ancho is the ribeye, and asado de tira is short rib cut in strips across the bones.' },
-      { title: 'A round of applause', text: 'In Argentina, at the end of an asado, it is customary to give the asador a round of applause.' },
+      { title: 'Embers, not flames', text: 'On the grill the meat never touches the fire: it cooks slowly over wood or charcoal embers. That is what gives it a golden crust and a juicy centre.' },
+      { title: 'Salt, nothing else', text: 'For a good cut, the classic seasoning is just coarse salt. Chimichurri and salsa criolla come to the table for everyone to add as they like.' },
+      { title: 'The fat cap', text: 'Grilling a cut with its fat cap protects the meat and adds flavour. You can always trim it off on your plate.' },
+      { title: 'Let it rest', text: 'After the grill, meat rests for a few minutes before slicing, so the juices settle instead of running onto the board.' },
+      { title: 'Against the grain', text: 'Slicing meat across the fibres makes every piece more tender.' },
+      { title: 'Misleading names', text: 'Bife de chorizo has nothing to do with sausage: it is the sirloin. Bife ancho is the ribeye, and assado de tira is short rib cut in strips across the bones.' },
     ],
   },
   es: {
     story: [LOREM, LOREM_2],
     facts: [
-      { title: 'Parrilla, asado, asador', text: 'La parrilla es la grilla. El asado es el encuentro (y la comida) a su alrededor. El asador, o parrillero, es quien se encarga del fuego.' },
-      { title: 'Brasa, no llama', text: 'En la parrilla la carne no toca el fuego: se hace despacio sobre las brasas de leña o carbón, que se van arrimando debajo de la grilla.' },
-      { title: 'Sal y nada más', text: 'El condimento clásico es solo sal gruesa. El chimichurri y la salsa criolla van a la mesa para que cada uno use a gusto.' },
-      { title: 'Primero, los embutidos', text: 'El asado suele arrancar con chorizo y morcilla. El chorizo en pan con chimichurri es el famoso choripán.' },
-      { title: 'En Brasil, otros nombres', text: 'En San Pablo el bife de chorizo se llama contrafilé, el bife ancho es el miolo da costela y el asado de tira es la costela cortada en tiras.' },
-      { title: 'Un aplauso para el asador', text: 'Al final del asado, no puede faltar el aplauso para quien estuvo al frente de la parrilla.' },
+      { title: 'Brasa, no llama', text: 'En la parrilla la carne no toca el fuego: se hace despacio sobre las brasas de leña o carbón. Eso le da la costra dorada y el centro jugoso.' },
+      { title: 'Sal y nada más', text: 'Para un buen corte, el condimento clásico es solo sal gruesa. El chimichurri y la salsa criolla van a la mesa para que cada uno use a gusto.' },
+      { title: 'La capa de grasa', text: 'Hacer el corte con su capa de grasa protege la carne y le da sabor. Si preferís, la sacás en el plato.' },
+      { title: 'El reposo', text: 'Después de la parrilla, la carne reposa unos minutos antes de cortarla, así los jugos se asientan y no se pierden en la tabla.' },
+      { title: 'Contra la fibra', text: 'Cortar la carne en sentido contrario a las fibras hace que cada pedazo sea más tierno.' },
+      { title: 'Nombres que confunden', text: 'En San Pablo el bife de chorizo se llama contrafilé, el bife ancho es el miolo da costela y el assado de tira es la costela cortada en tiras.' },
     ],
   },
 };

@@ -84,6 +84,10 @@
     padding-inline: max(1.25rem, (100% - 72rem) / 2);
   }
   /* Sections nested inside a page don't add a second frame. */
+  /* Inner pages start right under the header (back link first), no big gap on top. */
+  .page {
+    padding-top: 1.75rem;
+  }
   :where(section, .page) section { /* same specificity as `section` above and later, so it wins */
     padding-inline: 0;
   }
@@ -103,7 +107,7 @@
     --brush: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 60' preserveAspectRatio='none'%3E%3Cpath d='M7 7 38 4l70 3 64-4 70 3 66-2 77 1-5 9 10 7-8 9 9 9-7 9 5 9-76-2-73 3-68-3-71 3-58-2-28 2 8-9-9-8 7-9-8-9 7-9z'/%3E%3Cpath d='M18 2h60l-2 2H20zM300 57h70l-3 2h-64z'/%3E%3C/svg%3E");
   }
 
-  /* Script accent above or next to titles ("Parrilla argentina"). */
+  /* Script accent above or next to titles ("Casa de carnes"). */
   .kicker {
     display: block;
     font-family: var(--font-script);
