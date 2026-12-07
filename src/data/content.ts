@@ -34,52 +34,224 @@ export const homeTeasers: L<{ unidades: string; cardapio: string; eventos: strin
   },
 };
 
+// Eventos page. Event space info comes from the owners' sheet
+// "Espaço de Eventos – Parrilla do Don Vila Leopoldina" (2026-12-07). Only the Leopoldina unit has it.
+export const eventSpaceUnit = 'leopoldina';
+
+interface EventPackage {
+  name: string;
+  tag: string;
+  price: string;
+  text: string;
+  minSpend: string;
+  duration: string;
+  featured?: boolean;
+}
+
 export const events: L<{
   lead: string;
-  occasionsTitle: string;
-  occasions: { title: string; text: string }[];
+  spaceTitle: string;
+  unitLabel: string;
+  area: string;
+  areaText: string;
+  capacityTitle: string;
+  capacities: { label: string; value: string }[];
+  packagesTitle: string;
+  packagesNote: string;
+  perPerson: string;
+  packages: EventPackage[];
+  extras: string[];
+  drinksTitle: string;
+  drinks: { tag: string; price: string; text: string }[];
+  conditionsTitle: string;
+  conditions: string[];
   howTitle: string;
   how: string;
   cta: string;
+  note: string;
   message: string; // pre-typed WhatsApp message; {unit} = unit name
 }> = {
   pt: {
-    lead: 'Toda comemoração fica melhor em volta de uma boa mesa. Recebemos grupos para aniversários, confraternizações e encontros de família, com cortes na brasa, petiscos para dividir e bar completo.',
-    occasionsTitle: 'Para todas as ocasiões',
-    occasions: [
-      { title: 'Aniversários', text: 'Reserve a mesa para a sua turma e deixe a comida e a bebida com a gente.' },
-      { title: 'Empresas', text: 'Fim de ano, meta batida ou só uma pausa com a equipe: um almoço ou jantar fora do escritório.' },
-      { title: 'Família e amigos', text: 'Almoço de domingo, despedida, reencontro. Mesa grande e comida farta.' },
+    lead: 'Toda comemoração fica melhor em volta de uma boa mesa. Recebemos grupos para almoços de negócios, aniversários, happy hours e confraternizações, com cortes na brasa, petiscos para dividir e bar completo.',
+    spaceTitle: 'Espaço de eventos',
+    unitLabel: 'Unidade Vila Leopoldina',
+    area: '34 m²',
+    areaText: 'Espaço de eventos com copa de apoio',
+    capacityTitle: 'Capacidade',
+    capacities: [
+      { label: 'Mesa de reunião', value: 'até 17 pessoas' },
+      { label: 'Jantar e apresentação', value: 'até 27 pessoas' },
     ],
-    howTitle: 'Como funciona',
-    how: 'Chame a unidade no WhatsApp e conte a data, o número de pessoas e o que você imagina. Nossa equipe responde com as opções disponíveis.',
-    cta: 'Planejar meu evento',
+    packagesTitle: 'Três opções, preço único por pessoa',
+    packagesNote: 'Todas incluem bebidas não alcoólicas e café. Sem aluguel da sala: cada opção tem sua consumação mínima.',
+    perPerson: 'por pessoa',
+    packages: [
+      {
+        name: 'Executivo',
+        tag: 'Almoço de negócios',
+        price: 'R$ 155',
+        text: 'Prato executivo à escolha, acompanhamentos da casa e sobremesa do dia.',
+        minSpend: 'Consumação mínima: R$ 1.500',
+        duration: 'Duração: até 3h',
+      },
+      {
+        name: 'Prato especial',
+        tag: 'Jantares e celebrações',
+        price: 'R$ 240',
+        text: '1 empanada por pessoa e linguiça parrilla para a mesa, corte argentino à escolha (inclui Prime Rib e Carré), salada, guarnições e sobremesa do dia.',
+        minSpend: 'Consumação mínima: R$ 2.400',
+        duration: 'Duração: até 4h',
+        featured: true,
+      },
+      {
+        name: 'Petiscos',
+        tag: 'Happy hour e confraternização',
+        price: 'R$ 190',
+        text: 'Servidos à mesa: empanadas, croquetes, bolinho biro-biro, mini pastel de bacalhau, espetos, choripán, linguiça artesanal e batata frita.',
+        minSpend: 'Consumação mínima: R$ 2.000',
+        duration: 'Duração: até 3h',
+      },
+    ],
+    extras: ['Reunião sem refeição: R$ 400 (até 4h, com água e café)', 'Hora extra: R$ 250', 'Menu infantil: R$ 79'],
+    drinksTitle: 'Bebidas alcoólicas: pacotes para as 3 opções',
+    drinks: [
+      { tag: 'Cerveja', price: 'R$ 69', text: 'Chopp e long necks, por adulto' },
+      { tag: 'Cerveja + caipirinha', price: 'R$ 99', text: 'Cerveja + caipirinhas de cachaça, saquê ou Smirnoff' },
+      { tag: 'À parte', price: 'Por consumo', text: 'Vinhos, drinks especiais e doses · rolha R$ 50' },
+    ],
+    conditionsTitle: 'Condições',
+    conditions: [
+      'Consumação mínima conforme a opção',
+      'Sinal de 30% para confirmar a data',
+      'Número de convidados fechado 72h antes',
+      '10% de serviço · nota fiscal PF ou PJ',
+    ],
+    howTitle: 'Reserve o espaço',
+    how: 'Chame a unidade Vila Leopoldina no WhatsApp com a data, o número de convidados e a opção que você prefere. Nossa equipe confirma a disponibilidade.',
+    cta: 'Consultar datas no WhatsApp',
+    note: 'Valores sujeitos a alteração.',
     message: 'Olá! Gostaria de organizar um evento na unidade {unit}.',
   },
   en: {
-    lead: 'Every celebration is better around a good table. We host groups for birthdays, company events and family gatherings, with cuts from the embers, snacks to share and a full bar.',
-    occasionsTitle: 'For every occasion',
-    occasions: [
-      { title: 'Birthdays', text: 'Book a table for your crowd and leave the food and drinks to us.' },
-      { title: 'Companies', text: 'Year-end party, a target hit or just a break with the team: lunch or dinner away from the office.' },
-      { title: 'Family and friends', text: 'Sunday lunch, a farewell, a reunion. A big table and plenty of food.' },
+    lead: 'Every celebration is better around a good table. We host groups for business lunches, birthdays, happy hours and team get-togethers, with cuts from the embers, snacks to share and a full bar.',
+    spaceTitle: 'Events space',
+    unitLabel: 'Vila Leopoldina location',
+    area: '34 m²',
+    areaText: 'Events room with a support pantry',
+    capacityTitle: 'Capacity',
+    capacities: [
+      { label: 'Meeting table', value: 'up to 17 guests' },
+      { label: 'Dinner and presentation', value: 'up to 27 guests' },
     ],
-    howTitle: 'How it works',
-    how: 'Message the location on WhatsApp with the date, the number of guests and what you have in mind. Our team replies with the available options.',
-    cta: 'Plan my event',
+    packagesTitle: 'Three options, one price per person',
+    packagesNote: 'All include soft drinks and coffee. No room hire fee: each option has its own minimum spend.',
+    perPerson: 'per person',
+    packages: [
+      {
+        name: 'Set lunch',
+        tag: 'Business lunch',
+        price: 'R$ 155',
+        text: 'Set lunch main of your choice, house sides and the dessert of the day.',
+        minSpend: 'Minimum spend: R$ 1,500',
+        duration: 'Up to 3 hours',
+      },
+      {
+        name: 'Special plate',
+        tag: 'Dinners and celebrations',
+        price: 'R$ 240',
+        text: 'One empanada per guest and parrilla sausage for the table, an Argentine cut of your choice (Prime Rib and rack of lamb included), salad, sides and the dessert of the day.',
+        minSpend: 'Minimum spend: R$ 2,400',
+        duration: 'Up to 4 hours',
+        featured: true,
+      },
+      {
+        name: 'Bar snacks',
+        tag: 'Happy hour and get-togethers',
+        price: 'R$ 190',
+        text: 'Served at the table: empanadas, croquetes, biro-biro rice balls, mini salt-cod pastries, skewers, choripán, artisan sausage and fries.',
+        minSpend: 'Minimum spend: R$ 2,000',
+        duration: 'Up to 3 hours',
+      },
+    ],
+    extras: ['Meeting without a meal: R$ 400 (up to 4h, with water and coffee)', 'Extra hour: R$ 250', "Kids' menu: R$ 79"],
+    drinksTitle: 'Alcoholic drinks: packages for all 3 options',
+    drinks: [
+      { tag: 'Beer', price: 'R$ 69', text: 'Draft and long-neck beer, per adult' },
+      { tag: 'Beer + caipirinha', price: 'R$ 99', text: 'Beer + caipirinhas with cachaça, sake or Smirnoff' },
+      { tag: 'Separately', price: 'As consumed', text: 'Wine, special cocktails and spirits · corkage R$ 50' },
+    ],
+    conditionsTitle: 'Terms',
+    conditions: [
+      'Minimum spend according to the option',
+      '30% deposit to confirm the date',
+      'Final guest count 72 hours before',
+      '10% service charge · invoice for individuals or companies',
+    ],
+    howTitle: 'Book the space',
+    how: 'Message the Vila Leopoldina location on WhatsApp with the date, number of guests and the option you prefer. Our team will confirm availability.',
+    cta: 'Check dates on WhatsApp',
+    note: 'Prices subject to change.',
     message: 'Hi! I would like to organise an event at the {unit} location.',
   },
   es: {
-    lead: 'Todo festejo es mejor alrededor de una buena mesa. Recibimos grupos para cumpleaños, encuentros de empresa y reuniones familiares, con cortes a la brasa, picadas para compartir y barra completa.',
-    occasionsTitle: 'Para cada ocasión',
-    occasions: [
-      { title: 'Cumpleaños', text: 'Reservá la mesa para tu grupo y dejá la comida y la bebida en nuestras manos.' },
-      { title: 'Empresas', text: 'Fin de año, un objetivo cumplido o solo una pausa con el equipo: un almuerzo o una cena fuera de la oficina.' },
-      { title: 'Familia y amigos', text: 'Almuerzo de domingo, despedida, reencuentro. Mesa grande y comida abundante.' },
+    lead: 'Todo festejo es mejor alrededor de una buena mesa. Recibimos grupos para almuerzos de negocios, cumpleaños, after office y encuentros de empresa, con cortes a la brasa, picadas para compartir y barra completa.',
+    spaceTitle: 'Espacio de eventos',
+    unitLabel: 'Sede Vila Leopoldina',
+    area: '34 m²',
+    areaText: 'Salón de eventos con office de apoyo',
+    capacityTitle: 'Capacidad',
+    capacities: [
+      { label: 'Mesa de reunión', value: 'hasta 17 personas' },
+      { label: 'Cena y presentación', value: 'hasta 27 personas' },
     ],
-    howTitle: 'Cómo funciona',
-    how: 'Escribile a la sede por WhatsApp con la fecha, la cantidad de personas y lo que tenés en mente. Nuestro equipo te responde con las opciones disponibles.',
-    cta: 'Organizar mi evento',
+    packagesTitle: 'Tres opciones, precio único por persona',
+    packagesNote: 'Todas incluyen bebidas sin alcohol y café. Sin alquiler del salón: cada opción tiene su consumo mínimo.',
+    perPerson: 'por persona',
+    packages: [
+      {
+        name: 'Ejecutivo',
+        tag: 'Almuerzo de negocios',
+        price: 'R$ 155',
+        text: 'Plato ejecutivo a elección, guarniciones de la casa y postre del día.',
+        minSpend: 'Consumo mínimo: R$ 1.500',
+        duration: 'Duración: hasta 3 h',
+      },
+      {
+        name: 'Plato especial',
+        tag: 'Cenas y celebraciones',
+        price: 'R$ 240',
+        text: '1 empanada por persona y chorizo parrillero para la mesa, corte argentino a elección (incluye Prime Rib y carré de cordero), ensalada, guarniciones y postre del día.',
+        minSpend: 'Consumo mínimo: R$ 2.400',
+        duration: 'Duración: hasta 4 h',
+        featured: true,
+      },
+      {
+        name: 'Picadas',
+        tag: 'After office y encuentros',
+        price: 'R$ 190',
+        text: 'Servidas en la mesa: empanadas, croquetas, bolitas de arroz biro-biro, mini pasteles de bacalao, brochetas, choripán, chorizo artesanal y papas fritas.',
+        minSpend: 'Consumo mínimo: R$ 2.000',
+        duration: 'Duración: hasta 3 h',
+      },
+    ],
+    extras: ['Reunión sin comida: R$ 400 (hasta 4 h, con agua y café)', 'Hora extra: R$ 250', 'Menú infantil: R$ 79'],
+    drinksTitle: 'Bebidas con alcohol: paquetes para las 3 opciones',
+    drinks: [
+      { tag: 'Cerveza', price: 'R$ 69', text: 'Chopp y porrones, por adulto' },
+      { tag: 'Cerveza + caipiriña', price: 'R$ 99', text: 'Cerveza + caipiriñas de cachaza, sake o Smirnoff' },
+      { tag: 'Aparte', price: 'Según consumo', text: 'Vinos, tragos especiales y medidas · descorche R$ 50' },
+    ],
+    conditionsTitle: 'Condiciones',
+    conditions: [
+      'Consumo mínimo según la opción',
+      'Seña del 30% para confirmar la fecha',
+      'Cantidad de invitados cerrada 72 h antes',
+      '10% de servicio · factura para personas o empresas',
+    ],
+    howTitle: 'Reservá el espacio',
+    how: 'Escribile a la sede Vila Leopoldina por WhatsApp con la fecha, la cantidad de invitados y la opción que preferís. Nuestro equipo confirma la disponibilidad.',
+    cta: 'Consultar fechas por WhatsApp',
+    note: 'Valores sujetos a cambios.',
     message: '¡Hola! Quisiera organizar un evento en la sede {unit}.',
   },
 };

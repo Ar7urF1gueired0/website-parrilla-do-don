@@ -5,6 +5,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
 import { mapEmbedUrl, whatsappLink, type Unit } from '../data/units';
+import { restaurantSchema } from '../data/schema';
 import { getLangFromUrl, localizePath, useTranslations } from '../i18n/utils';
 
 interface Props {
@@ -25,7 +26,11 @@ const photos: ({ src: string; alt: string } | { placeholder: string })[] = [
 while (photos.length < 3) photos.push({ placeholder: t('unit.photo', { n: photos.length + 1 }) });
 ---
 
-<BaseLayout title={`${unitName} | ${t('site.title')}`}>
+<BaseLayout
+  title={`${unitName} | ${t('site.title')}`}
+  description={t('meta.unit', { unit: unitName, address: unit.address })}
+  schema={restaurantSchema(unit, Astro.site, Astro.url.pathname)}
+>
   <div class="page">
     <a class="link" href={`${localizePath('/', lang)}#unidades`}>{t('unit.back')}</a>
     <h1 class="title-banner">{unitName}</h1>

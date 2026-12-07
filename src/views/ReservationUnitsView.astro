@@ -10,7 +10,7 @@ const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 ---
 
-<BaseLayout title={`${t('nav.reservas')} | ${t('site.title')}`}>
+<BaseLayout title={`${t('nav.reservas')} | ${t('site.title')}`} description={t('meta.reservas')}>
   <div class="page">
     <h1 class="title-banner">{t('nav.reservas')}</h1>
     <p>{t('reservas.chooseUnit')}</p>

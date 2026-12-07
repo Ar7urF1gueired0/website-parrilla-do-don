@@ -1,38 +1,100 @@
 ---
-// Eventos page: intro, three kinds of occasion, how it works, WhatsApp button (with an events message).
-// Texts in src/data/content.ts.
+// Eventos page: intro → event space (size, capacity) → three per-person options → drink packages →
+// terms + WhatsApp button (straight to the unit that has the space, with an events message).
+// Texts and prices in src/data/content.ts (from the owners' event sheet).
 import SectionPageView from './SectionPageView.astro';
 import Icon from '../components/Icon.astro';
 import { sectionPages } from '../data/sections';
-import { events } from '../data/content';
-import { getLangFromUrl, localizePath } from '../i18n/utils';
+import { events, eventSpaceUnit } from '../data/content';
+import { units, whatsappLink } from '../data/units';
+import { getLangFromUrl } from '../i18n/utils';
 
 const lang = getLangFromUrl(Astro.url);
 const e = events[lang];
+const unit = units.find((u) => u.slug === eventSpaceUnit)!;
+const bookLink = whatsappLink(unit.whatsapp, e.message.replace('{unit}', unit.name));
 ---
 
 <SectionPageView page={sectionPages.eventos}>
   <p class="lead">{e.lead}</p>
 
-  <section aria-labelledby="eventos-ocasioes">
-    <h2 id="eventos-ocasioes">{e.occasionsTitle}</h2>
-    <ul class="occasions">
-      {e.occasions.map((o) => (
+  <!-- The space -->
+  <section aria-labelledby="ev-space">
+    <span class="eyebrow">{e.unitLabel}</span>
+    <h2 id="ev-space">{e.spaceTitle}</h2>
+    <div class="stats">
+      <div class="stat area">
+        <strong>{e.area}</strong>
+        <span>{e.areaText}</span>
+      </div>
+      <div class="stat capacity">
+        <span class="eyebrow">{e.capacityTitle}</span>
+        <ul>
+          {e.capacities.map((c) => (
+            <li>
+              <span class="label">{c.label}</span>
+              <strong>{c.value}</strong>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Three options -->
+  <section aria-labelledby="ev-options">
+    <h2 id="ev-options" class="sub">{e.packagesTitle}</h2>
+    <p class="note">{e.packagesNote}</p>
+    <ul class="packages">
+      {e.packages.map((p) => (
+        <li class:list={{ featured: p.featured }}>
+          <h3>{p.name}</h3>
+          <span class="tag">{p.tag}</span>
+          <p class="price">{p.price} <small>{e.perPerson}</small></p>
+          <p class="desc">{p.text}</p>
+          <p class="terms">
+            <strong>{p.minSpend}</strong>
+            <span>{p.duration}</span>
+          </p>
+        </li>
+      ))}
+    </ul>
+    <ul class="extras">
+      {e.extras.map((x) => <li>{x}</li>)}
+    </ul>
+  </section>
+
+  <!-- Drinks -->
+  <section aria-labelledby="ev-drinks">
+    <h2 id="ev-drinks" class="sub">{e.drinksTitle}</h2>
+    <ul class="drinks">
+      {e.drinks.map((d) => (
         <li>
-          <h3>{o.title}</h3>
-          <p>{o.text}</p>
+          <span class="tag">{d.tag}</span>
+          <strong>{d.price}</strong>
+          <p>{d.text}</p>
         </li>
       ))}
     </ul>
   </section>
 
-  <section aria-labelledby="eventos-como">
-    <h2 id="eventos-como">{e.howTitle}</h2>
-    <p class="how">{e.how}</p>
-    <a class="button" href={localizePath('/reservas', lang)} data-wa-chooser={e.message}>
-      <Icon name="whatsapp" size={18} />
-      <span>{e.cta}</span>
-    </a>
+  <!-- Terms + booking -->
+  <section class="closing" aria-labelledby="ev-book">
+    <div>
+      <h2>{e.conditionsTitle}</h2>
+      <ul class="conditions">
+        {e.conditions.map((c) => <li>{c}</li>)}
+      </ul>
+    </div>
+    <div>
+      <h2 id="ev-book">{e.howTitle}</h2>
+      <p>{e.how}</p>
+      <a class="button" href={bookLink} target="_blank" rel="noopener" data-reserve>
+        <Icon name="whatsapp" size={18} />
+        <span>{e.cta}</span>
+      </a>
+      <p class="fine">{e.note}</p>
+    </div>
   </section>
 </SectionPageView>
 
@@ -43,36 +105,227 @@ const e = events[lang];
     font-size: 1.1rem;
   }
   section {
-    padding: 2.5rem 0 0;
+    padding: 2.75rem 0 0;
   }
   h2 {
     margin-bottom: 1.25rem;
     font-size: clamp(1.6rem, 6vw, 2.2rem);
   }
-  .occasions {
+  h2.sub {
+    margin-bottom: 0.6rem;
+    line-height: 1.15;
+    font-size: clamp(1.4rem, 5vw, 1.8rem);
+    color: var(--color-gold);
+  }
+  .eyebrow {
+    display: block;
+    margin-bottom: 0.35rem;
+  }
+  .note {
+    max-width: 44rem;
+    color: var(--color-muted);
+  }
+
+  /* Space ------------------------------------------------------------------- */
+  .stats {
     display: grid;
     gap: 1rem;
   }
-  .occasions li {
-    padding: 1.25rem 1.25rem 1.1rem;
+  .stat {
+    padding: 1.25rem;
     border: 1px solid var(--color-line);
-    border-top: 3px solid var(--color-gold);
     background: var(--color-surface);
   }
-  .occasions h3 {
-    margin-bottom: 0.4rem;
-    font-size: 1.4rem;
+  .area strong {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 3rem;
+    line-height: 1;
     color: var(--color-gold);
   }
-  .occasions p {
+  .area span {
+    display: block;
+    margin-top: 0.4rem;
+    color: var(--color-muted);
+  }
+  .capacity {
+    border-color: var(--color-gold);
+  }
+  .capacity ul {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 0.75rem;
+  }
+  .capacity .label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
     color: var(--color-text);
   }
-  .how {
-    max-width: 40rem;
+  .capacity strong {
+    display: block;
+    margin-top: 0.3rem;
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    line-height: 1.1;
+    color: var(--color-gold);
+  }
+
+  /* Packages ---------------------------------------------------------------- */
+  .packages {
+    display: grid;
+    gap: 1rem;
+    margin-top: 1.25rem;
+  }
+  .packages li {
+    display: flex;
+    flex-direction: column;
+    padding: 1.4rem 1.25rem 1.25rem;
+    border: 1px solid var(--color-line);
+    background: var(--color-surface);
+  }
+  .packages li.featured {
+    border: 2px solid var(--color-gold);
+  }
+  .packages h3 {
+    font-size: 1.6rem;
+    color: var(--color-cream);
+  }
+  .tag {
+    display: block;
+    margin-top: 0.2rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-gold);
+  }
+  .price {
+    margin: 1rem 0 0.75rem !important;
+    font-family: var(--font-display);
+    font-size: 2.6rem;
+    line-height: 1;
+    color: var(--color-gold);
+  }
+  .price small {
+    font-family: var(--font-sans);
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--color-muted);
+  }
+  .desc {
+    flex: 1;
+    font-size: 0.92rem;
+    color: var(--color-text);
+  }
+  .terms {
+    margin-top: 1rem;
+    padding-top: 0.85rem;
+    border-top: 1px solid var(--color-line);
+    font-size: 0.88rem;
+  }
+  .terms strong,
+  .terms span {
+    display: block;
+  }
+  .terms strong {
+    color: var(--color-cream);
+  }
+  .terms span {
+    margin-top: 0.15rem;
+    color: var(--color-muted);
+  }
+  .extras {
+    display: grid;
+    gap: 0.3rem;
+    margin-top: 1.25rem;
+    font-size: 0.88rem;
+    color: var(--color-muted);
+  }
+
+  /* Drinks ------------------------------------------------------------------ */
+  .drinks {
+    display: grid;
+    gap: 1rem;
+  }
+  .drinks li {
+    padding: 1.1rem 1.25rem;
+    border: 1px solid var(--color-line);
+  }
+  .drinks strong {
+    display: block;
+    margin: 0.3rem 0 0.3rem;
+    font-family: var(--font-display);
+    font-size: 1.8rem;
+    line-height: 1.1;
+    color: var(--color-cream);
+  }
+  .drinks p {
+    font-size: 0.88rem;
+    color: var(--color-muted);
+  }
+
+  /* Terms + booking --------------------------------------------------------- */
+  .closing {
+    display: grid;
+    gap: 2.5rem;
+  }
+  .closing h2 {
+    color: var(--color-gold);
+    font-size: clamp(1.4rem, 5vw, 1.8rem);
+  }
+  .conditions {
+    display: grid;
+    gap: 0.6rem;
+  }
+  .conditions li {
+    position: relative;
+    padding-left: 1.25rem;
+  }
+  .conditions li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.6em;
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 50%;
+    background: var(--color-gold);
+  }
+  .closing .button {
+    margin-top: 0.5rem;
+  }
+  .fine {
+    margin-top: 1rem;
+    font-size: 0.8rem;
+    color: var(--color-muted);
+  }
+
+  @media (min-width: 768px) {
+    .extras {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem 1.25rem;
+    }
+    .extras li + li::before {
+      content: '·';
+      margin-right: 1.25rem;
+      color: var(--color-gold);
+    }
   }
   @media (min-width: 768px) {
-    .occasions {
+    .stats {
+      grid-template-columns: 1fr 2fr;
+    }
+    .packages,
+    .drinks {
       grid-template-columns: repeat(3, 1fr);
+    }
+    .closing {
+      grid-template-columns: 1fr 1fr;
     }
   }
 </style>

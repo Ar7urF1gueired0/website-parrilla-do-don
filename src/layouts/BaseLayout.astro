@@ -9,12 +9,20 @@ import { getLangFromUrl, localizePath, stripLang, useTranslations } from '../i18
 
 interface Props {
   title?: string;
+  /** Shown under the link on Google and in link previews (~150 characters). */
+  description?: string;
+  /** Link preview image (path in public/); defaults to the shared brand image. */
+  image?: string;
+  /** schema.org data for this page (JSON-LD), e.g. the Restaurant of a unit. */
+  schema?: object | object[];
 }
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
-const { title = t('site.title') } = Astro.props;
+const { title = t('meta.homeTitle'), description = t('meta.home'), image = '/images/og.jpg', schema } = Astro.props;
 const basePath = stripLang(Astro.url.pathname);
+const abs = (path: string) => new URL(path, Astro.site).href;
+const ogLocale = { pt: 'pt_BR', en: 'en_US', es: 'es_AR' }[lang];
 ---
 
 <!doctype html>
@@ -27,9 +35,27 @@ const basePath = stripLang(Astro.url.pathname);
     <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={abs(Astro.url.pathname)} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
     {Object.entries(languages).map(([code, { htmlLang }]) => (
-      <link rel="alternate" hreflang={htmlLang} href={localizePath(basePath, code as keyof typeof languages)} />
+      <link rel="alternate" hreflang={htmlLang} href={abs(localizePath(basePath, code as keyof typeof languages))} />
     ))}
+    <link rel="alternate" hreflang="x-default" href={abs(basePath)} />
+
+    <!-- Link previews (WhatsApp, Instagram, Facebook, X...) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={t('site.title')} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={abs(Astro.url.pathname)} />
+    <meta property="og:image" content={abs(image)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content={ogLocale} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
   </head>
   <body>
     <Header />
