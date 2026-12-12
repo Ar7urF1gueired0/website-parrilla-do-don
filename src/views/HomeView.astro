@@ -13,13 +13,18 @@ import { t } from '../i18n/utils';
 
 const teaser = homeTeasers;
 const pageUrl = (slug: string) => `/${slug}`;
-// Menu shortcuts (user, 2026-12-12): Entradas, Pratos, Executivos + one "Bebidas" chip,
+// Menu shortcuts (user, 2026-12-12): Entradas, Pratos, Executivos, Bebidas, Sobremesas,
 // each jumping to its first category on /menu.
+const food = (id: string) => {
+  const f = menuFilters.comidas.find((x) => x.id === id)!;
+  return { title: f.title, category: f.categories[0] };
+};
 const menuShortcuts = [
-  ...menuFilters.comidas
-    .filter((f) => ['f-entradas', 'f-pratos', 'f-executivos'].includes(f.id))
-    .map((f) => ({ title: f.title, category: f.categories[0] })),
+  food('f-entradas'),
+  food('f-pratos'),
+  food('f-executivos'),
   { title: t('menuPage.drinks'), category: menuFilters.bebidas[0].categories[0] },
+  food('f-sobremesas'),
 ];
 ---
 
@@ -211,7 +216,7 @@ const menuShortcuts = [
         var(--color-cream);
     }
     .menu-feature {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); /* more room for the bigger carousel */
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); /* more room for the bigger carousel */
       grid-template-areas: 'text carousel' 'more carousel';
       grid-template-rows: auto 1fr;
       column-gap: 3.5rem;
