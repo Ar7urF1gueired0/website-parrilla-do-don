@@ -6,15 +6,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
 import { mapEmbedUrl, whatsappLink, type Unit } from '../data/units';
 import { restaurantSchema } from '../data/schema';
-import { getLangFromUrl, localizePath, useTranslations } from '../i18n/utils';
+import { t } from '../i18n/utils';
 
 interface Props {
   unit: Unit;
 }
 
 const { unit } = Astro.props;
-const lang = getLangFromUrl(Astro.url);
-const t = useTranslations(lang);
 const unitName = t('unit.name', { name: unit.name });
 const directions = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(unit.address)}`;
 const bookingLink = whatsappLink(unit.whatsapp, t('reservas.message', { unit: unit.name }));
@@ -32,7 +30,7 @@ while (photos.length < 3) photos.push({ placeholder: t('unit.photo', { n: photos
   schema={restaurantSchema(unit, Astro.site, Astro.url.pathname)}
 >
   <div class="page">
-    <a class="link" href={`${localizePath('/', lang)}#unidades`}>{t('unit.back')}</a>
+    <a class="link" href="/#unidades">{t('unit.back')}</a>
     <h1 class="title-banner">{unitName}</h1>
 
     <div class="gallery" data-gallery>

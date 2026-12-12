@@ -1,19 +1,17 @@
 ---
-// Shared frame for Cardápio, Eventos and Nossa história: photo header (PageHero) with the title,
+// Shared frame for Menu, Eventos and Nossa história: photo header (PageHero) with the title,
 // then the page content in the standard column. Full-width bands (cream sections, photo bands)
 // go in the "after" slot so they can span the whole screen.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import type { SectionPage } from '../data/sections';
-import { getLangFromUrl, localizePath, useTranslations } from '../i18n/utils';
+import { t } from '../i18n/utils';
 
 interface Props {
   page: SectionPage;
 }
 
 const { page } = Astro.props;
-const lang = getLangFromUrl(Astro.url);
-const t = useTranslations(lang);
 const title = t(page.titleKey);
 ---
 
@@ -23,7 +21,7 @@ const title = t(page.titleKey);
     image={page.image}
     imageMobile={'imageMobile' in page ? page.imageMobile : undefined}
     kicker={t('site.title')}
-    back={{ href: `${localizePath('/', lang)}#${page.slug}`, label: t('page.backHome') }}
+    back={{ href: `/#${page.slug}`, label: t('page.backHome') }}
   />
   <div class="page">
     <slot />

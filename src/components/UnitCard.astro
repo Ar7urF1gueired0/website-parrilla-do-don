@@ -3,7 +3,7 @@
 // and a call to action. Cards fill the row (two side by side from ~700px, see .unit-grid in global.css).
 import Icon from './Icon.astro';
 import type { Unit } from '../data/units';
-import { getLangFromUrl, useTranslations } from '../i18n/utils';
+import { t } from '../i18n/utils';
 
 interface Props {
   unit: Unit;
@@ -13,7 +13,6 @@ interface Props {
 }
 
 const { unit, href, external = false, cta } = Astro.props;
-const t = useTranslations(getLangFromUrl(Astro.url));
 const unitName = t('unit.name', { name: unit.name });
 const alt = t('unit.facade', { unit: unitName });
 const street = unit.address.split(' - ')[0]; // "Av. Imperatriz Leopoldina, 491"

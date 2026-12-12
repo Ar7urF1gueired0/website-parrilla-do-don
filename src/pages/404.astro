@@ -1,15 +1,7 @@
 ---
-// "Page not found". One page for every language (the server doesn't know which one the visitor wanted),
-// so it is in Portuguese with a short line in English and Spanish below.
-// Cloudflare serves it for unknown addresses (wrangler.jsonc: assets.not_found_handling = "404-page").
+// "Page not found". Cloudflare serves it for unknown addresses (wrangler.jsonc: assets.not_found_handling = "404-page").
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { localizePath, useTranslations } from '../i18n/utils';
-
-const t = useTranslations('pt');
-const others = (['en', 'es'] as const).map((lang) => {
-  const tl = useTranslations(lang);
-  return { lang, title: tl('notFound.title'), home: tl('notFound.home'), href: localizePath('/', lang) };
-});
+import { t } from '../i18n/utils';
 ---
 
 <BaseLayout title={`${t('notFound.title')} | ${t('site.title')}`} description={t('notFound.text')} noindex>
@@ -19,16 +11,8 @@ const others = (['en', 'es'] as const).map((lang) => {
     <p class="text">{t('notFound.text')}</p>
     <div class="actions">
       <a class="button" href="/">{t('notFound.home')}</a>
-      <a class="button-outline" href="/cardapio">{t('nav.cardapio')}</a>
+      <a class="button-outline" href="/menu">{t('nav.menu')}</a>
     </div>
-
-    <ul class="others" aria-label={t('notFound.other')}>
-      {others.map((o) => (
-        <li lang={o.lang}>
-          {o.title} · <a class="link" href={o.href}>{o.home}</a>
-        </li>
-      ))}
-    </ul>
   </div>
 </BaseLayout>
 
@@ -62,15 +46,5 @@ const others = (['en', 'es'] as const).map((lang) => {
     flex-wrap: wrap;
     justify-content: center;
     gap: 0.75rem;
-  }
-  .others {
-    display: grid;
-    gap: 0.4rem;
-    margin-top: 2.5rem;
-    font-size: 0.85rem;
-    color: var(--color-muted);
-  }
-  .others .link {
-    font-size: 0.78rem;
   }
 </style>

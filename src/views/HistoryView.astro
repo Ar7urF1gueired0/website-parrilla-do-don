@@ -4,11 +4,9 @@
 import SectionPageView from './SectionPageView.astro';
 import { sectionPages } from '../data/sections';
 import { history } from '../data/content';
-import { getLangFromUrl, useTranslations } from '../i18n/utils';
+import { t } from '../i18n/utils';
 
-const lang = getLangFromUrl(Astro.url);
-const t = useTranslations(lang);
-const h = history[lang];
+const h = history;
 ---
 
 <SectionPageView page={sectionPages.historia}>

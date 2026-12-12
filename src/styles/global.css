@@ -269,6 +269,13 @@
     object-fit: cover;
     object-position: 45% 40%;
   }
+  /* Parallax (homepage Reservas): the photo is taller than the band and a script in HomeView moves it
+     slower than the page. Not `background-attachment: fixed`, which iPhones ignore. */
+  .photo-band[data-parallax] .band-bg {
+    inset: -15% 0;
+    height: 130%;
+    will-change: transform;
+  }
   .photo-band::before {
     content: '';
     position: absolute;

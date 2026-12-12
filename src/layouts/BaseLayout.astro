@@ -4,8 +4,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import ReserveFab from '../components/ReserveFab.astro';
 import WhatsAppChooser from '../components/WhatsAppChooser.astro';
-import { languages } from '../i18n/ui';
-import { getLangFromUrl, localizePath, stripLang, useTranslations } from '../i18n/utils';
+import { t } from '../i18n/utils';
 
 interface Props {
   title?: string;
@@ -19,16 +18,12 @@ interface Props {
   noindex?: boolean;
 }
 
-const lang = getLangFromUrl(Astro.url);
-const t = useTranslations(lang);
 const { title = t('meta.homeTitle'), description = t('meta.home'), image = '/images/og.jpg', schema, noindex = false } = Astro.props;
-const basePath = stripLang(Astro.url.pathname);
 const abs = (path: string) => new URL(path, Astro.site).href;
-const ogLocale = { pt: 'pt_BR', en: 'en_US', es: 'es_AR' }[lang];
 ---
 
 <!doctype html>
-<html lang={languages[lang].htmlLang}>
+<html lang="pt-BR">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -40,15 +35,7 @@ const ogLocale = { pt: 'pt_BR', en: 'en_US', es: 'es_AR' }[lang];
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="sitemap" href="/sitemap-index.xml" />
-    {!noindex && (
-      <>
-        <link rel="canonical" href={abs(Astro.url.pathname)} />
-        {Object.entries(languages).map(([code, { htmlLang }]) => (
-          <link rel="alternate" hreflang={htmlLang} href={abs(localizePath(basePath, code as keyof typeof languages))} />
-        ))}
-        <link rel="alternate" hreflang="x-default" href={abs(basePath)} />
-      </>
-    )}
+    {!noindex && <link rel="canonical" href={abs(Astro.url.pathname)} />}
 
     <!-- Link previews (WhatsApp, Instagram, Facebook, X...) -->
     <meta property="og:type" content="website" />
@@ -59,7 +46,7 @@ const ogLocale = { pt: 'pt_BR', en: 'en_US', es: 'es_AR' }[lang];
     <meta property="og:image" content={abs(image)} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:locale" content={ogLocale} />
+    <meta property="og:locale" content="pt_BR" />
     <meta name="twitter:card" content="summary_large_image" />
 
     {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}

@@ -1,15 +1,10 @@
 ---
-// Desktop (≥1024px): logo + links + WhatsApp booking button + flags in one row.
-// Mobile: logo + round ☰ button that opens a full-screen menu (links + flags).
-import LanguageSwitcher from './LanguageSwitcher.astro';
+// Desktop (≥1024px): logo + links + WhatsApp booking button in one row.
+// Mobile: logo + round ☰ button that opens a full-screen menu with the links.
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
-import { getNavLinks } from '../data/nav';
-import { getLangFromUrl, localizePath, useTranslations } from '../i18n/utils';
-
-const lang = getLangFromUrl(Astro.url);
-const t = useTranslations(lang);
-const links = getNavLinks(lang);
+import { navLinks as links } from '../data/nav';
+import { t } from '../i18n/utils';
 ---
 
 <header class="site-header">
@@ -20,14 +15,11 @@ const links = getNavLinks(lang);
       {links.filter((l) => l.id !== 'reservas').map((l) => <a href={l.href}>{t(l.key)}</a>)}
     </nav>
     <!-- Desktop: "Reservas" becomes a button that opens the WhatsApp unit chooser. -->
-    <a class="desktop-cta button" href={localizePath('/reservas', lang)} data-wa-chooser>
+    <a class="desktop-cta button" href="/reservas" data-wa-chooser>
       <Icon name="whatsapp" size={18} />
       <span class="cta-short">{t('reservas.short')}</span>
       <span class="cta-long">{t('reservas.whatsapp')}</span>
     </a>
-    <div class="desktop-lang">
-      <LanguageSwitcher />
-    </div>
 
     <button
       class="menu-toggle"
@@ -54,10 +46,6 @@ const links = getNavLinks(lang);
       ))}
     </ul>
   </nav>
-  <div class="mobile-lang">
-    <span class="eyebrow">{t('lang.switch')}</span>
-    <LanguageSwitcher />
-  </div>
   </div>
 </div>
 
@@ -113,8 +101,7 @@ const links = getNavLinks(lang);
 
   /* Mobile first: only logo + ☰ */
   .desktop-nav,
-  .desktop-cta,
-  .desktop-lang {
+  .desktop-cta {
     display: none;
   }
   .menu-toggle {
@@ -168,17 +155,9 @@ const links = getNavLinks(lang);
   .mobile-menu li a:hover {
     color: var(--color-gold);
   }
-  .mobile-lang {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-top: 1.5rem;
-  }
-
   /* Desktop */
   @media (min-width: 1024px) {
-    .desktop-nav,
-    .desktop-lang {
+    .desktop-nav {
       display: flex;
     }
     .desktop-cta {

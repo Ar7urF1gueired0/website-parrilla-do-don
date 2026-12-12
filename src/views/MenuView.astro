@@ -1,25 +1,23 @@
 ---
-// Full menu page (/cardapio). Data in src/data/menu.ts.
+// Full menu page (/menu). Data in src/data/menu.ts.
 // Phones: a sticky row of category chips under the header (scrolls sideways) to jump around a long list.
 // Desktop (≥1024px, with JavaScript): filters instead of one long list — Comidas / Bebidas tabs, then
 // sub-filters (menuFilters in menu.ts) that show a few categories at a time, in two columns.
 // Without JavaScript the desktop shows the full list like phones do.
 import SectionPageView from './SectionPageView.astro';
 import { sectionPages } from '../data/sections';
-import { filterOf, menu, menuFilters, textIn } from '../data/menu';
-import { getLangFromUrl, useTranslations } from '../i18n/utils';
+import { filterOf, menu, menuFilters } from '../data/menu';
+import { t } from '../i18n/utils';
 
-const lang = getLangFromUrl(Astro.url);
-const t = useTranslations(lang);
-const groupTitle = { comidas: t('cardapio.food'), bebidas: t('cardapio.drinks') };
+const groupTitle = { comidas: t('menuPage.food'), bebidas: t('menuPage.drinks') };
 ---
 
-<SectionPageView page={sectionPages.cardapio}>
+<SectionPageView page={sectionPages.menu}>
   <div class="menu" data-menu>
-  <p class="intro">{t('cardapio.intro')}</p>
+  <p class="intro">{t('menuPage.intro')}</p>
 
   <!-- Desktop filters -->
-  <div class="filters" role="group" aria-label={t('cardapio.jump')}>
+  <div class="filters" role="group" aria-label={t('menuPage.jump')}>
     <div class="group-tabs">
       {menu.map((group, i) => (
         <button type="button" class="group-tab" data-group-tab={group.id} aria-pressed={i === 0 ? 'true' : 'false'}>
@@ -31,18 +29,18 @@ const groupTitle = { comidas: t('cardapio.food'), bebidas: t('cardapio.drinks') 
       <div data-sub-row={group.id} class:list={['sub-tabs', { 'is-off': gi > 0 }]}>
         {menuFilters[group.id].map((f, i) => (
           <button type="button" data-sub-tab={f.id} data-of={group.id} aria-pressed={gi === 0 && i === 0 ? 'true' : 'false'}>
-            {f.title[lang]}
+            {f.title}
           </button>
         ))}
       </div>
     ))}
   </div>
 
-  <nav class="chips" aria-label={t('cardapio.jump')}>
+  <nav class="chips" aria-label={t('menuPage.jump')}>
     {menu.map((group) => (
       <ul>
         {group.categories.map((c) => (
-          <li><a href={`#${c.id}`}>{c.title[lang]}</a></li>
+          <li><a href={`#${c.id}`}>{c.title}</a></li>
         ))}
       </ul>
     ))}
@@ -54,21 +52,21 @@ const groupTitle = { comidas: t('cardapio.food'), bebidas: t('cardapio.drinks') 
       <div class="categories">
         {group.categories.map((c) => (
           <article class="category" id={c.id} data-filter={filterOf(c.id)?.id}>
-            <h3>{c.title[lang]}</h3>
-            {c.note && <p class="note">{textIn(c.note, lang)}</p>}
+            <h3>{c.title}</h3>
+            {c.note && <p class="note">{c.note}</p>}
             <ul class="items">
               {c.items.map((item) => (
                 <li>
                   <div class="row">
-                    <span class="name">{textIn(item.name, lang)}</span>
+                    <span class="name">{item.name}</span>
                     {item.price !== undefined && <span class="price">{item.price}</span>}
                   </div>
-                  {item.detail && <p class="detail">{textIn(item.detail, lang)}</p>}
+                  {item.detail && <p class="detail">{item.detail}</p>}
                   {item.prices && (
                     <ul class="prices">
                       {item.prices.map((p) => (
                         <li class="row">
-                          <span class="label">{textIn(p.label, lang)}</span>
+                          <span class="label">{p.label}</span>
                           <span class="price">{p.price}</span>
                         </li>
                       ))}
@@ -77,14 +75,14 @@ const groupTitle = { comidas: t('cardapio.food'), bebidas: t('cardapio.drinks') 
                 </li>
               ))}
             </ul>
-            {c.footnote && <p class="footnote">{textIn(c.footnote, lang)}</p>}
+            {c.footnote && <p class="footnote">{c.footnote}</p>}
           </article>
         ))}
       </div>
     </section>
   ))}
 
-  <p class="footnote end">{t('cardapio.pricesNote')}</p>
+  <p class="footnote end">{t('menuPage.pricesNote')}</p>
   </div>
 </SectionPageView>
 

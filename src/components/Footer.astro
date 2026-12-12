@@ -3,9 +3,8 @@ import Icon from './Icon.astro';
 import Logo from './Logo.astro';
 import type { IconName } from './icons';
 import { contact } from '../data/contact';
-import { getLangFromUrl, useTranslations } from '../i18n/utils';
+import { t } from '../i18n/utils';
 
-const t = useTranslations(getLangFromUrl(Astro.url));
 
 const items: { icon: IconName; label: string; text: string; href: string; external?: boolean }[] = [
   { icon: 'phone', label: t('contact.phone'), text: contact.phone, href: `tel:+55${contact.phone.replace(/\D/g, '')}` },

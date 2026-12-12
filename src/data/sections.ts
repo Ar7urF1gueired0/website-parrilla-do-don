@@ -1,6 +1,6 @@
 import type { UIKey } from '../i18n/ui';
 
-// Homepage sections that also have their own page (/cardapio, /eventos, ...).
+// Homepage sections that also have their own page (/menu, /eventos, ...).
 // `slug` is both the page address and the id of the matching section on the homepage.
 // `image` (+ optional `imageMobile`) is the photo behind the page title (PageHero).
 interface SectionPageInfo {
@@ -12,10 +12,10 @@ interface SectionPageInfo {
 }
 
 export const sectionPages = {
-  cardapio: {
-    slug: 'cardapio',
-    titleKey: 'nav.cardapio',
-    descKey: 'meta.cardapio',
+  menu: {
+    slug: 'menu',
+    titleKey: 'nav.menu',
+    descKey: 'meta.menu',
     image: '/images/hero/hero-desktop.webp',
     imageMobile: '/images/hero/hero-mobile.webp',
   },

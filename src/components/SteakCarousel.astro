@@ -3,10 +3,8 @@
 // The cut in focus faces the visitor; its neighbours turn away into the background.
 // Loops forever, swipe on phones, arrows on desktop, ← → on keyboard. No library.
 import { steaks } from '../data/steaks';
-import { getLangFromUrl, useTranslations } from '../i18n/utils';
+import { t } from '../i18n/utils';
 
-const lang = getLangFromUrl(Astro.url);
-const t = useTranslations(lang);
 ---
 
 <div class="carousel" data-carousel role="region" aria-roledescription="carousel" aria-label={t('carousel.label')}>
@@ -18,14 +16,14 @@ const t = useTranslations(lang);
           class:list={['slide', { 'is-active': i === 0 }]}
           data-slide
           aria-roledescription="slide"
-          aria-label={`${i + 1} / ${steaks.length}: ${s.name[lang]}`}
+          aria-label={`${i + 1} / ${steaks.length}: ${s.name}`}
         >
           {s.image ? (
-            <img src={s.image} alt={s.name[lang]} loading="lazy" draggable="false" />
+            <img src={s.image} alt={s.name} loading="lazy" draggable="false" />
           ) : (
             <div class="placeholder" aria-hidden="true">{t('carousel.photo')}</div>
           )}
-          <span class="caption">{s.name[lang]}</span>
+          <span class="caption">{s.name}</span>
         </li>
       ))}
     </ul>

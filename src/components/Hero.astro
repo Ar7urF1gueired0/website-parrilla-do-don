@@ -6,10 +6,8 @@
 // Photo paths live in src/data/hero.ts; without them a warm glow stands in.
 import Icon from './Icon.astro';
 import { hero } from '../data/hero';
-import { getLangFromUrl, localizePath, useTranslations } from '../i18n/utils';
+import { t } from '../i18n/utils';
 
-const lang = getLangFromUrl(Astro.url);
-const t = useTranslations(lang);
 const bandItems = t('hero.band').split(' · ');
 ---
 
@@ -30,11 +28,11 @@ const bandItems = t('hero.band').split(' · ');
     <h1 id="hero-title">{t('hero.title')}</h1>
     <p class="lead">{t('hero.text')}</p>
     <div class="actions">
-      <a class="button" href={localizePath('/reservas', lang)} data-wa-chooser>
+      <a class="button" href="/reservas" data-wa-chooser>
         <Icon name="whatsapp" size={18} />
         <span>{t('reservas.whatsapp')}</span>
       </a>
-      <a class="button-outline" href={localizePath('/cardapio', lang)}>{t('hero.menu')}</a>
+      <a class="button-outline" href="/menu">{t('hero.menu')}</a>
     </div>
   </div>
 </section>

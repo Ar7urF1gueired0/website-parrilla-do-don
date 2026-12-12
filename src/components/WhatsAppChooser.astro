@@ -6,9 +6,8 @@
 // Phones: slides up from the bottom. Desktop: centered box.
 import Icon from './Icon.astro';
 import { units, whatsappLink } from '../data/units';
-import { getLangFromUrl, useTranslations } from '../i18n/utils';
+import { t } from '../i18n/utils';
 
-const t = useTranslations(getLangFromUrl(Astro.url));
 ---
 
 <dialog class="wa-chooser" data-wa-dialog aria-labelledby="wa-chooser-title">

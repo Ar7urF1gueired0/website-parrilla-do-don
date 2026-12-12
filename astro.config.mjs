@@ -8,14 +8,7 @@ const SITE_URL = 'https://website-parrilla-do-don.arturfig-br.workers.dev';
 
 export default defineConfig({
   site: SITE_URL,
-  integrations: [
-    sitemap({
-      i18n: {
-        defaultLocale: 'pt',
-        locales: { pt: 'pt-BR', en: 'en', es: 'es-AR' },
-      },
-    }),
-  ],
+  integrations: [sitemap()],
   vite: {
     plugins: [tailwindcss()],
   },

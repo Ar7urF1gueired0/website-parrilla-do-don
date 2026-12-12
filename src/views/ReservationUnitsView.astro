@@ -3,12 +3,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import UnitCard from '../components/UnitCard.astro';
 import { units, whatsappLink } from '../data/units';
-import { getLangFromUrl, localizePath, useTranslations } from '../i18n/utils';
+import { t } from '../i18n/utils';
 
 // Reservations happen on WhatsApp: pick a unit and its chat opens with the booking message typed.
 // Same choice as the WhatsAppChooser pop-up; this page is the no-JavaScript fallback and a shareable link.
-const lang = getLangFromUrl(Astro.url);
-const t = useTranslations(lang);
 ---
 
 <BaseLayout title={`${t('nav.reservas')} | ${t('site.title')}`} description={t('meta.reservas')}>
@@ -16,7 +14,7 @@ const t = useTranslations(lang);
     title={t('nav.reservas')}
     image="/images/home/home-reservas.webp"
     kicker={t('site.title')}
-    back={{ href: localizePath('/', lang), label: t('page.backHome') }}
+    back={{ href: '/', label: t('page.backHome') }}
   >
     <p>{t('reservas.chooseUnit')}</p>
   </PageHero>

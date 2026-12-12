@@ -6,11 +6,9 @@
 // ([data-wa-chooser] or [data-reserve]) is visible, the floating one slides away.
 import Icon from './Icon.astro';
 import { units, whatsappLink } from '../data/units';
-import { getLangFromUrl, localizePath, stripLang, useTranslations } from '../i18n/utils';
+import { t } from '../i18n/utils';
 
-const lang = getLangFromUrl(Astro.url);
-const t = useTranslations(lang);
-const path = stripLang(Astro.url.pathname);
+const path = Astro.url.pathname;
 const onReservationPage = path.startsWith('/reservas');
 const unit = units.find((u) => path.replace(/\/$/, '') === `/unidades/${u.slug}`);
 ---
@@ -22,7 +20,7 @@ const unit = units.find((u) => path.replace(/\/$/, '') === `/unidades/${u.slug}`
       <span>{t('reservas.whatsapp')}</span>
     </a>
   ) : (
-    <a class="fab" href={localizePath('/reservas', lang)} data-wa-chooser>
+    <a class="fab" href="/reservas" data-wa-chooser>
       <Icon name="whatsapp" size={20} />
       <span>{t('reservas.whatsapp')}</span>
     </a>

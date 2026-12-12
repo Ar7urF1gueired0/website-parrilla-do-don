@@ -27,7 +27,7 @@ export function restaurantSchema(unit: Unit, site: URL | undefined, pageUrl: str
     },
     servesCuisine: ['Parrilla', 'Churrasco', 'Churrasco argentino', 'Steakhouse'],
     priceRange: '$$',
-    hasMenu: abs('/cardapio/'),
+    hasMenu: abs('/menu/'),
     acceptsReservations: true,
     sameAs: [`https://www.instagram.com/${contact.instagram}/`],
   };

@@ -8,10 +8,8 @@ import SectionPageView from './SectionPageView.astro';
 import Icon from '../components/Icon.astro';
 import { sectionPages } from '../data/sections';
 import { events } from '../data/content';
-import { getLangFromUrl, localizePath } from '../i18n/utils';
 
-const lang = getLangFromUrl(Astro.url);
-const e = events[lang];
+const e = events;
 // "Hora extra: R$ 250" -> label "Hora extra", value "R$ 250"
 const extras = e.extras.map((x) => {
   const [label, ...rest] = x.split(': ');
@@ -95,7 +93,7 @@ const extras = e.extras.map((x) => {
   <section slot="after" class="theme-gold book-band" aria-labelledby="ev-book">
     <h2 id="ev-book" class="title-banner">{e.howTitle}</h2>
     <p class="how">{e.how}</p>
-    <a class="button" href={localizePath('/reservas', lang)} data-wa-chooser={e.message}>
+    <a class="button" href="/reservas" data-wa-chooser={e.message}>
       <Icon name="whatsapp" size={18} />
       <span>{e.cta}</span>
     </a>
