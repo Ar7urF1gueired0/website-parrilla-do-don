@@ -1,8 +1,5 @@
-// TESTING: every phone/WhatsApp points to the owner's own number (user, 2026-12-06) until the real ones exist.
+// Site-wide contacts (footer). Phones and WhatsApp are per unit (src/data/units.ts).
 export const contact = {
-  phone: '(11) 97500-2820',
-  email: 'contato@parrilladodon.com.br',
-  whatsapp: '5511975002820', // digits only, with country code
-  whatsappDisplay: '(11) 97500-2820',
+  email: 'contato@parrilladodon.com.br', // real (user, 2026-12-12)
   instagram: 'parrilladodon', // handle without @
 };

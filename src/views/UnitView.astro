@@ -4,7 +4,7 @@
 // side by side from 768px. The floating button hides while the booking button is on screen (ReserveFab).
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
-import { mapEmbedUrl, whatsappLink, type Unit } from '../data/units';
+import { formatTime, mapEmbedUrl, telLink, whatsappLink, type Unit } from '../data/units';
 import { restaurantSchema } from '../data/schema';
 import { t } from '../i18n/utils';
 
@@ -50,7 +50,7 @@ while (photos.length < 3) photos.push({ placeholder: t('unit.photo', { n: photos
     <div class="map-frame">
     <iframe
       class="map"
-      src={mapEmbedUrl(unit.address)}
+      src={mapEmbedUrl(unit.mapQuery ?? unit.address)}
       title={t('unit.map', { unit: unitName })}
       loading="lazy"
       referrerpolicy="no-referrer-when-downgrade"
@@ -67,10 +67,24 @@ while (photos.length < 3) photos.push({ placeholder: t('unit.photo', { n: photos
         </div>
       </li>
       <li>
+        <Icon name="clock" size={20} />
+        <div>
+          <span class="eyebrow">{t('unit.hours')}</span>
+          <dl class="hours">
+            {unit.hours.map((h) => (
+              <div>
+                <dt>{h.days}</dt>
+                <dd>{t('unit.hoursRange', { opens: formatTime(h.opens), closes: formatTime(h.closes) })}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </li>
+      <li>
         <Icon name="phone" size={20} />
         <div>
           <span class="eyebrow">{t('unit.phone')}</span>
-          <p><a href={`tel:+55${unit.phone.replace(/\D/g, '')}`}>{unit.phone}</a></p>
+          <p><a href={telLink(unit.phone)}>{unit.phone}</a></p>
         </div>
       </li>
       <li>
@@ -210,6 +224,21 @@ while (photos.length < 3) photos.push({ placeholder: t('unit.photo', { n: photos
   }
   .info .link {
     color: var(--color-gold);
+  }
+  .hours {
+    margin: 0.2rem 0 0;
+  }
+  .hours div {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 1rem;
+    padding-block: 0.15rem;
+  }
+  .hours dd {
+    margin: 0;
+    color: var(--color-cream);
+    font-weight: 600;
   }
 
   /* Wider screens: photos side by side, info in a row ------------------------- */

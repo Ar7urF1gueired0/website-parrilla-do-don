@@ -3,12 +3,14 @@ import Icon from './Icon.astro';
 import Logo from './Logo.astro';
 import type { IconName } from './icons';
 import { contact } from '../data/contact';
+import { telLink, units } from '../data/units';
 import { t } from '../i18n/utils';
 
-
-const items: { icon: IconName; label: string; text: string; href: string; external?: boolean }[] = [
-  { icon: 'phone', label: t('contact.phone'), text: contact.phone, href: `tel:+55${contact.phone.replace(/\D/g, '')}` },
-  { icon: 'whatsapp', label: 'WhatsApp', text: contact.whatsappDisplay, href: `https://wa.me/${contact.whatsapp}`, external: true },
+// One phone per unit; WhatsApp opens the "which unit?" chooser (no-JS fallback: /reservas).
+type Item = { icon: IconName; label: string; text: string; href: string; unit?: string; external?: boolean; chooser?: string };
+const items: Item[] = [
+  ...units.map((u) => ({ icon: 'phone' as const, label: `${t('contact.phone')} ${u.name}`, unit: u.name, text: u.phone, href: telLink(u.phone) })),
+  { icon: 'whatsapp', label: 'WhatsApp', text: t('unit.whatsappCta'), href: '/reservas', chooser: t('contact.whatsappMessage') },
   { icon: 'email', label: t('contact.email'), text: contact.email, href: `mailto:${contact.email}` },
   { icon: 'instagram', label: 'Instagram', text: `@${contact.instagram}`, href: `https://instagram.com/${contact.instagram}`, external: true },
 ];
@@ -30,9 +32,10 @@ const items: { icon: IconName; label: string; text: string; href: string; extern
               aria-label={`${item.label}: ${item.text}`}
               target={item.external ? '_blank' : undefined}
               rel={item.external ? 'noopener' : undefined}
+              data-wa-chooser={item.chooser}
             >
               <span class="icon"><Icon name={item.icon} size={18} /></span>
-              <span>{item.text}</span>
+              <span>{item.unit && <small>{item.unit}</small>}{item.text}</span>
             </a>
           </li>
         ))}
@@ -91,6 +94,14 @@ const items: { icon: IconName; label: string; text: string; href: string; extern
   }
   a:hover .icon {
     border-color: var(--color-gold);
+  }
+  small {
+    display: block;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-muted);
   }
   a:hover span:last-child {
     color: var(--color-gold-soft);
