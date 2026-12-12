@@ -22,7 +22,8 @@ const menuShortcuts = [...menuFilters.comidas, ...menuFilters.bebidas]
 <BaseLayout schema={units.map((u) => restaurantSchema(u, Astro.site, `/unidades/${u.slug}`))}>
   <Hero />
 
-  <!-- Section order and backgrounds (user, 2026-12-12): Menu cream (warm gold glow) → Unidades dark
+  <!-- Torn paper edges (torn-top / torn-bottom, global.css) between every section except Hero → Menu.
+       Section order and backgrounds (user, 2026-12-12): Menu cream (warm gold glow) → Unidades dark
        → Reservas photo band → Eventos gold → Nossa história cream (themes in global.css). -->
 
   <!-- Menu: cream, with a soft gold glow behind the carousel. Phones: text → carousel → shortcuts → button.
@@ -51,7 +52,7 @@ const menuShortcuts = [...menuFilters.comidas, ...menuFilters.bebidas]
     </div>
   </section>
 
-  <section id="unidades">
+  <section id="unidades" class="torn-top torn-bottom">
     <h2 class="title-banner">{t('nav.unidades')}</h2>
     <p class="lead">{teaser.unidades}</p>
     <div class="unit-grid">
@@ -74,7 +75,7 @@ const menuShortcuts = [...menuFilters.comidas, ...menuFilters.bebidas]
   </section>
 
   <!-- Eventos: text + quick facts next to a photo of the room (photo first on phones, on the right from 900px). -->
-  <section id={sectionPages.eventos.slug} class="theme-gold">
+  <section id={sectionPages.eventos.slug} class="theme-gold torn-top">
     <div class="split">
       <div class="split-text">
         <h2 class="title-banner">{t('nav.eventos')}</h2>
@@ -100,7 +101,7 @@ const menuShortcuts = [...menuFilters.comidas, ...menuFilters.bebidas]
   </section>
 
   <!-- Nossa história: polaroid-style collage + "Desde 2025" stamp next to the text. -->
-  <section id={sectionPages.historia.slug} class="theme-cream">
+  <section id={sectionPages.historia.slug} class="theme-cream torn-top">
     <div class="split">
       <div class="split-text">
         <h2 class="title-banner">{t('nav.historia')}</h2>
