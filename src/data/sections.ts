@@ -24,3 +24,8 @@ export const sectionPages = {
 } as const satisfies Record<string, SectionPageInfo>;
 
 export type SectionPage = (typeof sectionPages)[keyof typeof sectionPages];
+
+// Nossa história is hidden until the owners provide the content (user, 2026-12-12; see CLAUDE.md).
+// To bring it back: set this to true, uncomment its link in nav.ts and rename
+// src/pages/_nossa-historia.astro back to nossa-historia.astro.
+export const showHistory = false;

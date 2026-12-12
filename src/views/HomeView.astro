@@ -5,7 +5,7 @@ import UnitCard from '../components/UnitCard.astro';
 import SteakCarousel from '../components/SteakCarousel.astro';
 import { units } from '../data/units';
 import { restaurantSchema } from '../data/schema';
-import { sectionPages } from '../data/sections';
+import { sectionPages, showHistory } from '../data/sections';
 import { menuFilters } from '../data/menu';
 import Icon from '../components/Icon.astro';
 import { events, homeEventFacts, homeTeasers } from '../data/content';
@@ -110,25 +110,28 @@ const menuShortcuts = [
     </div>
   </section>
 
-  <!-- Nossa história: polaroid-style collage + "Desde 2025" stamp next to the text. -->
-  <section id={sectionPages.historia.slug} class="theme-cream torn-top">
-    <div class="split">
-      <div class="split-text">
-        <h2 class="title-banner">{t('nav.historia')}</h2>
-        <p class="lead">{teaser.historia}</p>
-        <a class="link" href={pageUrl(sectionPages.historia.slug)}>{t('section.more')}</a>
+  <!-- Nossa história: polaroid-style collage + "Desde 2025" stamp next to the text.
+       Hidden until the owners provide the content (showHistory in sections.ts). -->
+  {showHistory && (
+    <section id={sectionPages.historia.slug} class="theme-cream torn-top">
+      <div class="split">
+        <div class="split-text">
+          <h2 class="title-banner">{t('nav.historia')}</h2>
+          <p class="lead">{teaser.historia}</p>
+          <a class="link" href={pageUrl(sectionPages.historia.slug)}>{t('section.more')}</a>
+        </div>
+        <div class="collage">
+          <figure class="polaroid one">
+            <img src="/images/home/home-historia-1.webp" alt={t('home.historyPhoto1')} width="1248" height="832" loading="lazy" decoding="async" />
+          </figure>
+          <figure class="polaroid two">
+            <img src="/images/home/home-historia-2.webp" alt={t('home.historyPhoto2')} width="1248" height="832" loading="lazy" decoding="async" />
+          </figure>
+          <span class="stamp">{t('historia.since')}</span>
+        </div>
       </div>
-      <div class="collage">
-        <figure class="polaroid one">
-          <img src="/images/home/home-historia-1.webp" alt={t('home.historyPhoto1')} width="1248" height="832" loading="lazy" decoding="async" />
-        </figure>
-        <figure class="polaroid two">
-          <img src="/images/home/home-historia-2.webp" alt={t('home.historyPhoto2')} width="1248" height="832" loading="lazy" decoding="async" />
-        </figure>
-        <span class="stamp">{t('historia.since')}</span>
-      </div>
-    </div>
-  </section>
+    </section>
+  )}
 </BaseLayout>
 
 <style>
