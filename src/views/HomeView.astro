@@ -22,13 +22,13 @@ const menuShortcuts = [...menuFilters.comidas, ...menuFilters.bebidas]
 <BaseLayout schema={units.map((u) => restaurantSchema(u, Astro.site, `/unidades/${u.slug}`))}>
   <Hero />
 
-  <!-- Torn paper edges (torn-top / torn-bottom, global.css) between every section except Hero → Menu.
-       Section order and backgrounds (user, 2026-12-12): Menu cream (warm gold glow) → Unidades dark
-       → Reservas photo band → Eventos gold → Nossa história cream (themes in global.css). -->
+  <!-- Torn paper edges (torn-top / torn-bottom, global.css) between sections, except Hero → Menu (and none on header/footer).
+       Section order and backgrounds (user, 2026-12-12): Menu cream (warm gold glow) → Reservas photo band
+       → Unidades dark → Eventos gold → Nossa história cream (themes in global.css). -->
 
   <!-- Menu: cream, with a soft gold glow behind the carousel. Phones: text → carousel → shortcuts → button.
        From 900px: text, shortcuts and button on the left, carousel on the right. -->
-  <section id={sectionPages.menu.slug} class="theme-cream menu-section">
+  <section id={sectionPages.menu.slug} class="theme-cream menu-section torn-bottom">
     <div class="menu-feature">
       <div class="menu-text">
         <h2 class="title-banner">{t('nav.menu')}</h2>
@@ -52,14 +52,6 @@ const menuShortcuts = [...menuFilters.comidas, ...menuFilters.bebidas]
     </div>
   </section>
 
-  <section id="unidades" class="torn-top torn-bottom">
-    <h2 class="title-banner">{t('nav.unidades')}</h2>
-    <p class="lead">{teaser.unidades}</p>
-    <div class="unit-grid">
-      {units.map((u) => <UnitCard unit={u} href={`/unidades/${u.slug}`} cta={t('unit.see')} />)}
-    </div>
-  </section>
-
   <!-- Reservas: full-width darkened photo of the grill, fixed to the screen (the section is a window onto it), behind a centered call to action. -->
   <section id="reservas" class="photo-band" data-fixed-bg>
     <img class="band-bg" src="/images/home/home-reservas.webp" alt="" loading="lazy" decoding="async" />
@@ -71,6 +63,14 @@ const menuShortcuts = [...menuFilters.comidas, ...menuFilters.bebidas]
         <Icon name="whatsapp" size={18} />
         <span>{t('reservas.whatsapp')}</span>
       </a>
+    </div>
+  </section>
+
+  <section id="unidades" class="torn-top">
+    <h2 class="title-banner">{t('nav.unidades')}</h2>
+    <p class="lead">{teaser.unidades}</p>
+    <div class="unit-grid">
+      {units.map((u) => <UnitCard unit={u} href={`/unidades/${u.slug}`} cta={t('unit.see')} />)}
     </div>
   </section>
 

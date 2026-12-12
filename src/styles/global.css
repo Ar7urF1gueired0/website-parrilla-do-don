@@ -258,10 +258,12 @@
     color: var(--color-cream);
   }
 
-  /* Torn paper edge between sections (user, 2026-12-12: subtle, just for movement).
-     .torn-top: the section's own colour tears up over the section above it.
+  /* Torn paper edge between sections (user, 2026-12-12; reference: a real torn sheet, with lazy waves and
+     the white paper fibre showing along the tear).
+     .torn-top: the section's own paper tears up over the section above it.
      .torn-bottom: tears down over the section below (used when that one is a photo band).
-     Colour = --torn-color (dark by default; .theme-cream / .theme-gold / footer set their own). */
+     Shape = public/images/torn-mask.svg, white fibre = torn-fiber.svg (both from scripts/make-torn-edge.py).
+     Paper colour = --torn-color (dark by default; .theme-cream / .theme-gold set their own). */
   .torn-top,
   .torn-bottom {
     position: relative;
@@ -273,10 +275,10 @@
     left: 0;
     right: 0;
     z-index: 1;
-    height: 0.75rem;
-    background: var(--torn-color, var(--color-bg));
-    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 20' preserveAspectRatio='none'%3E%3Cpath d='M0 20V11L14 7L27 12L41 6L52 10L66 4L80 9L93 6L104 12L118 7L131 9L145 3L158 8L171 5L183 11L197 6L210 9L222 4L236 10L249 7L262 12L276 5L289 9L301 6L315 11L328 4L342 8L355 6L368 12L381 7L393 9L400 11V20Z'/%3E%3C/svg%3E") 0 0 / 25rem 100% repeat-x;
-    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 20' preserveAspectRatio='none'%3E%3Cpath d='M0 20V11L14 7L27 12L41 6L52 10L66 4L80 9L93 6L104 12L118 7L131 9L145 3L158 8L171 5L183 11L197 6L210 9L222 4L236 10L249 7L262 12L276 5L289 9L301 6L315 11L328 4L342 8L355 6L368 12L381 7L393 9L400 11V20Z'/%3E%3C/svg%3E") 0 0 / 25rem 100% repeat-x;
+    height: 2rem;
+    background: url('/images/torn-fiber.svg') 0 0 / 56rem 100% repeat-x, var(--torn-color, var(--color-bg));
+    -webkit-mask: url('/images/torn-mask.svg') 0 0 / 56rem 100% repeat-x;
+    mask: url('/images/torn-mask.svg') 0 0 / 56rem 100% repeat-x;
     pointer-events: none;
   }
   .torn-top::before {
@@ -285,13 +287,17 @@
   .torn-bottom::after {
     top: calc(100% - 1px);
     transform: scaleY(-1);
-    -webkit-mask-position: 9rem 0; /* different stretch of the tear than the top edge */
-    mask-position: 9rem 0;
+    background-position: -23rem 0, 0 0; /* a different stretch of the tear than the top edge */
+    -webkit-mask-position: -23rem 0;
+    mask-position: -23rem 0;
   }
   @media (min-width: 1024px) {
     .torn-top::before,
     .torn-bottom::after {
-      height: 1rem;
+      height: 2.6rem;
+      background-size: 75rem 100%, auto;
+      -webkit-mask-size: 75rem 100%;
+      mask-size: 75rem 100%;
     }
   }
 
