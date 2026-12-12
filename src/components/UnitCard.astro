@@ -61,7 +61,7 @@ const street = unit.address.split(' - ')[0]; // "Av. Imperatriz Leopoldina, 491"
   .photo {
     position: relative;
     overflow: hidden;
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 16 / 9; /* shorter cards (user, 2026-12-12; was 4:3 on phones, 16:10 wider) */
   }
   img,
   .placeholder {
@@ -90,11 +90,11 @@ const street = unit.address.split(' - ')[0]; // "Av. Imperatriz Leopoldina, 491"
     z-index: 1;
     display: flex;
     flex-direction: column;
-    padding: 1rem 1.1rem 0.9rem;
+    padding: 0.8rem 1rem 0.7rem;
   }
   .name {
     font-family: var(--font-display);
-    font-size: clamp(1.6rem, 6vw, 2.2rem);
+    font-size: clamp(1.4rem, 5.5vw, 2rem);
     line-height: 1.05;
     letter-spacing: 0.02em;
     text-transform: uppercase;
@@ -111,8 +111,8 @@ const street = unit.address.split(' - ')[0]; // "Av. Imperatriz Leopoldina, 491"
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 0.6rem;
-    padding: 0.9rem 1.1rem 1rem;
+    gap: 0.45rem;
+    padding: 0.75rem 1rem 0.85rem;
   }
   .address {
     display: inline-flex;
@@ -138,7 +138,7 @@ const street = unit.address.split(' - ')[0]; // "Av. Imperatriz Leopoldina, 491"
 
   @media (min-width: 700px) {
     .photo {
-      aspect-ratio: 16 / 10;
+      aspect-ratio: 2 / 1;
     }
   }
   @media (prefers-reduced-motion: reduce) {
