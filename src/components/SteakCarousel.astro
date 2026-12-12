@@ -55,7 +55,7 @@ import { t } from '../i18n/utils';
     // Size the photos from the available width and place them around the ring.
     const layout = () => {
       const stageW = stage.clientWidth;
-      const w = Math.min(stageW * (stageW < 500 ? 0.62 : 0.5), 420);
+      const w = Math.min(stageW * (stageW < 500 ? 0.7 : 0.56), 480); // a bit bigger (user, 2026-12-12)
       radius = (w / 2 / Math.tan(Math.PI / n)) * 1.08; // ring big enough for the photos not to overlap
       carousel.style.setProperty('--w', `${w}px`);
       slides.forEach((s, i) => {

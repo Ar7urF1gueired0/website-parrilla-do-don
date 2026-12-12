@@ -31,5 +31,6 @@ for k in range(n + 1):
 pts = lambda ps: ' '.join(f'{x},{y:.1f}' for x, y in ps)
 svg = lambda body: f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" preserveAspectRatio="none">{body}</svg>\n'
 open('public/images/torn-mask.svg', 'w').write(svg(f'<polygon points="0,{H} {pts(outer)} {W},{H}"/>'))
-open('public/images/torn-fiber.svg', 'w').write(svg(f'<polygon fill="#f6f1e7" points="0,0 {pts(inner)} {W},0"/>'))
+# Fibre = only the band between the two edges (filling up to y=0 leaked a 1px line at the tile edge).
+open('public/images/torn-fiber.svg', 'w').write(svg(f'<polygon fill="#f6f1e7" points="{pts(outer)} {pts(inner[::-1])}"/>'))
 print('ok')

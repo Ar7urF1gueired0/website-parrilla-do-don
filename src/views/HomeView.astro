@@ -13,10 +13,14 @@ import { t } from '../i18n/utils';
 
 const teaser = homeTeasers;
 const pageUrl = (slug: string) => `/${slug}`;
-// Menu shortcuts: the menu page's filters (minus Infantil / Sem álcool), each jumping to its first category.
-const menuShortcuts = [...menuFilters.comidas, ...menuFilters.bebidas]
-  .filter((f) => f.id !== 'f-infantil' && f.id !== 'f-sem-alcool')
-  .map((f) => ({ title: f.title, category: f.categories[0] }));
+// Menu shortcuts (user, 2026-12-12): Entradas, Pratos, Executivos + one "Bebidas" chip,
+// each jumping to its first category on /menu.
+const menuShortcuts = [
+  ...menuFilters.comidas
+    .filter((f) => ['f-entradas', 'f-pratos', 'f-executivos'].includes(f.id))
+    .map((f) => ({ title: f.title, category: f.categories[0] })),
+  { title: t('menuPage.drinks'), category: menuFilters.bebidas[0].categories[0] },
+];
 ---
 
 <BaseLayout schema={units.map((u) => restaurantSchema(u, Astro.site, `/unidades/${u.slug}`))}>
@@ -44,7 +48,7 @@ const menuShortcuts = [...menuFilters.comidas, ...menuFilters.bebidas]
             <li><a href={`${pageUrl(sectionPages.menu.slug)}#${s.category}`}>{s.title}</a></li>
           ))}
         </ul>
-        <a class="button" href={pageUrl(sectionPages.menu.slug)}>
+        <a class="button full-menu" href={pageUrl(sectionPages.menu.slug)}>
           <Icon name="book" size={18} />
           <span>{t('menuPage.full')}</span>
         </a>
@@ -159,17 +163,14 @@ const menuShortcuts = [...menuFilters.comidas, ...menuFilters.bebidas]
   .menu-more .eyebrow {
     margin-bottom: 0.6rem;
   }
-  /* Shortcuts: one swipeable row on phones, wrapped on desktop. */
+  /* Shortcuts (4 chips): centred and wrapped on phones, left-aligned on desktop. */
   .shortcuts {
     display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
     gap: 0.5rem;
-    width: calc(100% + 2.5rem);
-    margin: 0 -1.25rem 1.5rem;
-    padding: 0 1.25rem 0.25rem;
-    overflow-x: auto;
-    scrollbar-width: none;
+    margin: 0 0 1.5rem;
   }
-  .shortcuts::-webkit-scrollbar { display: none; }
   .shortcuts a {
     display: inline-flex;
     align-items: center;
@@ -191,6 +192,17 @@ const menuShortcuts = [...menuFilters.comidas, ...menuFilters.bebidas]
     background: var(--color-bg);
     color: var(--color-cream);
   }
+  /* "Menu completo" stays gold on the cream section (user, 2026-12-12); the cream theme would make it dark. */
+  .full-menu {
+    background: var(--color-gold);
+    border-color: var(--color-gold);
+    color: var(--color-bg);
+  }
+  .full-menu:hover {
+    background: var(--color-gold-soft);
+    border-color: var(--color-gold-soft);
+    color: var(--color-bg);
+  }
   @media (min-width: 900px) {
     .menu-section {
       background:
@@ -198,7 +210,7 @@ const menuShortcuts = [...menuFilters.comidas, ...menuFilters.bebidas]
         var(--color-cream);
     }
     .menu-feature {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); /* more room for the bigger carousel */
       grid-template-areas: 'text carousel' 'more carousel';
       grid-template-rows: auto 1fr;
       column-gap: 3.5rem;
@@ -212,11 +224,8 @@ const menuShortcuts = [...menuFilters.comidas, ...menuFilters.bebidas]
       align-items: flex-start;
     }
     .shortcuts {
-      flex-wrap: wrap;
-      width: auto;
+      justify-content: flex-start;
       margin: 0 0 1.75rem;
-      padding: 0;
-      overflow: visible;
     }
   }
 
