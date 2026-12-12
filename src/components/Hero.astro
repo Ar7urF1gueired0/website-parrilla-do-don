@@ -37,7 +37,8 @@ const bandItems = t('hero.band').split(' · ');
   </div>
 </section>
 
-<!-- Gold band with what the house serves. Scrolls slowly; the list is repeated so the loop is seamless. -->
+<!-- Gold band with what the house serves. Scrolls slowly; the list is repeated so the loop is seamless.
+     Sticky (user, 2026-12-12): once it reaches the header while scrolling down, it stays pinned right under it. -->
 <div class="band" role="region" aria-label={t('hero.bandLabel')}>
   <div class="band-track">
     {[0, 1].map((copy) => (
@@ -124,7 +125,15 @@ const bandItems = t('hero.band').split(' · ');
   }
 
   /* Gold band ---------------------------------------------------------------- */
+  /* The pinned band covers the top of anchored sections: jump links (#unidades, #contato…) stop below it. */
+  :global(main section[id]),
+  :global(#contato) {
+    scroll-margin-top: calc(var(--header-h) + var(--band-h));
+  }
   .band {
+    position: sticky;
+    top: var(--header-h);
+    z-index: 20; /* above the page content, below the header (30) and the mobile menu (29) */
     overflow: hidden;
     background: var(--color-gold);
     color: var(--color-bg);
