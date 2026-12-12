@@ -22,12 +22,12 @@ const menuShortcuts = [...menuFilters.comidas, ...menuFilters.bebidas]
 <BaseLayout schema={units.map((u) => restaurantSchema(u, Astro.site, `/unidades/${u.slug}`))}>
   <Hero />
 
-  <!-- Section backgrounds: Menu dark (ember glow; the hero's gold band separates it from the hero) → Unidades cream
+  <!-- Section backgrounds (user, 2026-12-12): Menu cream (warm gold glow) → Unidades dark
        → Eventos gold → Reservas photo band → Nossa história cream (themes in global.css). -->
 
-  <!-- Menu: warm ember glow behind the carousel. Phones: text → carousel → shortcuts → button.
+  <!-- Menu: cream, with a soft gold glow behind the carousel. Phones: text → carousel → shortcuts → button.
        From 900px: text, shortcuts and button on the left, carousel on the right. -->
-  <section id={sectionPages.menu.slug} class="menu-section">
+  <section id={sectionPages.menu.slug} class="theme-cream menu-section">
     <div class="menu-feature">
       <div class="menu-text">
         <h2 class="title-banner">{t('nav.menu')}</h2>
@@ -51,7 +51,7 @@ const menuShortcuts = [...menuFilters.comidas, ...menuFilters.bebidas]
     </div>
   </section>
 
-  <section id="unidades" class="theme-cream">
+  <section id="unidades">
     <h2 class="title-banner">{t('nav.unidades')}</h2>
     <p class="lead">{teaser.unidades}</p>
     <div class="unit-grid">
@@ -168,11 +168,11 @@ const menuShortcuts = [...menuFilters.comidas, ...menuFilters.bebidas]
     gap: 1rem 1.5rem;
   }
   /* Menu ----------------------------------------------------------------- */
-  /* Warm glow, like embers, behind the carousel (right side on desktop, middle on phones). */
+  /* Soft gold glow behind the carousel (right side on desktop, middle on phones). */
   .menu-section {
     background:
-      radial-gradient(ellipse 60% 38% at 50% 52%, rgb(214 110 40 / 0.22), transparent 70%),
-      var(--color-bg);
+      radial-gradient(ellipse 60% 38% at 50% 52%, rgb(210 166 90 / 0.35), transparent 70%),
+      var(--color-cream);
   }
   .menu-feature {
     display: grid;
@@ -209,26 +209,27 @@ const menuShortcuts = [...menuFilters.comidas, ...menuFilters.bebidas]
     align-items: center;
     min-height: 2.75rem;
     padding: 0 1rem;
-    border: 1px solid var(--color-line);
+    border: 1px solid rgb(14 11 8 / 0.25);
     border-radius: 999px;
-    background: var(--color-surface);
+    background: rgb(255 255 255 / 0.35);
     font-size: 0.82rem;
     font-weight: 600;
     white-space: nowrap;
-    color: var(--color-text);
+    color: var(--color-bg);
     text-decoration: none;
     transition: border-color 0.2s ease, color 0.2s ease;
   }
   .shortcuts a:hover,
   .shortcuts a:focus-visible {
-    border-color: var(--color-gold);
-    color: var(--color-gold);
+    border-color: var(--color-bg);
+    background: var(--color-bg);
+    color: var(--color-cream);
   }
   @media (min-width: 900px) {
     .menu-section {
       background:
-        radial-gradient(ellipse 45% 55% at 72% 55%, rgb(214 110 40 / 0.22), transparent 70%),
-        var(--color-bg);
+        radial-gradient(ellipse 45% 55% at 72% 55%, rgb(210 166 90 / 0.35), transparent 70%),
+        var(--color-cream);
     }
     .menu-feature {
       grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
