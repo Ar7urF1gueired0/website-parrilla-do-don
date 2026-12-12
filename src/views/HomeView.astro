@@ -26,13 +26,14 @@ const menuShortcuts = [
 <BaseLayout schema={units.map((u) => restaurantSchema(u, Astro.site, `/unidades/${u.slug}`))}>
   <Hero />
 
-  <!-- Torn paper edges (torn-top / torn-bottom, global.css) between sections, except Hero → Menu (and none on header/footer).
+  <!-- Torn paper edges (torn-top, global.css): only Unidades → Eventos and Eventos → Nossa história
+       (user, 2026-12-12: none around the Reservas photo, none on Hero → Menu, header or footer).
        Section order and backgrounds (user, 2026-12-12): Menu cream (warm gold glow) → Reservas photo band
        → Unidades dark → Eventos gold → Nossa história cream (themes in global.css). -->
 
   <!-- Menu: cream, with a soft gold glow behind the carousel. Phones: text → carousel → shortcuts → button.
        From 900px: text, shortcuts and button on the left, carousel on the right. -->
-  <section id={sectionPages.menu.slug} class="theme-cream menu-section torn-bottom">
+  <section id={sectionPages.menu.slug} class="theme-cream menu-section">
     <div class="menu-feature">
       <div class="menu-text">
         <h2 class="title-banner">{t('nav.menu')}</h2>
@@ -70,7 +71,7 @@ const menuShortcuts = [
     </div>
   </section>
 
-  <section id="unidades" class="torn-top">
+  <section id="unidades">
     <h2 class="title-banner">{t('nav.unidades')}</h2>
     <p class="lead">{teaser.unidades}</p>
     <div class="unit-grid">
@@ -242,8 +243,9 @@ const menuShortcuts = [
   }
 
   /* Eventos (frame look in global.css: .framed) ------------------------------ */
-  .framed {
-    order: -1; /* photo first on phones */
+  /* The room photo shows from 900px only (user, 2026-12-12: hidden on phones). */
+  #eventos .framed {
+    display: none;
   }
   .facts {
     display: grid;
@@ -324,8 +326,8 @@ const menuShortcuts = [
       align-items: center;
       gap: 4rem;
     }
-    .framed {
-      order: 0; /* Eventos photo on the right */
+    #eventos .framed {
+      display: block; /* Eventos photo on the right */
     }
     #nossa-historia .collage {
       order: -1; /* zigzag: history collage on the left */

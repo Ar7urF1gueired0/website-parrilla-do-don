@@ -12,7 +12,7 @@ const LOREM_2 =
 export const homeTeasers: { unidades: string; menu: string; eventos: string; historia: string } = {
   unidades: 'Venha conhecer nossas casas. Faça sua reserva na unidade mais perto de você!',
   menu: 'Veja o nosso menu completo. Temos uma variedade de entradas, cortes e bebidas para você escolher.',
-  eventos: 'Venha fazer o seu happy hour, festa de aniversário, almoço com clientes ou confraternização com a gente! Mande uma mensagem para o nosso WhatsApp para marcarmos uma data na sua unidade preferida!',
+  eventos: 'Venha fazer o seu happy hour, festa de aniversário, almoço com clientes ou confraternização com a gente!',
   historia: LOREM,
 };
 
