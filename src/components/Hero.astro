@@ -1,6 +1,6 @@
 ---
 // Homepage hero. Design comes from the brand's own pieces (logo, printed menu, invite):
-// full-bleed photo darkened behind a centered block — script accent, big condensed uppercase title,
+// full-bleed photo darkened behind a centered block — the restaurant's logo as the title (user, 2026-12-12),
 // short text, two rounded buttons — and a gold band below listing what the house serves (from the menu).
 // Same composition on phones and desktop; only sizes change.
 // Photo paths live in src/data/hero.ts; without them a warm glow stands in.
@@ -27,8 +27,9 @@ const opens = formatTime(units.flatMap((u) => u.hours.map((h) => h.opens)).sort(
   </div>
 
   <div class="content">
-    <span class="kicker">{t('hero.kicker')}</span>
-    <h1 id="hero-title">{t('hero.title')}</h1>
+    <h1 id="hero-title">
+      <img class="hero-logo" src="/images/logo.webp" width="654" height="253" alt={t('hero.logoAlt')} fetchpriority="high" decoding="async" />
+    </h1>
     <p class="lead">{t('hero.text')}</p>
     <div class="actions">
       <a class="button" href="/reservas" data-wa-chooser>
@@ -106,14 +107,15 @@ const opens = formatTime(units.flatMap((u) => u.hours.map((h) => h.opens)).sort(
     position: relative;
     max-width: 44rem;
   }
-  .kicker {
-    margin-bottom: 0.4rem;
-  }
   h1 {
-    font-size: clamp(2.8rem, 13vw, 6rem);
-    line-height: 0.95;
-    margin-bottom: 1rem;
-    text-shadow: 0 2px 24px rgb(0 0 0 / 0.5);
+    margin-bottom: 1.25rem;
+  }
+  .hero-logo {
+    display: block;
+    width: min(85vw, 30rem);
+    height: auto;
+    margin-inline: auto;
+    filter: drop-shadow(0 2px 18px rgb(0 0 0 / 0.6)); /* stays readable over the lighter photo */
   }
   .lead {
     max-width: 32rem;

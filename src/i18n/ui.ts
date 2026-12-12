@@ -25,8 +25,7 @@ export const ui = {
   'historia.since': 'Desde 2025',
   'nav.contato': 'Contato',
 
-  'hero.kicker': 'Casa de carnes',
-  'hero.title': 'Cortes nobres na brasa',
+  'hero.logoAlt': 'Parrilla do Don – Casa de carnes, bar e restaurante',
   'hero.text': 'Restaurante de parrilla com churrasco de cortes selecionados na brasa, petiscos e drinks. Bar e restaurante na Vila Leopoldina e no Parque Continental para reunir quem você gosta.',
   'hero.menu': 'Ver menu',
   'hero.hours': 'Abertos todos os dias a partir das {opens}',
