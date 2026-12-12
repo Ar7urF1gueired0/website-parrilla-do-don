@@ -6,9 +6,12 @@
 // Photo paths live in src/data/hero.ts; without them a warm glow stands in.
 import Icon from './Icon.astro';
 import { hero } from '../data/hero';
+import { formatTime, units } from '../data/units';
 import { t } from '../i18n/utils';
 
 const bandItems = t('hero.band').split(' · ');
+// Earliest opening time across units and days ("12h"), for the line under the buttons.
+const opens = formatTime(units.flatMap((u) => u.hours.map((h) => h.opens)).sort()[0]);
 ---
 
 <section class="hero" aria-labelledby="hero-title">
@@ -34,6 +37,11 @@ const bandItems = t('hero.band').split(' · ');
       </a>
       <a class="button-outline" href="/menu">{t('hero.menu')}</a>
     </div>
+    <!-- Opening hours teaser: points down to the Unidades section (hours live on each unit page). -->
+    <p class="hours">
+      <span class="hours-text"><Icon name="clock" size={16} />{t('hero.hours', { opens })}</span>
+      <a class="link" href="#unidades">{t('hero.hoursLink')} <span aria-hidden="true">↓</span></a>
+    </p>
   </div>
 </section>
 
@@ -124,6 +132,30 @@ const bandItems = t('hero.band').split(' · ');
     margin-inline: auto;
   }
 
+  /* Opening hours line under the buttons: one line on wide screens, two on phones. */
+  .hours {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 1.25rem;
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: var(--color-cream);
+    text-shadow: 0 1px 12px rgb(0 0 0 / 0.8);
+  }
+  .hours-text {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+  .hours-text :global(svg) {
+    color: var(--color-gold);
+  }
+  .hours .link {
+    gap: 0.35rem;
+    min-height: 2.75rem; /* tap target */
+  }
+
   /* Gold band ---------------------------------------------------------------- */
   /* The pinned band covers the top of anchored sections: jump links (#unidades, #contato…) stop below it. */
   :global(main section[id]),
@@ -172,6 +204,11 @@ const bandItems = t('hero.band').split(' · ');
 
   /* Wider screens ------------------------------------------------------------ */
   @media (min-width: 640px) {
+    .hours {
+      flex-direction: row;
+      justify-content: center;
+      gap: 0.4rem 1.25rem;
+    }
     .actions {
       flex-direction: row;
       justify-content: center;

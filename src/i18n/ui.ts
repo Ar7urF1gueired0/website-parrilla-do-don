@@ -29,6 +29,8 @@ export const ui = {
   'hero.title': 'Cortes nobres na brasa',
   'hero.text': 'Restaurante de parrilla com churrasco de cortes selecionados na brasa, petiscos e drinks. Bar e restaurante na Vila Leopoldina e no Parque Continental para reunir quem você gosta.',
   'hero.menu': 'Ver menu',
+  'hero.hours': 'Abertos todos os dias a partir das {opens}',
+  'hero.hoursLink': 'Ver horários e unidades',
   'hero.imageAlt': 'Bife com osso grelhado na parrilla, com alecrim, chimichurri e batatas na brasa',
   'hero.bandLabel': 'O que servimos',
   'hero.band': 'Cortes premium · Empanadas · Choripán · Espetos · Petiscos · Caipirinhas · Drinks e vinhos',
