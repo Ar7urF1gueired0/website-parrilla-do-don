@@ -26,7 +26,7 @@ export const ui = {
   'nav.contato': 'Contato',
 
   'hero.logoAlt': 'Parrilla do Don – Casa de carnes, bar e restaurante',
-  'hero.text': 'Restaurante de parrilla com churrasco de cortes selecionados na brasa, petiscos e drinks. Bar e restaurante na Vila Leopoldina e no Parque Continental para reunir quem você gosta.',
+  'hero.text': 'Restaurante de parrilla na brasa, petiscos e drinks. Venha conhecer nossas unidades e reunir as pessoas que você gosta.',
   'hero.menu': 'Ver menu',
   'hero.hours': 'Abertos todos os dias a partir das {opens}',
   'hero.hoursLink': 'Ver horários e unidades',
