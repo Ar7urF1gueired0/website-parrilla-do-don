@@ -22,8 +22,8 @@ const menuShortcuts = [...menuFilters.comidas, ...menuFilters.bebidas]
 <BaseLayout schema={units.map((u) => restaurantSchema(u, Astro.site, `/unidades/${u.slug}`))}>
   <Hero />
 
-  <!-- Section backgrounds (user, 2026-12-12): Menu cream (warm gold glow) → Unidades dark
-       → Eventos gold → Reservas photo band → Nossa história cream (themes in global.css). -->
+  <!-- Section order and backgrounds (user, 2026-12-12): Menu cream (warm gold glow) → Unidades dark
+       → Reservas photo band → Eventos gold → Nossa história cream (themes in global.css). -->
 
   <!-- Menu: cream, with a soft gold glow behind the carousel. Phones: text → carousel → shortcuts → button.
        From 900px: text, shortcuts and button on the left, carousel on the right. -->
@@ -59,6 +59,20 @@ const menuShortcuts = [...menuFilters.comidas, ...menuFilters.bebidas]
     </div>
   </section>
 
+  <!-- Reservas: full-width darkened photo of the grill (parallax) behind a centered call to action. -->
+  <section id="reservas" class="photo-band" data-parallax>
+    <img class="band-bg" src="/images/home/home-reservas.webp" alt="" loading="lazy" decoding="async" />
+    <div class="band-content">
+      <span class="eyebrow">{units.map((u) => u.name).join(' · ')}</span>
+      <h2 class="title-banner">{t('nav.reservas')}</h2>
+      <p class="lead">{t('reservas.chooseUnit')}</p>
+      <a class="button" href="/reservas" data-wa-chooser>
+        <Icon name="whatsapp" size={18} />
+        <span>{t('reservas.whatsapp')}</span>
+      </a>
+    </div>
+  </section>
+
   <!-- Eventos: text + quick facts next to a photo of the room (photo first on phones, on the right from 900px). -->
   <section id={sectionPages.eventos.slug} class="theme-gold">
     <div class="split">
@@ -82,20 +96,6 @@ const menuShortcuts = [...menuFilters.comidas, ...menuFilters.bebidas]
       <figure class="framed">
         <img src="/images/home/home-eventos.webp" alt={t('home.eventsPhoto')} width="1344" height="756" loading="lazy" decoding="async" />
       </figure>
-    </div>
-  </section>
-
-  <!-- Reservas: full-width darkened photo of the grill (parallax) behind a centered call to action. -->
-  <section id="reservas" class="photo-band" data-parallax>
-    <img class="band-bg" src="/images/home/home-reservas.webp" alt="" loading="lazy" decoding="async" />
-    <div class="band-content">
-      <span class="eyebrow">{units.map((u) => u.name).join(' · ')}</span>
-      <h2 class="title-banner">{t('nav.reservas')}</h2>
-      <p class="lead">{t('reservas.chooseUnit')}</p>
-      <a class="button" href="/reservas" data-wa-chooser>
-        <Icon name="whatsapp" size={18} />
-        <span>{t('reservas.whatsapp')}</span>
-      </a>
     </div>
   </section>
 
