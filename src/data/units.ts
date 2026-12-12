@@ -1,5 +1,5 @@
 // Real data (user, 2026-12-07 and 2026-12-12): addresses, phones and opening hours.
-// WhatsApp = the same number as the phone at both units (Continental: assumed, to be confirmed by the user).
+// Leopoldina: WhatsApp = the phone number. Continental: WhatsApp is a separate mobile number.
 export interface Unit {
   slug: string;
   name: string; // short name; the label ("Unidade X") comes from i18n key "unit.name"
@@ -48,7 +48,7 @@ export const units: Unit[] = [
     address: "R. Eugênio Pinto Moreira, s/n, Box Lojas 16/17/18 - Parque Continental, São Paulo - SP",
     mapQuery: "R. Eugênio Pinto Moreira - Parque Continental, São Paulo - SP",
     phone: "(11) 3719-2888",
-    whatsapp: "551137192888",
+    whatsapp: "5511937765303", // (11) 93776-5303, different from the phone (user, 2026-12-12)
     hours,
     facade: "/images/units/continental-fachada.webp", // AI-generated stand-in (MVP)
   },
