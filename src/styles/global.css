@@ -32,6 +32,11 @@
     --header-h: 4rem;
     color-scheme: dark;
   }
+  @media (min-width: 1024px) {
+    :root {
+      --header-h: 5rem; /* taller header on desktop only (user, 2026-12-12) */
+    }
+  }
   html {
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;

@@ -9,7 +9,7 @@ import { t } from '../i18n/utils';
 
 <header class="site-header">
   <div class="inner">
-    <Logo />
+    <Logo size="mark" />
 
     <nav class="desktop-nav" aria-label={t('nav.label')}>
       {links.filter((l) => l.id !== 'reservas').map((l) => <a href={l.href}>{t(l.key)}</a>)}
@@ -162,9 +162,9 @@ import { t } from '../i18n/utils';
     }
     .desktop-cta {
       display: inline-flex;
-      min-height: 2.5rem;
-      padding: 0 1.1rem;
-      font-size: 0.75rem;
+      min-height: 2.85rem;
+      padding: 0 1.3rem;
+      font-size: 0.8rem;
     }
     .desktop-nav {
       gap: 1.25rem;
@@ -180,7 +180,7 @@ import { t } from '../i18n/utils';
     }
     .desktop-nav a {
       padding: 0.5rem 0;
-      font-size: 0.82rem;
+      font-size: 0.88rem;
       font-weight: 600;
       letter-spacing: 0.03em;
       text-transform: uppercase;
