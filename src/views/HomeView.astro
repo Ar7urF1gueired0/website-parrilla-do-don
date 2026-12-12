@@ -8,6 +8,7 @@ import { restaurantSchema } from '../data/schema';
 import { sectionPages, showHistory } from '../data/sections';
 import { menuFilters } from '../data/menu';
 import Icon from '../components/Icon.astro';
+import GoldRule from '../components/GoldRule.astro';
 import { events, homeEventFacts, homeTeasers } from '../data/content';
 import { t } from '../i18n/utils';
 
@@ -62,19 +63,29 @@ const menuShortcuts = [
     </div>
   </section>
 
-  <!-- Reservas: full-width darkened photo of the grill, fixed to the screen (the section is a window onto it), behind a centered call to action. -->
+  <!-- Reservas: full-width darkened photo of the grill, fixed to the screen (the section is a window onto it), behind a centered call to action.
+       Framed by two thin gold lines and a gold arrow pointing at the title, to stand out (user, 2026-12-12). -->
+  <GoldRule />
   <section id="reservas" class="photo-band" data-fixed-bg>
     <img class="band-bg" src="/images/home/home-reservas.webp" alt="" loading="lazy" decoding="async" />
     <div class="band-content">
       <span class="eyebrow">{units.map((u) => u.name).join(' · ')}</span>
-      <h2 class="title-banner">{t('nav.reservas')}</h2>
-      <p class="lead">{t('reservas.chooseUnit')}</p>
+      <div class="reserve-title">
+        <!-- Hand-drawn style gold arrow pointing at the title. -->
+        <svg class="reserve-arrow" viewBox="0 0 90 70" aria-hidden="true">
+          <path d="M6 10c6 22 20 38 44 44 9 2 18 2 27 0" />
+          <path d="M66 44l12 10-14 7" />
+        </svg>
+        <h2 class="title-banner">{t('reservas.homeTitle')}</h2>
+      </div>
+      <p class="lead">{t('reservas.homeLead')}</p>
       <a class="button" href="/reservas" data-wa-chooser>
         <Icon name="whatsapp" size={18} />
         <span>{t('reservas.whatsapp')}</span>
       </a>
     </div>
   </section>
+  <GoldRule />
 
   <section id="unidades">
     <h2 class="title-banner">{t('nav.unidades')}</h2>
@@ -285,7 +296,34 @@ const menuShortcuts = [
     color: var(--color-gold);
   }
 
-  /* Reservas: photo band (styles in global.css) */
+  /* Reservas: photo band (styles in global.css) + arrow pointing at the title. */
+  .reserve-title {
+    position: relative;
+  }
+  .reserve-title .title-banner {
+    font-size: clamp(1.6rem, 6.5vw, 3.2rem);
+  }
+  .reserve-arrow {
+    position: absolute;
+    right: calc(100% - 0.4rem);
+    bottom: 45%;
+    width: 3.4rem;
+    height: auto;
+    fill: none;
+    stroke: var(--color-gold);
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    filter: drop-shadow(0 2px 6px rgb(0 0 0 / 0.6));
+    transform: rotate(-6deg);
+  }
+  @media (min-width: 1024px) {
+    .reserve-arrow {
+      right: calc(100% + 0.5rem);
+      width: 6.5rem;
+      stroke-width: 3.5;
+    }
+  }
 
   /* Unidades: on desktop the Eventos torn edge (2.6rem tall) rises into this section's bottom,
      so leave extra room below the cards (user, 2026-12-12). */

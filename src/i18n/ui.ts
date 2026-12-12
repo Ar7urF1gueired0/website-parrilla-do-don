@@ -76,6 +76,8 @@ export const ui = {
   'unit.map': 'Mapa — {unit}',
   'unit.reserve': 'Reservar mesa',
 
+  'reservas.homeTitle': 'Faça sua reserva!',
+  'reservas.homeLead': 'Escolha uma unidade e nos chame no WhatsApp para reservar uma mesa!',
   'reservas.chooseUnit': 'Escolha uma unidade e faça sua reserva já!',
   'reservas.whatsapp': 'Reservar pelo WhatsApp',
   'reservas.short': 'Reservar',
