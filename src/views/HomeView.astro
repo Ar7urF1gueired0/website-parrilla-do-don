@@ -59,8 +59,8 @@ const menuShortcuts = [...menuFilters.comidas, ...menuFilters.bebidas]
     </div>
   </section>
 
-  <!-- Reservas: full-width darkened photo of the grill (parallax) behind a centered call to action. -->
-  <section id="reservas" class="photo-band" data-parallax>
+  <!-- Reservas: full-width darkened photo of the grill, fixed to the screen (the section is a window onto it), behind a centered call to action. -->
+  <section id="reservas" class="photo-band" data-fixed-bg>
     <img class="band-bg" src="/images/home/home-reservas.webp" alt="" loading="lazy" decoding="async" />
     <div class="band-content">
       <span class="eyebrow">{units.map((u) => u.name).join(' · ')}</span>
@@ -119,41 +119,6 @@ const menuShortcuts = [...menuFilters.comidas, ...menuFilters.bebidas]
     </div>
   </section>
 </BaseLayout>
-
-<script>
-  // Parallax on the Reservas photo: while the band crosses the screen, the photo shifts up to ±10% of its
-  // height in the opposite direction, so it seems to move slower than the page. Only runs while the band
-  // is on screen; off for visitors who ask for less motion.
-  const band = document.querySelector<HTMLElement>('[data-parallax]');
-  const img = band?.querySelector<HTMLElement>('.band-bg');
-  if (band && img && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    let queued = false;
-    const update = () => {
-      queued = false;
-      const r = band.getBoundingClientRect();
-      const vh = window.innerHeight;
-      // 1 = band just below the screen, 0 = centered, -1 = just above it
-      const p = Math.max(-1, Math.min(1, (r.top + r.height / 2 - vh / 2) / (vh / 2 + r.height / 2)));
-      img.style.transform = `translate3d(0, ${(-p * 10).toFixed(2)}%, 0)`;
-    };
-    const onScroll = () => {
-      if (!queued) {
-        queued = true;
-        requestAnimationFrame(update);
-      }
-    };
-    new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) {
-        update();
-        window.addEventListener('scroll', onScroll, { passive: true });
-        window.addEventListener('resize', onScroll);
-      } else {
-        window.removeEventListener('scroll', onScroll);
-        window.removeEventListener('resize', onScroll);
-      }
-    }).observe(band);
-  }
-</script>
 
 <style>
   .lead {
