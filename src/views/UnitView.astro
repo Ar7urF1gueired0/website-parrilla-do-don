@@ -17,9 +17,10 @@ const unitName = t('unit.name', { name: unit.name });
 const directions = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(unit.address)}`;
 const bookingLink = whatsappLink(unit.whatsapp, t('reservas.message', { unit: unit.name }));
 
-// Facade first, then placeholders until the real photos arrive (3 in total).
+// Facade first, then the dining room photos; placeholders fill up to 3 if any are missing.
 const photos: ({ src: string; alt: string } | { placeholder: string })[] = [
   ...(unit.facade ? [{ src: unit.facade, alt: t('unit.facade', { unit: unitName }) }] : []),
+  ...(unit.photos ?? []).map((src) => ({ src, alt: t('unit.interior', { unit: unitName }) })),
 ];
 while (photos.length < 3) photos.push({ placeholder: t('unit.photo', { n: photos.length + 1 }) });
 ---
@@ -36,7 +37,7 @@ while (photos.length < 3) photos.push({ placeholder: t('unit.photo', { n: photos
     <div class="gallery" data-gallery>
       <ul class="slides" aria-label={t('unit.photos', { unit: unitName })}>
         {photos.map((p) => (
-          <li>{'src' in p ? <img src={p.src} alt={p.alt} decoding="async" /> : <div class="placeholder">{p.placeholder}</div>}</li>
+          <li>{'src' in p ? <img src={p.src} alt={p.alt} width="1200" height="800" decoding="async" /> : <div class="placeholder">{p.placeholder}</div>}</li>
         ))}
       </ul>
       <div class="dots" aria-hidden="true">

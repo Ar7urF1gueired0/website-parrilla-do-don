@@ -10,7 +10,8 @@ export interface Unit {
   phone: string;
   whatsapp: string; // digits only, with country code (55...)
   hours: OpeningHours[];
-  facade?: string; // facade photo, e.g. '/images/units/leopoldina-fachada.jpg' (file in public/). Placeholder shown while empty.
+  facade?: string; // facade photo, e.g. '/images/units/leopoldina-fachada.webp' (file in public/). Placeholder shown while empty.
+  photos?: string[]; // dining room photos, shown after the facade on the unit page
 }
 
 export interface OpeningHours {
@@ -39,7 +40,8 @@ export const units: Unit[] = [
     phone: "(11) 3644-4422",
     whatsapp: "551136444422",
     hours,
-    facade: "/images/units/leopoldina-fachada.webp", // AI-generated stand-in (MVP)
+    facade: "/images/units/leopoldina-fachada.webp", // real photo (scripts/optimize-real-photos.mjs)
+    photos: ["/images/units/leopoldina-salao-1.webp", "/images/units/leopoldina-salao-2.webp"],
   },
   {
     slug: "continental",
@@ -50,7 +52,8 @@ export const units: Unit[] = [
     phone: "(11) 3719-2888",
     whatsapp: "5511937765303", // (11) 93776-5303, different from the phone (user, 2026-12-12)
     hours,
-    facade: "/images/units/continental-fachada.webp", // AI-generated stand-in (MVP)
+    facade: "/images/units/continental-fachada.webp", // real photo (scripts/optimize-real-photos.mjs)
+    photos: ["/images/units/continental-salao-1.webp", "/images/units/continental-salao-2.webp"],
   },
 ];
 

@@ -65,6 +65,7 @@ export const ui = {
   'unit.name': 'Unidade {name}',
   'unit.back': '← Voltar para unidades',
   'unit.facade': 'Fachada — {unit}',
+  'unit.interior': 'Salão — {unit}',
   'unit.photo': 'Foto {n}',
   'unit.photos': 'Fotos — {unit}',
   'unit.phone': 'Telefone',
