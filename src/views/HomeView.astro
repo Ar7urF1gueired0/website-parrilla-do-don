@@ -110,7 +110,7 @@ const menuShortcuts = [
           ))}
         </ul>
         <div class="actions">
-          <a class="button" href={pageUrl(sectionPages.eventos.slug)}>{t('events.seeSpace')}</a>
+          <a class="button" href={`${pageUrl(sectionPages.eventos.slug)}#pacotes`}>{t('events.seePackages')}</a>
           <!-- Both units host events: opens the unit chooser with the events message. -->
           <a class="link" href="/reservas" data-wa-chooser={events.message}>{events.cta}</a>
         </div>

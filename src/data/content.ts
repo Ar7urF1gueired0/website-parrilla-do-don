@@ -12,16 +12,18 @@ const LOREM_2 =
 export const homeTeasers: { unidades: string; menu: string; eventos: string; historia: string } = {
   unidades: 'Venha conhecer nossas casas. Faça sua reserva na unidade mais perto de você!',
   menu: 'Veja o nosso menu completo. Temos uma variedade de entradas, cortes e bebidas para você escolher.',
-  eventos: 'Venha fazer o seu happy hour, festa de aniversário, almoço com clientes ou confraternização com a gente!',
+  // Package-led since 2026-12-13 (user: sell the packages; the room is a plus). Was: "Venha fazer o seu happy hour, ...".
+  eventos: 'Happy hour, aniversário, almoço com clientes ou confraternização: escolha um pacote por pessoa, some um pacote de bebidas e venha comemorar com a gente!',
   historia: LOREM,
 };
 
 // Homepage Eventos section: four quick facts with icons, under the text (no capacity/price: those differ per unit).
-export const homeEventFacts: { icon: 'mapPin' | 'users' | 'beer' | 'cake'; text: string }[] = [
+// Packages first; the reserved room is the "plus" (user, 2026-12-13).
+export const homeEventFacts: { icon: 'mapPin' | 'users' | 'beer' | 'tag'; text: string }[] = [
+  { icon: 'tag', text: 'Pacotes por pessoa' },
+  { icon: 'beer', text: 'Pacotes de bebidas' },
+  { icon: 'users', text: 'Espaço reservado' },
   { icon: 'mapPin', text: 'Leopoldina e Continental' },
-  { icon: 'beer', text: 'Happy hour' },
-  { icon: 'cake', text: 'Aniversários' },
-  { icon: 'users', text: 'Confraternizações' },
 ];
 
 // Eventos page. Event space info comes from the owners' sheet
@@ -40,7 +42,9 @@ interface EventPackage {
 
 export const events: {
   lead: string;
+  spaceKicker: string;
   spaceTitle: string;
+  spaceText: string;
   unitLabel: string;
   otherUnit: string; // the other unit also hosts events; its details aren't on the sheet yet
   area: string;
@@ -53,6 +57,7 @@ export const events: {
   packages: EventPackage[];
   extras: string[];
   drinksTitle: string;
+  drinksNote: string;
   drinks: { tag: string; price: string; text: string }[];
   conditionsTitle: string;
   conditions: string[];
@@ -62,10 +67,13 @@ export const events: {
   note: string;
   message: string; // pre-typed WhatsApp message; {unit} = unit name
 } = {
-  lead: 'Toda comemoração fica melhor em volta de uma boa mesa. Recebemos grupos para almoços de negócios, aniversários, happy hours e confraternizações, com cortes na brasa, petiscos para dividir e bar completo.',
-  spaceTitle: 'Espaço de eventos',
-  unitLabel: 'Unidade Vila Leopoldina',
-  otherUnit: 'A unidade Parque Continental também recebe eventos. Fale com a gente pelo WhatsApp para saber capacidade e valores.',
+  // Packages first, the room is a plus (user, 2026-12-13).
+  lead: 'Escolha um pacote por pessoa e deixe o resto com a gente: comida da casa servida à mesa, bebidas não alcoólicas e café incluídos, e pacotes de cerveja e caipirinha para completar. Para almoços de negócios, aniversários, happy hours e confraternizações.',
+  spaceKicker: 'E ainda tem um plus',
+  spaceTitle: 'Espaço reservado para o seu grupo',
+  spaceText: 'Fechando um pacote, o seu evento pode acontecer no nosso espaço de eventos, sem custo de aluguel: basta atingir a consumação mínima do pacote.',
+  unitLabel: 'Valores da unidade Vila Leopoldina',
+  otherUnit: 'A unidade Parque Continental também recebe eventos com pacotes. Fale com a gente pelo WhatsApp para saber valores e capacidade.',
   area: '34 m²',
   areaText: 'Espaço de eventos com copa de apoio',
   capacityTitle: 'Capacidade',
@@ -73,8 +81,8 @@ export const events: {
     { label: 'Mesa de reunião', value: 'até 17 pessoas' },
     { label: 'Jantar e apresentação', value: 'até 27 pessoas' },
   ],
-  packagesTitle: 'Três opções, preço único por pessoa',
-  packagesNote: 'Todas incluem bebidas não alcoólicas e café. Sem aluguel da sala: cada opção tem sua consumação mínima.',
+  packagesTitle: 'Pacotes por pessoa',
+  packagesNote: 'Três opções com preço único por pessoa. Todas incluem bebidas não alcoólicas e café; cada uma tem sua consumação mínima.',
   perPerson: 'por pessoa',
   packages: [
     {
@@ -104,7 +112,8 @@ export const events: {
     },
   ],
   extras: ['Reunião sem refeição: R$ 400 (até 4h, com água e café)', 'Hora extra: R$ 250', 'Menu infantil: R$ 79'],
-  drinksTitle: 'Bebidas alcoólicas: pacotes para as 3 opções',
+  drinksTitle: 'Pacotes de bebidas',
+  drinksNote: 'Some a qualquer um dos pacotes acima.',
   drinks: [
     { tag: 'Cerveja', price: 'R$ 69', text: 'Chopp e long necks, por adulto' },
     { tag: 'Cerveja + caipirinha', price: 'R$ 99', text: 'Cerveja + caipirinhas de cachaça, saquê ou Smirnoff' },
@@ -117,11 +126,11 @@ export const events: {
     'Número de convidados fechado 72h antes',
     '10% de serviço · nota fiscal PF ou PJ',
   ],
-  howTitle: 'Reserve o espaço',
-  how: 'Escolha a unidade e chame a gente no WhatsApp com a data, o número de convidados e a opção que você prefere. Nossa equipe confirma a disponibilidade.',
-  cta: 'Consultar datas no WhatsApp',
+  howTitle: 'Monte o seu evento',
+  how: 'Escolha a unidade e chame a gente no WhatsApp com a data, o número de convidados e o pacote que você prefere. Nossa equipe confirma a disponibilidade.',
+  cta: 'Consultar pacotes no WhatsApp',
   note: 'Valores sujeitos a alteração.',
-  message: 'Olá! Gostaria de organizar um evento na unidade {unit}.',
+  message: 'Olá! Gostaria de saber sobre os pacotes para eventos na unidade {unit}.',
 };
 
 export const history: { story: string[]; facts: { title: string; text: string }[] } = {

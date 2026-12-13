@@ -1,6 +1,6 @@
 ---
-// Eventos page: intro → event space (size, capacity) → three per-person options → drink packages →
-// terms + WhatsApp button (opens the unit chooser with an events message; both units host events).
+// Eventos page (package-led since 2026-12-13; the room is a plus): intro → three per-person packages →
+// drink packages → the event room (size, capacity) → terms + WhatsApp button (opens the unit chooser with an events message; both units host events).
 // Texts and prices in src/data/content.ts (from the owners' event sheet).
 // Phones lay things out sideways so more fits on one screen: a row of three small stats,
 // swipe rows for options and drinks (next card peeking), compact grids for extras and terms.
@@ -20,28 +20,10 @@ const extras = e.extras.map((x) => {
 <SectionPageView page={sectionPages.eventos}>
   <p class="lead">{e.lead}</p>
 
-  <!-- The space -->
-  <section aria-labelledby="ev-space">
+  <!-- Three per-person packages (the main offer since 2026-12-13) -->
+  <section id="pacotes" aria-labelledby="ev-options">
     <span class="eyebrow">{e.unitLabel}</span>
-    <h2 id="ev-space">{e.spaceTitle}</h2>
-    <ul class="stats" aria-label={e.capacityTitle}>
-      <li class="area">
-        <strong>{e.area}</strong>
-        <span>{e.areaText}</span>
-      </li>
-      {e.capacities.map((c) => (
-        <li class="cap">
-          <span class="label">{c.label}</span>
-          <strong>{c.value}</strong>
-        </li>
-      ))}
-    </ul>
-    <p class="other-unit"><Icon name="mapPin" size={18} /><span>{e.otherUnit}</span></p>
-  </section>
-
-  <!-- Three options -->
-  <section aria-labelledby="ev-options">
-    <h2 id="ev-options" class="sub">{e.packagesTitle}</h2>
+    <h2 id="ev-options">{e.packagesTitle}</h2>
     <p class="note">{e.packagesNote}</p>
     <ul class="packages row">
       {e.packages.map((p) => (
@@ -65,17 +47,38 @@ const extras = e.extras.map((x) => {
         </li>
       ))}
     </ul>
+    <p class="other-unit"><Icon name="mapPin" size={18} /><span>{e.otherUnit}</span></p>
   </section>
 
-  <!-- Drinks -->
+  <!-- Drink packages, added to any package -->
   <section aria-labelledby="ev-drinks">
     <h2 id="ev-drinks" class="sub">{e.drinksTitle}</h2>
+    <p class="note">{e.drinksNote}</p>
     <ul class="drinks row">
       {e.drinks.map((d) => (
         <li>
           <span class="tag">{d.tag}</span>
           <strong>{d.price}</strong>
           <p>{d.text}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <!-- The room: a plus that comes with the packages (no rental fee, minimum spend) -->
+  <section aria-labelledby="ev-space">
+    <span class="eyebrow">{e.spaceKicker}</span>
+    <h2 id="ev-space" class="sub">{e.spaceTitle}</h2>
+    <p class="note">{e.spaceText}</p>
+    <ul class="stats" aria-label={e.capacityTitle}>
+      <li class="area">
+        <strong>{e.area}</strong>
+        <span>{e.areaText}</span>
+      </li>
+      {e.capacities.map((c) => (
+        <li class="cap">
+          <span class="label">{c.label}</span>
+          <strong>{c.value}</strong>
         </li>
       ))}
     </ul>
@@ -140,6 +143,9 @@ const extras = e.extras.map((x) => {
   }
 
   /* Space: three small boxes in a row -------------------------------------- */
+  .note + .stats {
+    margin-top: 1rem;
+  }
   .stats {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
