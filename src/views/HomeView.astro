@@ -160,9 +160,23 @@ const menuShortcuts = [
   /* Menu ----------------------------------------------------------------- */
   /* Soft gold glow behind the carousel (right side on desktop, middle on phones). */
   .menu-section {
+    position: relative;
+    isolation: isolate; /* keeps the texture layer behind the content only */
     background:
       radial-gradient(ellipse 60% 38% at 50% 52%, rgb(210 166 90 / 0.35), transparent 70%),
       var(--color-cream);
+  }
+  /* Ember photo as a texture over the cream (user test, 2026-12-13): multiply tints the cream
+     without replacing it. Swap the file to try brasa-1. */
+  .menu-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: url('/images/home/textura-brasa-2.webp') center / cover no-repeat;
+    mix-blend-mode: multiply;
+    opacity: 0.18;
+    pointer-events: none;
   }
   .menu-feature {
     display: grid;

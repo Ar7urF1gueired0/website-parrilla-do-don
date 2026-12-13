@@ -19,7 +19,7 @@ export const sectionPages = {
     image: '/images/hero/hero-desktop.webp',
     imageMobile: '/images/hero/hero-mobile.webp',
   },
-  eventos: { slug: 'eventos', titleKey: 'nav.eventos', descKey: 'meta.eventos', image: '/images/home/home-eventos.webp' },
+  eventos: { slug: 'eventos', titleKey: 'nav.eventos', descKey: 'meta.eventos', image: '/images/home/eventos-casa-cheia.webp' },
   historia: { slug: 'nossa-historia', titleKey: 'nav.historia', descKey: 'meta.historia', image: '/images/home/home-historia-2.webp' },
 } as const satisfies Record<string, SectionPageInfo>;
 
