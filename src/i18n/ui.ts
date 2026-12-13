@@ -38,7 +38,7 @@ export const ui = {
   'events.seeSpace': 'Conhecer o espaço',
   'unit.see': 'Ver unidade',
   'menuPage.browse': 'Vá direto para',
-  'home.eventsPhoto': 'Salão de eventos com mesa comprida posta para um jantar, à luz de velas',
+  'home.eventsPhoto': 'Salão do Parrilla do Don cheio de clientes à noite',
   'home.historyPhoto1': 'Assador temperando um corte com sal grosso ao lado da parrilla',
   'home.historyPhoto2': 'Amigos brindando em volta de uma mesa cheia de carnes na brasa',
   'page.backHome': '← Voltar para o início',

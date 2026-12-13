@@ -19,6 +19,8 @@ const photos = [
   { src: 'continental/foto_fachada.jpg', dest: 'units/continental-fachada.webp', width: 1200 },
   { src: 'continental/foto_inside_1.jpg', dest: 'units/continental-salao-1.webp', width: 1200 },
   { src: 'continental/foto_inside_2.jpg', dest: 'units/continental-salao-2.webp', width: 1200 },
+  // Homepage Eventos (desktop only)
+  { src: 'assets/casa_cheia.jpg', dest: 'home/eventos-casa-cheia.webp', width: 1600 },
 ];
 
 for (const { src, dest, width } of photos) {
