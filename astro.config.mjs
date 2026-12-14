@@ -3,8 +3,8 @@ import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
 // Public address of the site: used for canonical links, the sitemap and link previews.
-// Today: the Cloudflare Workers test URL. At launch switch it to the restaurant's domain.
-const SITE_URL = 'https://website-parrilla-do-don.arturfig-br.workers.dev';
+// The restaurant's domain (hosted on GitHub Pages; public/CNAME holds the same domain).
+const SITE_URL = 'https://parrilladodon.com.br';
 
 export default defineConfig({
   site: SITE_URL,
