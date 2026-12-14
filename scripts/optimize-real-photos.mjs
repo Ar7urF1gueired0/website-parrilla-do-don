@@ -21,10 +21,6 @@ const photos = [
   { src: 'continental/foto_inside_2.jpg', dest: 'units/continental-salao-2.webp', width: 1200 },
   // Homepage Eventos (desktop only)
   { src: 'assets/casa_cheia.jpg', dest: 'home/eventos-casa-cheia.webp', width: 1600 },
-  // Homepage Menu background texture, black and white (user, 2026-12-13: texture only, without the photo's colours).
-  // Test: brasa_2 now, brasa_1 next.
-  { src: 'assets/brasa_1.jpg', dest: 'home/textura-brasa-1.webp', width: 1600, grayscale: true },
-  { src: 'assets/brasa_2.jpg', dest: 'home/textura-brasa-2.webp', width: 1600, grayscale: true },
 ];
 
 for (const { src, dest, width, grayscale = false } of photos) {
