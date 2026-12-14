@@ -443,7 +443,5 @@
   }
 }
 
-/* Room at the bottom so the floating booking button never covers the footer. */
-@media (max-width: 1023.98px) {
-  body { padding-bottom: 5.5rem; }
-}
+/* No extra room below the footer on phones (user, 2026-12-14): the floating booking button already slides
+   away there, because the footer's "Falar no WhatsApp" link ([data-wa-chooser]) is on screen. */

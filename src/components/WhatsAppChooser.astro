@@ -28,10 +28,14 @@ import { t } from '../i18n/utils';
             data-unit={u.name}
             target="_blank"
             rel="noopener"
+            class:list={{ photo: u.facade }}
           >
+            {u.facade && <img class="facade" src={u.facade} alt="" loading="lazy" decoding="async" />}
             <Icon name="whatsapp" size={22} />
-            <span class="name">{unitName}</span>
-            <span class="address">{u.address}</span>
+            <span class="label">
+              <span class="name">{unitName}</span>
+              <span class="address">{u.address}</span>
+            </span>
           </a>
         </li>
       );
@@ -138,8 +142,10 @@ import { t } from '../i18n/utils';
     background: var(--color-surface-2);
   }
   a :global(svg) {
-    grid-row: span 2;
     color: var(--color-gold);
+  }
+  .label {
+    display: grid;
   }
   .name {
     font-family: var(--font-display);
@@ -153,6 +159,66 @@ import { t } from '../i18n/utils';
     font-size: 0.82rem;
     line-height: 1.4;
     color: var(--color-muted);
+  }
+
+  /* Facade photo behind each unit button (user preview, 2026-12-14), under a black gradient that is darkest
+     at the bottom where the text sits. The photo zooms a little on hover. */
+  a.photo {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    align-items: end;
+    min-height: 8.5rem;
+    border-color: rgb(210 166 90 / 0.35);
+  }
+  a.photo::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    /* Black gradient from the bottom (darkest, behind the text) to the top, changing slowly and never
+       reaching 0: 85% at the bottom → 15% at the top (user, 2026-12-14). Extra stops keep the fade smooth.
+       The background colour underneath is the gold tint on hover. */
+    background: linear-gradient(
+      to top,
+      rgb(14 11 8 / 0.85) 0%,
+      rgb(14 11 8 / 0.74) 20%,
+      rgb(14 11 8 / 0.58) 40%,
+      rgb(14 11 8 / 0.42) 60%,
+      rgb(14 11 8 / 0.27) 80%,
+      rgb(14 11 8 / 0.15) 100%
+    ) transparent;
+    transition: background-color 0.2s;
+  }
+  .facade {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+  }
+  a.photo:hover .facade,
+  a.photo:focus-visible .facade {
+    transform: scale(1.05);
+  }
+  a.photo:hover::after,
+  a.photo:focus-visible::after {
+    background-color: rgb(210 166 90 / 0.12);
+  }
+  a.photo :global(svg) {
+    align-self: end;
+    margin-bottom: 0.15rem;
+  }
+  a.photo .name {
+    font-size: 1.5rem;
+  }
+  a.photo .address {
+    color: rgb(233 226 214 / 0.85);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .facade { transition: none; }
   }
 
   @media (min-width: 1024px) {
