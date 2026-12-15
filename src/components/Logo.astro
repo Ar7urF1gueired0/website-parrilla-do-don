@@ -1,24 +1,18 @@
 ---
 // The real logo ("CASA DE CARNES · 2025 · PARRILLA DO DON · Bar e Restaurante"), cut out of the
 // printed menu cover with a transparent background (public/images/logo.webp, 654×253).
-// Cream and gold, so it only works on dark backgrounds (footer, hero).
-// size="mark": just "PD" in the logo's own letters (public/images/logo-pd.webp, 119×199, transparent; made by scripts/make-pd-mark.mjs),
-// the same mark as the favicon; used in the header (user, 2026-12-12).
+// Cream and gold, so it only works on dark backgrounds (header, footer).
 import { t } from '../i18n/utils';
 
 interface Props {
-  size?: 'sm' | 'lg' | 'mark'; // lg = footer, mark = header
+  size?: 'sm' | 'lg'; // sm = header, lg = footer
 }
 
 const { size = 'sm' } = Astro.props;
 ---
 
 <a href="/" class:list={['logo', size]}>
-  {size === 'mark' ? (
-    <img src="/images/logo-pd.webp" width="119" height="199" alt={t('site.title')} decoding="async" />
-  ) : (
-    <img src="/images/logo.webp" width="654" height="253" alt={t('site.title')} decoding="async" />
-  )}
+  <img src="/images/logo.webp" width="654" height="253" alt={t('site.title')} decoding="async" />
 </a>
 
 <style>
@@ -33,15 +27,9 @@ const { size = 'sm' } = Astro.props;
   .lg img {
     height: 5rem;
   }
-  .mark img {
-    height: 2.4rem;
-  }
   @media (min-width: 1024px) {
     .sm img {
       height: 3rem;
-    }
-    .mark img {
-      height: 3.1rem;
     }
   }
 </style>

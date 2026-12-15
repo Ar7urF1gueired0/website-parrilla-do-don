@@ -1,15 +1,26 @@
 ---
 // Desktop (≥1024px): logo + links + WhatsApp booking button in one row.
 // Mobile: logo + round ☰ button that opens a full-screen menu with the links.
+// Logo: the full restaurant logo (user, 2026-12-14: the PD mark is gone). On the homepage it stays hidden
+// while the hero (which already shows the big logo) is on screen, and fades in once the hero scrolls away.
+// Every other page shows it all the time.
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
 import { navLinks as links } from '../data/nav';
 import { t } from '../i18n/utils';
+
+const isHome = Astro.url.pathname === '/';
 ---
 
-<header class="site-header">
+<header class="site-header" data-logo-after-hero={isHome ? '' : undefined}>
+  {isHome && (
+    <script is:inline>
+      // Hide the header logo before the first paint (no flash). Without JavaScript it simply stays visible.
+      document.currentScript.parentElement.classList.add('logo-away');
+    </script>
+  )}
   <div class="inner">
-    <Logo size="mark" />
+    <Logo />
 
     <nav class="desktop-nav" aria-label={t('nav.label')}>
       {links.filter((l) => l.id !== 'reservas').map((l) => <a href={l.href}>{t(l.key)}</a>)}
@@ -75,6 +86,19 @@ import { t } from '../i18n/utils';
   document.addEventListener('keydown', (e) => e.key === 'Escape' && setOpen(false));
   // Close if the screen grows to desktop size while open.
   matchMedia('(min-width: 1024px)').addEventListener('change', (e) => e.matches && setOpen(false));
+
+  // Homepage: header logo only once the hero is out of view (the part under the header counts as out).
+  const header = document.querySelector<HTMLElement>('[data-logo-after-hero]');
+  const hero = document.querySelector('.hero');
+  if (header && hero) {
+    const io = new IntersectionObserver(
+      ([e]) => header.classList.toggle('logo-away', e.isIntersecting),
+      { rootMargin: `-${header.offsetHeight}px 0px 0px 0px` },
+    );
+    io.observe(hero);
+  } else {
+    header?.classList.remove('logo-away');
+  }
 </script>
 
 <style>
@@ -97,6 +121,16 @@ import { t } from '../i18n/utils';
   }
   .inner > :global(.logo) {
     margin-right: auto;
+    transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
+  }
+  /* Homepage, hero on screen: the logo keeps its place (nothing shifts) but is invisible and not clickable. */
+  .site-header.logo-away .inner > :global(.logo) {
+    opacity: 0;
+    transform: translateY(-0.4rem);
+    visibility: hidden;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .inner > :global(.logo) { transition: none; }
   }
 
   /* Mobile first: only logo + ☰ */
